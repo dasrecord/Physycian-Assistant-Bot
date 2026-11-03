@@ -14,7 +14,7 @@ import os
 import re
 import threading
 from datetime import date, datetime, time, timedelta
-from openpyxl import load_workbook
+from openpyxl import Workbook, load_workbook
 
 _BILLING_EXPORT_LOCK = threading.Lock()
 
@@ -112,7 +112,13 @@ def add_elapsed_time(start_time: str, elapsed_seconds: int) -> str:
     """Return the rounded end time after the elapsed session duration."""
     start = datetime.strptime(start_time, "%H:%M")
     end = start + timedelta(seconds=elapsed_seconds)
-    return round_billing_time(end.strftime("%H:%M"))
+    rounded_start = round_billing_time(start_time)
+    rounded_end = round_billing_time(end.strftime("%H:%M"))
+    if elapsed_seconds > 0 and rounded_end == rounded_start:
+        rounded_end = (
+            datetime.strptime(rounded_end, "%H:%M") + timedelta(minutes=5)
+        ).strftime("%H:%M")
+    return rounded_end
 
 
 def _as_date(value) -> date:
@@ -131,7 +137,7 @@ def _as_time(value) -> time:
     if isinstance(value, time):
         return value
     if isinstance(value, str):
-        for format_string in ("%H:%M", "%H:%M:%S"):
+        for format_string in ("%H:%M", "%H:%M:%S", "%H%M"):
             try:
                 return datetime.strptime(value, format_string).time()
             except ValueError:
@@ -247,12 +253,16 @@ def build_billing_export_row(
 
 
 def append_billing_export_row(row: dict, workbook_path: str) -> int:
-    """Append one billing row to an existing workbook with the expected schema."""
-    if not os.path.isfile(workbook_path):
-        raise FileNotFoundError(f"Billing workbook not found: {workbook_path}")
-
+    """Append one billing row, creating a dated workbook when it does not exist."""
     with _BILLING_EXPORT_LOCK:
-        workbook = load_workbook(workbook_path)
+        if os.path.isfile(workbook_path):
+            workbook = load_workbook(workbook_path)
+        else:
+            workbook = Workbook()
+            sheet = workbook.active
+            sheet.title = "Billing Data"
+            for column, header in enumerate(BILLING_EXPORT_HEADERS, start=1):
+                sheet.cell(row=1, column=column, value=header)
         try:
             if "Billing Data" not in workbook.sheetnames:
                 raise ValueError("Billing workbook is missing the 'Billing Data' sheet.")

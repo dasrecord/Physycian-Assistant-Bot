@@ -190,6 +190,44 @@ Health Card: 9743702042"></textarea>
 
 </main>
 
+<!-- OSCAR content review and save -->
+<div id="oscar-review-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="oscar-review-title">
+  <div class="modal-box oscar-review-box">
+    <div class="modal-hdr">
+      <h3 id="oscar-review-title">Review OSCAR entries</h3>
+      <button id="oscar-review-close" class="modal-close" aria-label="Close OSCAR review">&times;</button>
+    </div>
+    <div id="oscar-review-identity" class="oscar-review-identity"></div>
+    <p class="oscar-review-warning">Saving creates clinical records in OSCAR. Review each selected entry. If a save is interrupted, check OSCAR before retrying because entries may already have been saved.</p>
+    <div class="oscar-review-list">
+      <label class="oscar-review-entry">
+        <span class="oscar-review-title"><input id="oscar-save-encounter" type="checkbox" checked /> Encounter note</span>
+        <textarea id="oscar-draft-encounter" rows="8"></textarea>
+      </label>
+      <label class="oscar-review-entry">
+        <span class="oscar-review-title"><input id="oscar-save-social" type="checkbox" /> Social History</span>
+        <textarea id="oscar-draft-social" rows="4"></textarea>
+      </label>
+      <label class="oscar-review-entry">
+        <span class="oscar-review-title"><input id="oscar-save-medical" type="checkbox" /> Medical History</span>
+        <textarea id="oscar-draft-medical" rows="4"></textarea>
+      </label>
+      <label class="oscar-review-entry">
+        <span class="oscar-review-title"><input id="oscar-save-concerns" type="checkbox" /> Ongoing Concerns</span>
+        <textarea id="oscar-draft-concerns" rows="4"></textarea>
+      </label>
+      <label class="oscar-review-entry">
+        <span class="oscar-review-title"><input id="oscar-save-reminders" type="checkbox" /> Reminders</span>
+        <textarea id="oscar-draft-reminders" rows="4"></textarea>
+      </label>
+    </div>
+    <div class="oscar-review-actions">
+      <button id="oscar-review-cancel" class="btn btn-ghost btn-sm">Cancel</button>
+      <button id="oscar-review-save" class="btn btn-oscar btn-sm">Save selected entries to OSCAR</button>
+    </div>
+  </div>
+</div>
+
 <!-- Billing workbook editor -->
 <div id="xlsx-editor-modal" class="modal hidden">
   <div class="modal-box xlsx-editor-box">
@@ -204,6 +242,7 @@ Health Card: 9743702042"></textarea>
       <label class="xlsx-select-label">Worksheet
         <select id="xlsx-sheet-select"></select>
       </label>
+      <button id="xlsx-sort-date" class="btn btn-ghost btn-sm" disabled title="Sort worksheet rows by service date and start time, oldest to newest">Sort chronologically ↑</button>
       <button id="xlsx-reload" class="btn btn-ghost btn-sm">Reload</button>
     </div>
     <div id="xlsx-editor-status" class="xlsx-editor-status" role="status">Loading workbooks…</div>

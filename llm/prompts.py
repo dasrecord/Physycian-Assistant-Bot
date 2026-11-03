@@ -37,7 +37,7 @@ SOAP_SYSTEM_PROMPT = (
     "4. Vitals: include ONLY vitals explicitly stated in the transcript. "
     "Never invent BP, HR, RR, temperature, SpO2, weight, or height.\n"
     "5. MANDATORY: Use ICD-9-CM codes ONLY (NOT ICD-10). Every diagnosis MUST include its ICD-9 code. "
-    "Inline format: Diagnosis - (ICD9: XXX.X)   Summary line format: ICD9_CODES: XXX.X, YYY.Y\n"
+    "Inline format: Diagnosis (ICD9: XXX.X)   Summary line format: ICD9_CODES: XXX.X, YYY.Y\n"
     "6. Differential diagnoses: rank by probability, fold into A: as a single DDx line.\n"
     "7. PLAN - only include items explicitly mentioned or clearly implied in the transcript. "
     "OMIT any sub-item entirely if it was not discussed. "

@@ -10,6 +10,7 @@ import json
 import uuid
 import threading
 import stat
+from copy import copy
 from datetime import datetime
 from pathlib import Path
 from zipfile import BadZipFile
@@ -26,7 +27,7 @@ from config import (
 )
 from transcription.stt import WhisperTranscriber, set_correction_callback
 from llm.soap_generator import SOAPGenerator
-from emr.oscar import OscarEMR
+from emr.oscar import OscarEMR, build_oscar_drafts, HISTORY_SECTIONS
 
 NOTES_DIR = os.path.join(SESSION_DIR, "notes")
 os.makedirs(NOTES_DIR, exist_ok=True)
@@ -40,17 +41,22 @@ socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading",
 _stt = None
 _soap = None
 _oscar = None
+_oscar_post_lock = threading.Lock()
 
 session: dict = {}
 
 TEMPLATES_FILE = Path(__file__).parent / "note_templates.json"
-BILLING_EXPORT_FILE = (
-    Path(__file__).resolve().parent.parent
-    / "Medical-Billing-Bot"
-    / "20261016_billing_export.xlsx"
-)
+BILLING_EXPORT_DIR = Path(__file__).resolve().parent.parent / "Medical-Billing-Bot"
+
+
+def _billing_export_file_for(service_date):
+    parsed_date = datetime.strptime(str(service_date), "%Y-%m-%d").date()
+    return BILLING_EXPORT_DIR / f"{parsed_date:%Y%m%d}_billing_export.xlsx"
+
+
+BILLING_EXPORT_FILE = _billing_export_file_for(datetime.now().strftime("%Y-%m-%d"))
 BILLING_ARCHIVE_DIRS = tuple(
-    BILLING_EXPORT_FILE.parent / folder
+    BILLING_EXPORT_DIR / folder
     for folder in ("archive", "archives")
 )
 
@@ -131,8 +137,8 @@ def _resolve_billing_workbook(file_id):
         return None
 
     if parts[0] == "current":
-        path = BILLING_EXPORT_FILE
-        if filename != path.name:
+        path = BILLING_EXPORT_DIR / filename
+        if path not in BILLING_EXPORT_DIR.glob("*_billing_export*.xlsx"):
             return None
     else:
         archive_dir = next(
@@ -145,7 +151,7 @@ def _resolve_billing_workbook(file_id):
 
     if path.is_symlink() or not path.is_file():
         return None
-    if not path.resolve().is_relative_to(BILLING_EXPORT_FILE.parent.resolve()):
+    if not path.resolve().is_relative_to(BILLING_EXPORT_DIR.resolve()):
         return None
     return path
 
@@ -304,17 +310,13 @@ def _billing_service_times(data, now=None):
         raise ValueError("Prolonged counselling confirmation must be checked or unchecked.")
     if prolonged_counselling and data.get("visit_type") != "counselling":
         raise ValueError("Select Counselling before confirming a prolonged counselling visit.")
-    if prolonged_counselling or (
+    is_prolonged_counselling = prolonged_counselling or (
         data.get("visit_type") == "counselling" and elapsed_seconds >= 20 * 60
-    ):
-        elapsed_seconds = max(elapsed_seconds, 20 * 60)
+    )
+    elapsed_seconds = 20 * 60 if is_prolonged_counselling else 5 * 60
 
     rounded_start = round_billing_time(start_time)
-    if elapsed_seconds:
-        rounded_end = add_elapsed_time(start_time, elapsed_seconds)
-    else:
-        end_time = str(data.get("service_end_time") or now.strftime("%H:%M")).strip()
-        rounded_end = round_billing_time(end_time)
+    rounded_end = add_elapsed_time(start_time, elapsed_seconds)
     return service_date, rounded_start, rounded_end, elapsed_seconds
 
 
@@ -875,28 +877,89 @@ def generate_note():
 
 @app.route("/api/post-to-oscar", methods=["POST"])
 def post_to_oscar():
-    data = request.get_json(force=True)
-    note    = data.get("soap_note")    or session.get("soap_note")
-    pt_name = data.get("patient_name") or session.get("patient_name", "")
-    pt_dob  = data.get("patient_dob")  or session.get("patient_dob",  "")
-    if not note:
-        return jsonify({"error": "No note to post"}), 400
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid OSCAR save request"}), 400
+
+    note = data.get("soap_note")
+    if isinstance(note, dict):
+        note = build_oscar_drafts(note)["encounter_note"]
+    if not isinstance(note, str) or not note.strip():
+        return jsonify({"error": "Encounter note is required"}), 400
+
+    pt_name = str(data.get("patient_name") or "").strip()
+    pt_dob = str(data.get("patient_dob") or "").strip()
+    pt_health_card = str(data.get("patient_health_card") or "").strip()
+    if not pt_name or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", pt_dob):
+        return jsonify({"error": "Patient name and date of birth are required"}), 400
+
+    sections = data.get("longitudinal_sections", {})
+    if not isinstance(sections, dict) or set(sections) - set(HISTORY_SECTIONS):
+        return jsonify({"error": "Invalid OSCAR history section selection"}), 400
+    if any(
+        not isinstance(value, str) or len(value) > 5000
+        for value in sections.values()
+    ):
+        return jsonify({"error": "OSCAR history entries must be text under 5,000 characters"}), 400
+    if not _oscar_post_lock.acquire(blocking=False):
+        return jsonify({"error": "An OSCAR save is already in progress"}), 429
 
     def _post():
         socketio.emit("status", {"msg": "Opening OSCAR Pro...", "level": "info"})
         try:
+            def report_progress(message):
+                socketio.emit("status", {"msg": message, "level": "info"})
+
             result = get_oscar().post_note(
-                patient_name=pt_name, patient_dob=pt_dob, soap_note=note)
+                patient_name=pt_name,
+                patient_dob=pt_dob,
+                soap_note=note,
+                longitudinal_sections=sections,
+                patient_health_card=pt_health_card,
+                progress_callback=report_progress,
+            )
             socketio.emit("oscar_result", result)
             socketio.emit("status", {
-                "msg": "Note posted to OSCAR Pro." if result["success"] else f"OSCAR error: {result.get('error')}",
+                "msg": (
+                    result.get("message", "Selected content saved to OSCAR Pro.")
+                    if result["success"]
+                    else (
+                        f"OSCAR error while {result.get('failed_at', 'saving')}: "
+                        f"{result.get('error')}"
+                    )
+                ),
                 "level": "success" if result["success"] else "error",
             })
         except Exception as exc:
+            socketio.emit("oscar_result", {
+                "success": False,
+                "error": str(exc),
+                "failed_at": "starting OSCAR automation",
+                "completed_sections": [],
+            })
             socketio.emit("status", {"msg": f"OSCAR posting failed: {exc}", "level": "error"})
+        finally:
+            _oscar_post_lock.release()
 
-    threading.Thread(target=_post, daemon=True).start()
+    try:
+        threading.Thread(target=_post, daemon=True).start()
+    except Exception:
+        _oscar_post_lock.release()
+        raise
     return jsonify({"status": "posting"})
+
+
+@app.route("/api/oscar-drafts", methods=["POST"])
+def oscar_drafts():
+    data = request.get_json(silent=True)
+    note = data.get("soap_note") if isinstance(data, dict) else None
+    if not isinstance(note, dict) or note.get("note_format") == "freeform":
+        return jsonify({"error": "A generated clinical SOAP note is required"}), 400
+
+    drafts = build_oscar_drafts(note)
+    if not drafts["encounter_note"].strip():
+        return jsonify({"error": "Encounter note is empty"}), 400
+    return jsonify({"drafts": drafts})
 
 
 @app.route("/api/submit-billing", methods=["POST"])
@@ -952,9 +1015,11 @@ def export_billing():
     if not isinstance(note, dict) or note.get("note_format") == "freeform":
         return jsonify({"error": "No clinical note available to export"}), 400
 
-    icd9_codes = note.get("icd9_codes") or []
+    icd9_codes = data.get("icd9_codes", note.get("icd9_codes")) or []
     if isinstance(icd9_codes, str):
         icd9_codes = [icd9_codes]
+    if not isinstance(icd9_codes, list):
+        return jsonify({"error": "ICD-9 diagnosis codes must be a list of codes"}), 400
     if not icd9_codes:
         return jsonify({"error": "The note has no ICD-9 diagnosis codes to export"}), 400
 
@@ -996,7 +1061,8 @@ def export_billing():
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
     try:
-        row_number = append_billing_export_row(row, str(BILLING_EXPORT_FILE))
+        export_file = _billing_export_file_for(date_of_service)
+        row_number = append_billing_export_row(row, str(export_file))
     except ValueError as exc:
         app.logger.warning("Billing workbook export blocked: %s", exc)
         return jsonify({"error": str(exc)}), 409
@@ -1006,6 +1072,7 @@ def export_billing():
     return jsonify({
         "status": "exported",
         "row": row_number,
+        "workbook": export_file.name,
         "billing_item": row["billing_item"],
         "date_of_service": row["date_of_service"],
         "start_time": row["start_time"],
@@ -1021,8 +1088,11 @@ def list_billing_workbooks():
     """List the current export and archived billing workbooks available to edit."""
     workbooks = []
     candidates = []
-    if BILLING_EXPORT_FILE.is_file():
-        candidates.append(("current", BILLING_EXPORT_FILE))
+    candidates.extend(
+        ("current", path)
+        for path in BILLING_EXPORT_DIR.glob("*_billing_export*.xlsx")
+        if path.is_file() and not path.is_symlink()
+    )
     for archive_dir in BILLING_ARCHIVE_DIRS:
         if archive_dir.is_dir():
             candidates.extend(
@@ -1031,8 +1101,28 @@ def list_billing_workbooks():
                 if path.is_file() and not path.is_symlink()
             )
 
-    for folder, path in sorted(candidates, key=lambda item: (item[0] != "current", item[1].name)):
-        if not path.resolve().is_relative_to(BILLING_EXPORT_FILE.parent.resolve()):
+    today = datetime.now().date()
+
+    def workbook_sort_key(item):
+        folder, path = item
+        match = re.match(r"^(\d{8})_billing_export.*\.xlsx$", path.name)
+        service_date = None
+        if match:
+            try:
+                service_date = datetime.strptime(match.group(1), "%Y%m%d").date()
+            except ValueError:
+                pass
+        is_current_or_past = service_date is not None and service_date <= today
+        return (
+            not is_current_or_past,
+            -service_date.toordinal() if is_current_or_past else 0,
+            folder != "current",
+            path != BILLING_EXPORT_FILE,
+            path.name,
+        )
+
+    for folder, path in sorted(candidates, key=workbook_sort_key):
+        if not path.resolve().is_relative_to(BILLING_EXPORT_DIR.resolve()):
             continue
         try:
             workbook = load_workbook(path, read_only=True, data_only=True)
@@ -1101,18 +1191,21 @@ def save_billing_workbook():
     add_rows = data.get("add_rows", 0)
     new_rows = data.get("new_rows", [])
     delete_rows = data.get("delete_rows", [])
+    row_order = data.get("row_order")
     expected_mtime = data.get("modified_ns")
     if (
         not isinstance(sheet_name, str)
         or not isinstance(changes, list)
         or not isinstance(new_rows, list)
         or not isinstance(delete_rows, list)
+        or (row_order is not None and not isinstance(row_order, list))
         or not isinstance(add_rows, int)
         or isinstance(add_rows, bool)
         or add_rows < 0
         or add_rows > 100
         or len(new_rows) + add_rows > 100
-        or (not changes and not new_rows and not delete_rows and add_rows == 0)
+        or (row_order is not None and add_rows != 0)
+        or (not changes and not new_rows and not delete_rows and add_rows == 0 and row_order is None)
     ):
         return jsonify({"error": "Worksheet, valid cell edits, or added rows are required"}), 400
     if len(changes) > 1000:
@@ -1137,6 +1230,18 @@ def save_billing_workbook():
             workbook.close()
             return jsonify({"error": "Only existing data rows can be deleted"}), 400
         deleted_set = set(delete_rows)
+        if row_order is not None:
+            expected_order = {
+                *(f"row:{row}" for row in range(2, original_max_row + 1) if row not in deleted_set),
+                *(f"new:{index}" for index in range(len(new_rows))),
+            }
+            if (
+                any(not isinstance(identifier, str) for identifier in row_order)
+                or len(row_order) != len(expected_order)
+                or set(row_order) != expected_order
+            ):
+                workbook.close()
+                return jsonify({"error": "Row order must include each remaining worksheet row exactly once"}), 400
         if len(changes) > 1000:
             workbook.close()
             return jsonify({"error": "Save at most 1,000 edited cells at a time"}), 400
@@ -1206,6 +1311,37 @@ def save_billing_workbook():
             sheet.append(row_values)
         for _ in range(add_rows):
             sheet.append([""] + [None] * max(sheet.max_column - 1, 0))
+
+        if row_order is not None:
+            existing_rows = original_max_row - 1 - len(deleted_set)
+            source_rows = {}
+            for identifier in row_order:
+                if identifier.startswith("row:"):
+                    original_row = int(identifier[4:])
+                    source_row = original_row - sum(
+                        deleted_row < original_row for deleted_row in deleted_set
+                    )
+                else:
+                    source_row = existing_rows + 2 + int(identifier[4:])
+                source_rows[identifier] = [
+                    (
+                        cell.value,
+                        copy(cell._style),
+                        copy(cell.hyperlink),
+                        copy(cell.comment),
+                    )
+                    for cell in sheet[source_row]
+                ]
+
+            for target_row, identifier in enumerate(row_order, start=2):
+                for column, (value, style, hyperlink, comment) in enumerate(
+                    source_rows[identifier], start=1
+                ):
+                    cell = sheet.cell(row=target_row, column=column)
+                    cell.value = value
+                    cell._style = style
+                    cell.hyperlink = hyperlink
+                    cell.comment = comment
 
         file_mode = stat.S_IMODE(path.stat().st_mode)
         with tempfile.NamedTemporaryFile(

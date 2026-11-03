@@ -11,9 +11,9 @@ A local, private AI scribe for physicians. Records patient consultations, transc
 - 🔒 **Anti-hallucination rules** — virtual/phone visits explicitly flagged, no invented physical exam findings
 - 📋 **Note templates** — Standard, Mental Health, Neurology, Pediatric, Urgent Care
 - 📱 **Mobile-friendly** — accessible from your phone on the same WiFi network
-- 🏥 **OSCAR Pro integration** — post notes directly to EMR (optional)
-- 💰 **Billing assist** — age-banded BC telehealth items; prolonged counselling requires a counselling visit and 20 minutes (or clinician confirmation); XLSX export rounds times to five minutes and moves overlapping rows to the next open slot
-- 📊 **Billing export** — append a completed encounter to the configured Medical-Billing-Bot workbook
+- 🏥 **OSCAR Pro integration** — review and edit the encounter note plus supported Social History, Medical History, Ongoing Concerns, and Reminders drafts before explicitly saving selected entries (optional)
+- 💰 **Billing assist** — age-banded BC telehealth items; visits default to five minutes, with prolonged counselling billed for 20 minutes after 20 minutes elapsed or clinician confirmation; XLSX export moves overlapping rows to the next open slot
+- 📊 **Billing export** — append each encounter to the workbook for its service date, creating a dated workbook when needed
 - ✏️ **Workbook editor** — review and edit the current billing export and archived `.xlsx` workbooks in-app
 
 ---
@@ -92,6 +92,30 @@ OLLAMA_MODEL=llama3.2:3b      # or llama3.1:8b if you have ≥5 GB RAM
 WHISPER_MODEL=medium.en        # tiny.en → large-v3 (tradeoff: speed vs accuracy)
 PORT=5001
 ```
+
+### OSCAR note workflow
+
+The OSCAR button opens a review dialog before any chart changes. The encounter
+note is taken from the clinician-edited SOAP text. Longitudinal drafts are
+populated only from explicit corresponding note content (for example, `PMHx:`
+and `SHx:`); current concerns and follow-up reminders are included only when
+explicitly identified. Unsupported sections stay blank. Review/edit the text
+and select only the entries to save. The app matches the selected OSCAR patient
+by name and date of birth, and also by health number when one is supplied,
+before opening the chart. Each longitudinal entry is a separate OSCAR save
+action. If OSCAR stops partway through, the result reports completed entries
+and warns when the in-progress save may need manual verification before retrying.
+The status bar reports each automation stage. If the app-owned browser is still
+running but has no tabs, the next attempt recovers that idle browser before
+connecting Selenium.
+
+On macOS, the browser setup checks both system-wide and user-level Brave
+installations, matches ChromeDriver to Brave's installed major version, and
+sets the driver executable permission when needed. If driver matching still
+fails, set `BRAVE_VERSION` to the version shown in **Brave > About Brave** and
+restart the app. If OSCAR's debug port is already open, the app reuses it only
+when it verifies the listener has this app's dedicated browser profile; it
+won't terminate a browser owned by another automation.
 
 ---
 

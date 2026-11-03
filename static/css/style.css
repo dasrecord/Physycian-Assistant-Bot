@@ -667,6 +667,66 @@ select option { background: var(--surface2); }
   overflow-y: auto;
   padding: 20px;
 }
+.oscar-review-box {
+  width: min(800px, 96vw);
+  max-height: 92vh;
+}
+.oscar-review-identity {
+  color: var(--text2);
+  font-size: .82rem;
+  margin: -4px 0 10px;
+}
+.oscar-review-warning {
+  color: var(--text2);
+  font-size: .78rem;
+  padding: 9px 11px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface2);
+}
+.oscar-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.oscar-review-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text2);
+  font-size: .8rem;
+}
+.oscar-review-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+  font-weight: 600;
+}
+.oscar-review-title input { accent-color: var(--oscar); }
+.oscar-review-entry textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 70px;
+  padding: 8px 10px;
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: .8rem;
+}
+.oscar-review-entry textarea:focus { outline: none; border-color: var(--accent); }
+.oscar-review-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
 .xlsx-editor-box {
   display: flex;
   flex-direction: column;

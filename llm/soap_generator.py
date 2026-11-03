@@ -127,7 +127,7 @@ class SOAPGenerator:
             "Vitals: Not reported. General: Not examined.",
             "",
             "A:",
-            "[Primary diagnosis] - ICD9: ",
+            "[Primary diagnosis] (ICD9: [code])",
             "DDx: , , ",
             "",
             "P:",

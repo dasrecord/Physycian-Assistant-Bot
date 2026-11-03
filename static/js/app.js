@@ -85,7 +85,18 @@ socket.on('note_ready', note => {
   loadHistory();
 });
 
-socket.on('oscar_result',   r => setStatus(r.success ? 'Posted to OSCAR.' : 'OSCAR error: ' + r.error, r.success ? 'success' : 'error'));
+socket.on('oscar_result', r => {
+  const completed = (r.completed_sections || []).join(', ');
+  const uncertain = r.attempted_section
+    ? ` Check OSCAR's ${r.attempted_section.replace(/_/g, ' ')} entry before retrying; its save status may be uncertain.`
+    : '';
+  const message = r.success
+    ? (r.message || 'Selected content saved to OSCAR.')
+    : `OSCAR error${r.failed_at ? ` while ${r.failed_at}` : ''}: ${r.error}${completed ? ` Saved before failure: ${completed}.` : ''}${uncertain}`;
+  setStatus(message, r.success ? 'success' : 'error');
+  $('btn-oscar').disabled = !currentNote;
+  $('oscar-review-save').disabled = false;
+});
 socket.on('billing_result', r => setStatus(r.success ? 'Billing submitted.' : 'Billing error: ' + r.error, r.success ? 'success' : 'error'));
 
 // ── Status ────────────────────────────────────────────────────
@@ -627,10 +638,17 @@ function renderNote(note) {
     note.icd9_codes.forEach(code => {
       const span = document.createElement('span');
       span.className = 'icd9-chip';
+      span.dataset.code = code;
       span.textContent = code;
       chips.appendChild(span);
     });
   }
+}
+
+function getSelectedIcd9Codes() {
+  return Array.from($('icd9-chips').querySelectorAll('.icd9-chip'))
+    .map(chip => chip.dataset.code || chip.textContent.trim())
+    .filter(Boolean);
 }
 
 // ── Copy ──────────────────────────────────────────────────────
@@ -642,11 +660,92 @@ $('btn-copy').addEventListener('click', () => {
 // ── OSCAR ─────────────────────────────────────────────────────
 $('btn-oscar').addEventListener('click', async () => {
   if (!currentNote) return;
+  const patientName = $('patient-name').value.trim();
+  const patientDob = $('patient-dob').value;
+  if (!patientName) {
+    $('patient-name').focus();
+    setStatus('Enter the patient name in the top patient bar before preparing OSCAR entries.', 'error');
+    return;
+  }
+  if (!patientDob) {
+    $('patient-dob').focus();
+    setStatus('Enter the patient date of birth in the top patient bar before preparing OSCAR entries.', 'error');
+    return;
+  }
   currentNote.full_text = $('note-full').value;
-  await fetch('/api/post-to-oscar', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ soap_note: currentNote, patient_name: $('patient-name').value, patient_dob: $('patient-dob').value }),
-  });
+  setStatus('Preparing OSCAR entries for review…', 'info');
+  try {
+    const response = await fetch('/api/oscar-drafts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ soap_note: currentNote }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not prepare OSCAR entries.');
+
+    const fields = [
+      ['encounter_note', 'oscar-draft-encounter', 'oscar-save-encounter'],
+      ['social_history', 'oscar-draft-social', 'oscar-save-social'],
+      ['medical_history', 'oscar-draft-medical', 'oscar-save-medical'],
+      ['ongoing_concerns', 'oscar-draft-concerns', 'oscar-save-concerns'],
+      ['reminders', 'oscar-draft-reminders', 'oscar-save-reminders'],
+    ];
+    for (const [key, textareaId, checkboxId] of fields) {
+      const content = result.drafts[key] || '';
+      $(textareaId).value = content;
+      $(checkboxId).checked = Boolean(content.trim());
+    }
+    const healthCard = $('health-card').value.trim();
+    $('oscar-review-identity').textContent = `${patientName} · DOB ${patientDob}${healthCard ? ` · HIN ${healthCard}` : ''}`;
+    $('oscar-review-modal').classList.remove('hidden');
+  } catch (error) {
+    setStatus(`OSCAR draft error: ${error.message}`, 'error');
+  }
+});
+$('oscar-review-close').addEventListener('click', () => $('oscar-review-modal').classList.add('hidden'));
+$('oscar-review-cancel').addEventListener('click', () => $('oscar-review-modal').classList.add('hidden'));
+$('oscar-review-save').addEventListener('click', async () => {
+  const encounterNote = $('oscar-draft-encounter').value.trim();
+  if (!$('oscar-save-encounter').checked || !encounterNote) {
+    setStatus('Select a non-empty encounter note to save.', 'error');
+    return;
+  }
+  const longitudinalSections = {};
+  const sectionFields = [
+    ['social_history', 'oscar-save-social', 'oscar-draft-social'],
+    ['medical_history', 'oscar-save-medical', 'oscar-draft-medical'],
+    ['ongoing_concerns', 'oscar-save-concerns', 'oscar-draft-concerns'],
+    ['reminders', 'oscar-save-reminders', 'oscar-draft-reminders'],
+  ];
+  for (const [key, checkboxId, textareaId] of sectionFields) {
+    const value = $(textareaId).value.trim();
+    if ($(checkboxId).checked && value) longitudinalSections[key] = value;
+  }
+
+  const saveButton = $('oscar-review-save');
+  saveButton.disabled = true;
+  $('btn-oscar').disabled = true;
+  setStatus('Saving selected entries to OSCAR…', 'info');
+  try {
+    const response = await fetch('/api/post-to-oscar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        soap_note: encounterNote,
+        longitudinal_sections: longitudinalSections,
+        patient_name: $('patient-name').value.trim(),
+        patient_dob: $('patient-dob').value,
+        patient_health_card: $('health-card').value.trim(),
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not start OSCAR save.');
+    $('oscar-review-modal').classList.add('hidden');
+  } catch (error) {
+    saveButton.disabled = false;
+    $('btn-oscar').disabled = false;
+    setStatus(`OSCAR save error: ${error.message}`, 'error');
+  }
 });
 
 // ── Billing ───────────────────────────────────────────────────
@@ -687,6 +786,7 @@ async function exportBillingRow() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         soap_note: currentNote,
+        icd9_codes: getSelectedIcd9Codes(),
         patient_name: $('patient-name').value.trim(),
         patient_dob: $('patient-dob').value,
         health_card: $('health-card').value.trim(),
@@ -703,7 +803,7 @@ async function exportBillingRow() {
       ? ` Scheduled ${result.start_time}–${result.end_time} to avoid overlap.`
       : ` ${result.start_time}–${result.end_time}.`;
     setStatus(
-      `Billing row added (row ${result.row}, item ${result.billing_item}).${timeMessage}`,
+      `Billing row added (row ${result.row}, item ${result.billing_item}, ${result.workbook}).${timeMessage}`,
       'success'
     );
   } catch (error) {
@@ -725,9 +825,10 @@ let xlsxEditorRows = [];
 let xlsxEditorFileId = '';
 let xlsxEditorSheetName = '';
 let xlsxEditorDeletedRows = new Set();
+let xlsxEditorOrderChanged = false;
 
 function hasPendingWorkbookChanges() {
-  return xlsxEditorDeletedRows.size > 0 || xlsxEditorRows.some(row =>
+  return xlsxEditorOrderChanged || xlsxEditorDeletedRows.size > 0 || xlsxEditorRows.some(row =>
     row.sourceRow === null || row.values.some((value, column) =>
       String(value ?? '') !== String(xlsxEditorOriginal[row.sourceRow - 1][column] ?? '')
     )
@@ -737,11 +838,15 @@ function hasPendingWorkbookChanges() {
 function collectWorkbookChanges() {
   const changes = [];
   const newRows = [];
+  const rowOrder = [];
   for (const row of xlsxEditorRows) {
+    if (row.sourceRow === 1) continue;
     if (row.sourceRow === null) {
+      rowOrder.push(`new:${newRows.length}`);
       newRows.push(row.values);
       continue;
     }
+    rowOrder.push(`row:${row.sourceRow}`);
     row.values.forEach((value, column) => {
       if (String(value ?? '') !== String(xlsxEditorOriginal[row.sourceRow - 1][column] ?? '')) {
         changes.push({ row: row.sourceRow, column: column + 1, value: String(value ?? '') });
@@ -752,6 +857,7 @@ function collectWorkbookChanges() {
     changes,
     new_rows: newRows,
     delete_rows: Array.from(xlsxEditorDeletedRows),
+    row_order: xlsxEditorOrderChanged ? rowOrder : null,
   };
 }
 
@@ -784,6 +890,7 @@ $('xlsx-reload').addEventListener('click', () => {
 });
 $('xlsx-save').addEventListener('click', saveWorkbookEdits);
 $('xlsx-add-row').addEventListener('click', addWorkbookRow);
+$('xlsx-sort-date').addEventListener('click', sortWorkbookRowsByDate);
 
 async function openWorkbookEditor() {
   if (hasPendingWorkbookChanges() && !confirm('Discard unsaved workbook edits and reopen the editor?')) return;
@@ -791,6 +898,7 @@ async function openWorkbookEditor() {
   $('xlsx-editor-status').textContent = 'Loading workbooks…';
   $('xlsx-grid').replaceChildren();
   $('xlsx-save').disabled = true;
+  $('xlsx-sort-date').disabled = true;
   try {
     const response = await fetch('/api/xlsx/workbooks');
     const workbooks = await response.json();
@@ -808,6 +916,7 @@ async function openWorkbookEditor() {
       $('xlsx-sheet-select').replaceChildren();
       return;
     }
+    picker.value = workbooks[0].id;
     await loadWorkbookWorksheet();
   } catch (error) {
     $('xlsx-editor-status').textContent = `Could not load workbooks: ${error.message}`;
@@ -818,9 +927,10 @@ function closeWorkbookEditor() {
   if (hasPendingWorkbookChanges() && !confirm('Discard unsaved workbook edits?')) return;
   $('xlsx-editor-modal').classList.add('hidden');
   xlsxEditorDeletedRows.clear();
-  xlsxEditorRows = xlsxEditorOriginal.map((values, index) => ({
+  xlsxEditorOrderChanged = false;
+  xlsxEditorRows = xlsxEditorOriginal.slice(1).map((values, index) => ({
     values: [...values],
-    sourceRow: index + 1,
+    sourceRow: index + 2,
   }));
 }
 
@@ -831,9 +941,11 @@ async function loadWorkbookWorksheet() {
   xlsxEditorOriginal = [];
   xlsxEditorRows = [];
   xlsxEditorDeletedRows.clear();
+  xlsxEditorOrderChanged = false;
   $('xlsx-grid').replaceChildren();
   $('xlsx-editor-status').textContent = 'Loading worksheet…';
   $('xlsx-save').disabled = true;
+  $('xlsx-sort-date').disabled = true;
   try {
     const query = new URLSearchParams({ file });
     if (selectedSheet) query.set('sheet', selectedSheet);
@@ -844,9 +956,9 @@ async function loadWorkbookWorksheet() {
     xlsxEditorFileId = workbook.file;
     xlsxEditorSheetName = workbook.sheet;
     xlsxEditorOriginal = workbook.rows || [];
-    xlsxEditorRows = xlsxEditorOriginal.map((values, index) => ({
+    xlsxEditorRows = xlsxEditorOriginal.slice(1).map((values, index) => ({
       values: [...values],
-      sourceRow: index + 1,
+      sourceRow: index + 2,
     }));
     xlsxEditorDeletedRows.clear();
 
@@ -865,7 +977,7 @@ async function loadWorkbookWorksheet() {
     renderWorkbookGrid();
     const colCount = Math.max(0, ...xlsxEditorOriginal.map(row => row.length));
     $('xlsx-editor-status').textContent =
-      `${workbook.name} · ${workbook.sheet} · ${xlsxEditorOriginal.length} rows × ${colCount} columns`;
+      `${workbook.name} · ${workbook.sheet} · ${xlsxEditorRows.length} data rows × ${colCount} columns`;
   } catch (error) {
     $('xlsx-editor-status').textContent = `Could not load worksheet: ${error.message}`;
     $('xlsx-grid').replaceChildren();
@@ -875,7 +987,9 @@ async function loadWorkbookWorksheet() {
 function renderWorkbookGrid() {
   const table = $('xlsx-grid');
   table.replaceChildren();
-  if (!xlsxEditorRows.length) {
+  const sortColumns = findWorkbookSortColumns();
+  $('xlsx-sort-date').disabled = sortColumns.date < 0 && sortColumns.time < 0;
+  if (!xlsxEditorOriginal.length) {
     $('xlsx-editor-status').textContent = 'This worksheet is empty.';
     return;
   }
@@ -905,17 +1019,16 @@ function renderWorkbookGrid() {
     const tableRow = document.createElement('tr');
     const number = document.createElement('th');
     number.scope = 'row';
-    number.textContent = row.sourceRow === null ? 'new' : String(row.sourceRow);
-    if (rowIndex > 0) {
-      const deleteButton = document.createElement('button');
-      deleteButton.type = 'button';
-      deleteButton.className = 'xlsx-delete-row';
-      deleteButton.textContent = '×';
-      deleteButton.title = `Delete row ${row.sourceRow ?? 'new'}`;
-      deleteButton.setAttribute('aria-label', `Delete row ${row.sourceRow ?? 'new'}`);
-      deleteButton.addEventListener('click', () => deleteWorkbookRow(rowIndex));
-      number.appendChild(deleteButton);
-    }
+    const displayRow = row.sourceRow === null ? 'new' : String(rowIndex + 1);
+    number.textContent = displayRow;
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.className = 'xlsx-delete-row';
+    deleteButton.textContent = '×';
+    deleteButton.title = `Delete row ${displayRow}`;
+    deleteButton.setAttribute('aria-label', `Delete row ${displayRow}`);
+    deleteButton.addEventListener('click', () => deleteWorkbookRow(rowIndex));
+    number.appendChild(deleteButton);
     tableRow.appendChild(number);
     for (let column = 0; column < columnCount; column++) {
       const cell = document.createElement('td');
@@ -943,14 +1056,112 @@ function renderWorkbookGrid() {
   sizeWorkbookColumns(columnCount);
   const addedRows = xlsxEditorRows.filter(row => row.sourceRow === null).length;
   $('xlsx-editor-status').textContent =
-    `${xlsxEditorRows.length} rows × ${columnCount} columns · ${addedRows} new, ${xlsxEditorDeletedRows.size} deleted`;
+    `${xlsxEditorRows.length} data rows × ${columnCount} columns · ${addedRows} new, ${xlsxEditorDeletedRows.size} deleted`;
 }
 
 function updateWorkbookPendingStatus() {
   const saveButton = $('xlsx-save');
   const pending = hasPendingWorkbookChanges();
   saveButton.disabled = !pending;
-  if (pending) $('xlsx-editor-status').textContent = 'Unsaved cell, row addition, or row deletion';
+  if (pending) $('xlsx-editor-status').textContent = 'Unsaved workbook changes';
+}
+
+function findWorkbookSortColumns() {
+  const headers = xlsxEditorOriginal[0] || [];
+  const dateHeaders = new Set([
+    'date',
+    'date_of_service',
+    'date_of_visit',
+    'service_date',
+    'visit_date',
+  ]);
+  const timeHeaders = new Set(['start_time', 'service_time', 'time']);
+  const normalizedHeaders = headers.map(header =>
+    String(header ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_')
+  );
+  return {
+    date: normalizedHeaders.findIndex(header => dateHeaders.has(header)),
+    time: normalizedHeaders.findIndex(header => timeHeaders.has(header)),
+  };
+}
+
+function workbookDateSortValue(value) {
+  const text = String(value ?? '').trim();
+  let match = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (!match) match = text.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (match) {
+    const [, yearText, monthText, dayText] = match;
+    const year = Number(yearText);
+    const month = Number(monthText);
+    const day = Number(dayText);
+    const timestamp = Date.UTC(year, month - 1, day);
+    const date = new Date(timestamp);
+    if (date.getUTCFullYear() === year && date.getUTCMonth() === month - 1
+      && date.getUTCDate() === day) return timestamp;
+    return null;
+  }
+  match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!match) return null;
+  const [, monthText, dayText, yearText] = match;
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const timestamp = Date.UTC(year, month - 1, day);
+  const date = new Date(timestamp);
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1
+    && date.getUTCDate() === day ? timestamp : null;
+}
+
+function workbookTimeSortValue(value) {
+  const text = String(value ?? '').trim();
+  let match = text.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if (!match) match = text.match(/^(\d{3,4})$/);
+  if (!match) return null;
+  let hours;
+  let minutes;
+  let seconds = 0;
+  if (match[3] !== undefined || text.includes(':')) {
+    hours = Number(match[1]);
+    minutes = Number(match[2]);
+    seconds = Number(match[3] || 0);
+  } else {
+    const digits = match[1].padStart(4, '0');
+    hours = Number(digits.slice(0, 2));
+    minutes = Number(digits.slice(2));
+  }
+  if (hours > 23 || minutes > 59 || seconds > 59) return null;
+  return hours * 3600 + minutes * 60 + seconds;
+}
+
+function sortWorkbookRowsByDate() {
+  const { date: dateColumn, time: timeColumn } = findWorkbookSortColumns();
+  if (dateColumn < 0 && timeColumn < 0) {
+    $('xlsx-editor-status').textContent = 'No date or start time column found in this worksheet.';
+    return;
+  }
+  const before = [...xlsxEditorRows];
+  xlsxEditorRows = xlsxEditorRows
+    .map((row, index) => ({
+      row,
+      index,
+      date: dateColumn < 0 ? 0 : workbookDateSortValue(row.values[dateColumn]),
+      time: timeColumn < 0 ? null : workbookTimeSortValue(row.values[timeColumn]),
+    }))
+    .sort((left, right) => {
+      if (left.date === null && right.date !== null) return 1;
+      if (left.date !== null && right.date === null) return -1;
+      const byDate = (left.date ?? 0) - (right.date ?? 0);
+      if (byDate) return byDate;
+      if (left.time === null && right.time !== null) return 1;
+      if (left.time !== null && right.time === null) return -1;
+      return (left.time ?? 0) - (right.time ?? 0) || left.index - right.index;
+    })
+    .map(item => item.row);
+  if (before.some((row, index) => row !== xlsxEditorRows[index])) {
+    xlsxEditorOrderChanged = true;
+  }
+  renderWorkbookGrid();
+  updateWorkbookPendingStatus();
 }
 
 function deleteWorkbookRow(rowIndex) {
@@ -1039,6 +1250,7 @@ async function saveWorkbookEdits() {
         changes: workbookChanges.changes,
         new_rows: workbookChanges.new_rows,
         delete_rows: workbookChanges.delete_rows,
+        row_order: workbookChanges.row_order,
       }),
     });
     const result = await response.json();

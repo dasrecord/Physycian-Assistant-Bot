@@ -818,9 +818,9 @@ function closeWorkbookEditor() {
   if (hasPendingWorkbookChanges() && !confirm('Discard unsaved workbook edits?')) return;
   $('xlsx-editor-modal').classList.add('hidden');
   xlsxEditorDeletedRows.clear();
-  xlsxEditorRows = xlsxEditorOriginal.map((values, index) => ({
+  xlsxEditorRows = xlsxEditorOriginal.slice(1).map((values, index) => ({
     values: [...values],
-    sourceRow: index + 1,
+    sourceRow: index + 2,
   }));
 }
 
@@ -844,9 +844,9 @@ async function loadWorkbookWorksheet() {
     xlsxEditorFileId = workbook.file;
     xlsxEditorSheetName = workbook.sheet;
     xlsxEditorOriginal = workbook.rows || [];
-    xlsxEditorRows = xlsxEditorOriginal.map((values, index) => ({
+    xlsxEditorRows = xlsxEditorOriginal.slice(1).map((values, index) => ({
       values: [...values],
-      sourceRow: index + 1,
+      sourceRow: index + 2,
     }));
     xlsxEditorDeletedRows.clear();
 
@@ -875,7 +875,7 @@ async function loadWorkbookWorksheet() {
 function renderWorkbookGrid() {
   const table = $('xlsx-grid');
   table.replaceChildren();
-  if (!xlsxEditorRows.length) {
+  if (!xlsxEditorOriginal.length) {
     $('xlsx-editor-status').textContent = 'This worksheet is empty.';
     return;
   }
@@ -905,17 +905,16 @@ function renderWorkbookGrid() {
     const tableRow = document.createElement('tr');
     const number = document.createElement('th');
     number.scope = 'row';
-    number.textContent = row.sourceRow === null ? 'new' : String(row.sourceRow);
-    if (rowIndex > 0) {
-      const deleteButton = document.createElement('button');
-      deleteButton.type = 'button';
-      deleteButton.className = 'xlsx-delete-row';
-      deleteButton.textContent = '×';
-      deleteButton.title = `Delete row ${row.sourceRow ?? 'new'}`;
-      deleteButton.setAttribute('aria-label', `Delete row ${row.sourceRow ?? 'new'}`);
-      deleteButton.addEventListener('click', () => deleteWorkbookRow(rowIndex));
-      number.appendChild(deleteButton);
-    }
+    const displayRow = row.sourceRow === null ? 'new' : String(rowIndex + 1);
+    number.textContent = displayRow;
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.className = 'xlsx-delete-row';
+    deleteButton.textContent = '×';
+    deleteButton.title = `Delete row ${displayRow}`;
+    deleteButton.setAttribute('aria-label', `Delete row ${displayRow}`);
+    deleteButton.addEventListener('click', () => deleteWorkbookRow(rowIndex));
+    number.appendChild(deleteButton);
     tableRow.appendChild(number);
     for (let column = 0; column < columnCount; column++) {
       const cell = document.createElement('td');
@@ -943,7 +942,7 @@ function renderWorkbookGrid() {
   sizeWorkbookColumns(columnCount);
   const addedRows = xlsxEditorRows.filter(row => row.sourceRow === null).length;
   $('xlsx-editor-status').textContent =
-    `${xlsxEditorRows.length} rows × ${columnCount} columns · ${addedRows} new, ${xlsxEditorDeletedRows.size} deleted`;
+    `${xlsxEditorRows.length} data rows × ${columnCount} columns · ${addedRows} new, ${xlsxEditorDeletedRows.size} deleted`;
 }
 
 function updateWorkbookPendingStatus() {
@@ -956,7 +955,7 @@ function updateWorkbookPendingStatus() {
 function deleteWorkbookRow(rowIndex) {
   const row = xlsxEditorRows[rowIndex];
   if (!row || row.sourceRow === 1) return;
-  const rowLabel = row.sourceRow === null ? 'new row' : `row ${row.sourceRow}`;
+  const rowLabel = row.sourceRow === null ? 'new row' : `row ${rowIndex + 1}`;
   if (!confirm(`Delete ${rowLabel}? This takes effect when you save.`)) return;
   if (row.sourceRow !== null) xlsxEditorDeletedRows.add(row.sourceRow);
   xlsxEditorRows.splice(rowIndex, 1);

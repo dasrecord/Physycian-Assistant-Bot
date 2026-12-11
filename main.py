@@ -44,15 +44,20 @@ _oscar = None
 session: dict = {}
 
 TEMPLATES_FILE = Path(__file__).parent / "note_templates.json"
-BILLING_EXPORT_FILE = (
-    Path(__file__).resolve().parent.parent
-    / "Medical-Billing-Bot"
-    / "20261016_billing_export.xlsx"
-)
+BILLING_DIR = Path(__file__).resolve().parent.parent / "Medical-Billing-Bot"
 BILLING_ARCHIVE_DIRS = tuple(
-    BILLING_EXPORT_FILE.parent / folder
+    BILLING_DIR / folder
     for folder in ("archive", "archives")
 )
+
+
+def _current_billing_workbook():
+    """Newest YYYYMMDD_billing_export.xlsx in the billing folder (uploaded ones get moved to archives)."""
+    candidates = sorted(
+        p for p in BILLING_DIR.glob("*_billing_export.xlsx")
+        if p.is_file() and not p.is_symlink() and not p.name.startswith("~$")
+    )
+    return candidates[-1] if candidates else None
 
 
 def _ssl_context_from_env():
@@ -131,8 +136,8 @@ def _resolve_billing_workbook(file_id):
         return None
 
     if parts[0] == "current":
-        path = BILLING_EXPORT_FILE
-        if filename != path.name:
+        path = _current_billing_workbook()
+        if path is None or filename != path.name:
             return None
     else:
         archive_dir = next(
@@ -145,7 +150,7 @@ def _resolve_billing_workbook(file_id):
 
     if path.is_symlink() or not path.is_file():
         return None
-    if not path.resolve().is_relative_to(BILLING_EXPORT_FILE.parent.resolve()):
+    if not path.resolve().is_relative_to(BILLING_DIR.resolve()):
         return None
     return path
 
@@ -995,8 +1000,11 @@ def export_billing():
         )
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
+    workbook_path = _current_billing_workbook()
+    if workbook_path is None:
+        return jsonify({"error": f"No *_billing_export.xlsx workbook found in {BILLING_DIR}. Create one with the billing bot first."}), 409
     try:
-        row_number = append_billing_export_row(row, str(BILLING_EXPORT_FILE))
+        row_number = append_billing_export_row(row, str(workbook_path))
     except ValueError as exc:
         app.logger.warning("Billing workbook export blocked: %s", exc)
         return jsonify({"error": str(exc)}), 409
@@ -1021,8 +1029,9 @@ def list_billing_workbooks():
     """List the current export and archived billing workbooks available to edit."""
     workbooks = []
     candidates = []
-    if BILLING_EXPORT_FILE.is_file():
-        candidates.append(("current", BILLING_EXPORT_FILE))
+    current = _current_billing_workbook()
+    if current:
+        candidates.append(("current", current))
     for archive_dir in BILLING_ARCHIVE_DIRS:
         if archive_dir.is_dir():
             candidates.extend(
@@ -1032,7 +1041,7 @@ def list_billing_workbooks():
             )
 
     for folder, path in sorted(candidates, key=lambda item: (item[0] != "current", item[1].name)):
-        if not path.resolve().is_relative_to(BILLING_EXPORT_FILE.parent.resolve()):
+        if not path.resolve().is_relative_to(BILLING_DIR.resolve()):
             continue
         try:
             workbook = load_workbook(path, read_only=True, data_only=True)

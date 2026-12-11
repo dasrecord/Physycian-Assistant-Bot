@@ -27,7 +27,7 @@ from config import (
 )
 from transcription.stt import WhisperTranscriber, set_correction_callback
 from llm.soap_generator import SOAPGenerator
-from emr.oscar import OscarEMR, build_oscar_drafts, HISTORY_SECTIONS
+from emr.oscar import OscarEMR, build_oscar_drafts, parse_pharmacy, HISTORY_SECTIONS
 
 NOTES_DIR = os.path.join(SESSION_DIR, "notes")
 os.makedirs(NOTES_DIR, exist_ok=True)
@@ -947,6 +947,143 @@ def post_to_oscar():
         _oscar_post_lock.release()
         raise
     return jsonify({"status": "posting"})
+
+
+@app.route("/api/daysheet", methods=["POST"])
+def daysheet():
+    """Read-only: day sheet + PHN/DOB identity check + preliminary plan from the Well Health note."""
+    data = request.get_json(silent=True) or {}
+    if not _oscar_post_lock.acquire(blocking=False):
+        return jsonify({"error": "An OSCAR task is already running"}), 409
+    try:
+        from emr import daysheet as ds
+        result = get_oscar().read_day_sheet(date=data.get("date"), with_identity=True, with_notes=True)
+        if not result.get("success"):
+            return jsonify(result), 502
+        for a in result["appointments"]:
+            note = ds.find_prepopulated(a.pop("notes", []))
+            parsed = ds.parse_note(note) if note else None
+            a["has_note"] = bool(parsed)
+            a["parsed"] = parsed
+            a["plan"] = ds.preliminary_plan(parsed) if parsed else None
+        return jsonify(result)
+    finally:
+        _oscar_post_lock.release()
+
+
+@app.route("/api/oscar/demographic-by-phn", methods=["POST"])
+def demographic_by_phn():
+    data = request.get_json(silent=True) or {}
+    if not _oscar_post_lock.acquire(blocking=False):
+        return jsonify({"error": "An OSCAR task is already running"}), 409
+    try:
+        result = get_oscar().find_demographic_by_phn(data.get("phn", ""), data.get("patient_name", ""))
+        return jsonify(result), (200 if result.get("success") else 404)
+    finally:
+        _oscar_post_lock.release()
+
+
+@app.route("/api/rx/suggest", methods=["POST"])
+def rx_suggest():
+    data = request.get_json(silent=True)
+    note = data.get("soap_note") if isinstance(data, dict) else None
+    if not isinstance(note, (dict, str)) or not note:
+        return jsonify({"error": "A SOAP note is required"}), 400
+    from emr import rx_resolver
+
+    pharmacy = parse_pharmacy(str(data.get("patient_submitted_info") or ""))
+    intents = []
+    for intent in rx_resolver.suggest(note):
+        intent["candidates"] = [
+            {
+                "key": c["key"],
+                "score": c["score"],
+                "matched_on": c["matched_on"],
+                "source": c["entry"]["source"],
+                "indications": [i["indication"] for i in c["entry"].get("indications", [])],
+                "verified_in_oscar": c["entry"].get("verified_in_oscar"),
+                "item": rx_resolver.to_item(c["entry"]),
+            }
+            for c in intent["candidates"]
+        ]
+        intents.append(intent)
+    return jsonify({
+        "intents": intents,
+        "pharmacy": pharmacy,
+        "pharmacist_note_default": next(
+            (c["item"]["pharmacist_note"] for i in intents for c in i["candidates"][:1] if c["item"]["pharmacist_note"]),
+            "",
+        ),
+    })
+
+
+@app.route("/api/rx/prefill", methods=["POST"])
+def rx_prefill():
+    """Prefill the Rx pad and open OSCAR's review modal. The physician signs and sends."""
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid prescription request"}), 400
+    demographic_no = str(data.get("demographic_no") or "").strip()
+    if not re.fullmatch(r"\d{1,12}", demographic_no):
+        return jsonify({"error": "A numeric OSCAR demographic number is required"}), 400
+    items = data.get("items")
+    if not isinstance(items, list) or not items or len(items) > 6:
+        return jsonify({"error": "Provide 1-6 prescription items"}), 400
+    pharmacy_text = str(data.get("pharmacy_text") or "")
+    note = str(data.get("pharmacist_note") or "")[:600]
+    sig_fav = str(data.get("signature_favourite") or "1")
+    pt_name = str(data.get("patient_name") or "").strip()
+    chosen = data.get("chosen_keys") if isinstance(data.get("chosen_keys"), list) else []
+    context = str(data.get("context_text") or "")
+    if not _oscar_post_lock.acquire(blocking=False):
+        return jsonify({"error": "An OSCAR action is already in progress"}), 429
+
+    def _run():
+        def report(msg):
+            socketio.emit("status", {"msg": msg, "level": "info"})
+        try:
+            oscar = get_oscar()
+            pharmacy_result = None
+            parsed = parse_pharmacy(pharmacy_text) if pharmacy_text else None
+            if parsed and parsed.get("fax"):
+                pharmacy_result = oscar.set_preferred_pharmacy(
+                    demographic_no, parsed.get("name", ""), parsed["fax"],
+                    expected_patient_name=pt_name, progress_callback=report,
+                )
+            result = oscar.prefill_prescription(
+                demographic_no,
+                [{k: it.get(k) for k in ("drug", "instructions", "quantity", "repeats", "comment") if it.get(k) is not None}
+                 for it in items],
+                expected_patient_name=pt_name,
+                progress_callback=report,
+                pharmacist_note=note,
+                open_review=True,
+                signature_favourite=sig_fav,
+            )
+            result["pharmacy_update"] = pharmacy_result
+            if result.get("success") and chosen:
+                from emr import rx_resolver
+                by_key = {rx_resolver.entry_key(e): e for e in rx_resolver.load_map()}
+                for k in chosen:
+                    if k in by_key:
+                        rx_resolver.record_choice(context, by_key[k])
+            socketio.emit("rx_result", result)
+            socketio.emit("status", {
+                "msg": result.get("next") if result.get("success") else f"Prescription prefill failed: {result.get('error')}",
+                "level": "success" if result.get("success") else "error",
+            })
+        except Exception as exc:
+            socketio.emit("rx_result", {"success": False, "error": str(exc)})
+            socketio.emit("status", {"msg": f"Prescription prefill failed: {exc}", "level": "error"})
+        finally:
+            _oscar_post_lock.release()
+
+    try:
+        threading.Thread(target=_run, daemon=True).start()
+    except Exception:
+        _oscar_post_lock.release()
+        raise
+    return jsonify({"status": "prefilling"})
 
 
 @app.route("/api/oscar-drafts", methods=["POST"])

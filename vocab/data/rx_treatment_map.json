@@ -1,0 +1,7066 @@
+[
+ {
+  "source": "favourite",
+  "favorite_id": 615,
+  "name": "ACETAMINOPHEN 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "ACETAMINOPHEN 500 MG TABLET",
+   "sig": "2 TAB PO TID PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "TID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "WEEK",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "analgesic/antipyretic",
+  "indications": [
+   {
+    "indication": "pain, fever",
+    "icd9": "780",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "tylenol",
+   "acetaminophen",
+   "paracetamol"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 590,
+  "name": "ACETAMINOPHEN 500 MG TABLET - Headache",
+  "oscar": {
+   "drug_search_name": "ACETAMINOPHEN 500 MG TABLET",
+   "sig": "2 TABS PO QID PRN FOR HEADACHE",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "QID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "3",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "analgesic/antipyretic",
+  "indications": [
+   {
+    "indication": "headache",
+    "icd9": "784",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "tylenol",
+   "headache"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 550,
+  "name": "ACETYLCYSTEINE 600 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "ACETYLCYSTEINE 600 MG CAPSULE",
+   "sig": "1 TAB PO OD PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "WEEK",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "mucolytic/antioxidant",
+  "indications": [
+   {
+    "indication": "chronic bronchitis / mucus",
+    "icd9": "491",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "nac",
+   "mucolytic"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 520,
+  "name": "ADDERALL XR 25 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "ADDERALL XR 25 MG CAPSULE",
+   "sig": "1 TAB PO OD",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "1",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "MONTH",
+   "repeats": "2",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "stimulant",
+  "indications": [
+   {
+    "indication": "ADHD",
+    "icd9": "314",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "controlled",
+   "triplicate"
+  ],
+  "keywords": [
+   "adderall",
+   "amphetamine",
+   "adhd"
+  ],
+  "pediatric": false,
+  "pharmacist_note": null,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 542,
+  "name": "AG-AMOXI CLAV 875 MG-125 MG ",
+  "oscar": {
+   "drug_search_name": "AG-AMOXI CLAV 875 MG-125 MG ",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "WEEK",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "penicillin+inhibitor",
+  "indications": [
+   {
+    "indication": "sinusitis",
+    "icd9": "461",
+    "icd9_desc": null
+   },
+   {
+    "indication": "bite/skin infection",
+    "icd9": "686",
+    "icd9_desc": null
+   },
+   {
+    "indication": "otitis media",
+    "icd9": "382",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "augmentin",
+   "amox clav"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 541,
+  "name": "AG-AZITHROMYCIN 250 MG TABLET - C&G",
+  "oscar": {
+   "drug_search_name": "AG-AZITHROMYCIN 250 MG TABLET",
+   "sig": "4 TABS PO x 1 DOSE",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "4",
+   "dispensing_units": "TABS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "macrolide",
+  "indications": [
+   {
+    "indication": "chlamydia",
+    "icd9": "079",
+    "icd9_desc": null
+   },
+   {
+    "indication": "gonorrhea (adjunct)",
+    "icd9": "098",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "sti"
+  ],
+  "keywords": [
+   "azithromycin",
+   "chlamydia",
+   "gonorrhea",
+   "c&g",
+   "sti"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 551,
+  "name": "AG-AZITHROMYCIN 250 MG TABLET - Pneumonia",
+  "oscar": {
+   "drug_search_name": "AG-AZITHROMYCIN 250 MG TABLET",
+   "sig": "2 TAB PO ON DAY ONE. FOLLOWED BY 1 TAB PO OD FOR FOUR DAYS",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "6",
+   "dispensing_units": "TABS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "macrolide",
+  "indications": [
+   {
+    "indication": "community acquired pneumonia",
+    "icd9": "486",
+    "icd9_desc": "Pneumonia, organism unspecified"
+   },
+   {
+    "indication": "bronchitis",
+    "icd9": "490",
+    "icd9_desc": "Bronchitis, not specified as acute or chronic"
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "z-pack",
+   "azithromycin",
+   "pneumonia"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 515,
+  "name": "AG-CLINDAMYCIN 300 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "AG-CLINDAMYCIN 300 MG CAPSULE",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "7",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "lincosamide",
+  "indications": [
+   {
+    "indication": "skin/soft tissue infection",
+    "icd9": "686",
+    "icd9_desc": null
+   },
+   {
+    "indication": "dental infection",
+    "icd9": "522",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "clindamycin",
+   "dental"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 505,
+  "name": "AG-ZOPICLONE 3.75 MG TABLET",
+  "oscar": {
+   "drug_search_name": "AG-ZOPICLONE 3.75 MG TABLET",
+   "sig": "1 TAB PO HS PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "1",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "MONTH",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "hypnotic",
+  "indications": [
+   {
+    "indication": "insomnia",
+    "icd9": "780",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "controlled"
+  ],
+  "keywords": [
+   "zopiclone",
+   "imovane",
+   "insomnia",
+   "sleep"
+  ],
+  "pediatric": false,
+  "pharmacist_note": null,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 506,
+  "name": "AMOXICILLIN 500 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "AMOXICILLIN 500 MG CAPSULE",
+   "sig": "1 TAB PO TID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "TID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "WEEK",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "penicillin",
+  "indications": [
+   {
+    "indication": "pharyngitis/strep",
+    "icd9": "034",
+    "icd9_desc": null
+   },
+   {
+    "indication": "sinusitis",
+    "icd9": "461",
+    "icd9_desc": null
+   },
+   {
+    "indication": "otitis media",
+    "icd9": "382",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "amoxicillin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 565,
+  "name": "AMOXICILLIN 500 MG CAPSULE - TRIPLE THERAPY",
+  "oscar": {
+   "drug_search_name": "AMOXICILLIN 500 MG CAPSULE",
+   "sig": "2 TABS PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "2",
+   "dispensing_units": "WEEKS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "penicillin",
+  "indications": [
+   {
+    "indication": "H. pylori eradication",
+    "icd9": "041",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "triple-therapy"
+  ],
+  "keywords": [
+   "h pylori",
+   "triple therapy",
+   "amoxicillin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": [
+   "2 TABS BID with qty 2 does not cover a 14 day course (expected 56); likely a per-pack placeholder."
+  ]
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 549,
+  "name": "APO-BETAHISTINE 16 MG TABLET",
+  "oscar": {
+   "drug_search_name": "APO-BETAHISTINE 16 MG TABLET",
+   "sig": "1 TAB PO TID PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "TID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "2",
+   "dispensing_units": "WEEKS",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antivertigo",
+  "indications": [
+   {
+    "indication": "vertigo / Meniere",
+    "icd9": "386",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "betahistine",
+   "vertigo",
+   "dizziness"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 509,
+  "name": "APO-FLUCONAZOLE 150 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "APO-FLUCONAZOLE 150 MG CAPSULE",
+   "sig": "1 TAB PO EVERY 72 HOURS FOR 3 DOSES TOTAL",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "3",
+   "dispensing_units": "TABS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "azole antifungal",
+  "indications": [
+   {
+    "indication": "vaginal candidiasis, recurrent/severe",
+    "icd9": "112",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "fluconazole",
+   "yeast",
+   "candida"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 503,
+  "name": "APO-FLUCONAZOLE 150 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "APO-FLUCONAZOLE 150 MG CAPSULE",
+   "sig": "1 TAB PO x 1 DOSE. CAN REPEAT DOSE IN 3 DAYS IF NEEDED.",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "3",
+   "dispensing_units": "TABS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "azole antifungal",
+  "indications": [
+   {
+    "indication": "vaginal candidiasis",
+    "icd9": "112",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "fluconazole",
+   "yeast",
+   "candida"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 516,
+  "name": "APO-METRONIDAZOLE 500 MG CAP",
+  "oscar": {
+   "drug_search_name": "APO-METRONIDAZOLE 500 MG CAP",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "7",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "nitroimidazole",
+  "indications": [
+   {
+    "indication": "bacterial vaginosis",
+    "icd9": "616",
+    "icd9_desc": null
+   },
+   {
+    "indication": "trichomonas",
+    "icd9": "131",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "sti"
+  ],
+  "keywords": [
+   "metronidazole",
+   "flagyl",
+   "bv",
+   "trich"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 567,
+  "name": "APO-PREDNISONE 5 MG TABLET - allergic angioedema",
+  "oscar": {
+   "drug_search_name": "APO-PREDNISONE 5 MG TABLET",
+   "sig": "4 TABS PO ON DAY 1, 3 TABS PO ON DAY 2, 2 TABS PO ON DAY 3, 1 TAB PO ON DAY 4",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "10",
+   "dispensing_units": "TABS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "corticosteroid",
+  "indications": [
+   {
+    "indication": "angioedema / urticaria",
+    "icd9": "995",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "steroid"
+  ],
+  "keywords": [
+   "prednisone",
+   "angioedema"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 510,
+  "name": "APX-CEPHALEX 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "APX-CEPHALEX 500 MG TABLET",
+   "sig": "1 TAB PO QID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "QID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "5",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "cephalosporin",
+  "indications": [
+   {
+    "indication": "skin infection/cellulitis",
+    "icd9": "682",
+    "icd9_desc": null
+   },
+   {
+    "indication": "UTI",
+    "icd9": "599",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "cephalexin",
+   "keflex"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 522,
+  "name": "AURO-VALACYCLOVIR 1,000 MG TAB",
+  "oscar": {
+   "drug_search_name": "AURO-VALACYCLOVIR 1,000 MG TAB",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "7",
+   "duration_unit": "D",
+   "quantity": "7",
+   "dispensing_units": "DAYS",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antiviral",
+  "indications": [
+   {
+    "indication": "herpes simplex - generic course",
+    "icd9": "054",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antiviral"
+  ],
+  "keywords": [
+   "valacyclovir",
+   "valtrex"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": [
+   "Indication unspecified (no suffix); confirm what this is for.",
+   "Quantity check: qty 7 != 2/day x 7 d = 14"
+  ]
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 553,
+  "name": "AURO-VALACYCLOVIR 1,000 MG TAB - Bell's Palsy",
+  "oscar": {
+   "drug_search_name": "AURO-VALACYCLOVIR 1,000 MG TAB",
+   "sig": "1 TAB PO TID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "TID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "7",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antiviral",
+  "indications": [
+   {
+    "indication": "Bell's palsy",
+    "icd9": "351",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antiviral"
+  ],
+  "keywords": [
+   "valacyclovir",
+   "bells palsy"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 552,
+  "name": "AURO-VALACYCLOVIR 1,000 MG TAB - genital recurrence",
+  "oscar": {
+   "drug_search_name": "AURO-VALACYCLOVIR 1,000 MG TAB",
+   "sig": "1 TAB PO OD",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "10",
+   "dispensing_units": "DAYS",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antiviral",
+  "indications": [
+   {
+    "indication": "genital herpes recurrence",
+    "icd9": "054",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antiviral",
+   "sti"
+  ],
+  "keywords": [
+   "valacyclovir",
+   "genital herpes",
+   "hsv"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 612,
+  "name": "BISMUTH SUBSALICYLATE 525 MG/15 ML ORAL SUSPENSION",
+  "oscar": {
+   "drug_search_name": "BISMUTH SUBSALICYLATE 525 MG/15 ML ORAL SUSPENSION",
+   "sig": "15 ML PO Q1H PRN (MAX 8 DOSES IN 24HRS)",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "Q1H",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "3",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antidiarrheal/antacid",
+  "indications": [
+   {
+    "indication": "diarrhea / dyspepsia",
+    "icd9": "787",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "pepto",
+   "bismuth"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 559,
+  "name": "BUDESONIDE 0.5 MG/2 ML NEBULIZATION COPD",
+  "oscar": {
+   "drug_search_name": "BUDESONIDE 0.5 MG/2 ML NEBULIZATION COPD",
+   "sig": "2 ML NEB BID PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "10",
+   "dispensing_units": "UNITS",
+   "repeats": "1",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "inhaled corticosteroid",
+  "indications": [
+   {
+    "indication": "COPD / asthma",
+    "icd9": "496",
+    "icd9_desc": "Chronic airway obstruction, not elsewhere classified"
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "budesonide",
+   "pulmicort",
+   "nebulizer"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 547,
+  "name": "CANESTEN COMBI-PAK COMFORTAB-3",
+  "oscar": {
+   "drug_search_name": "CANESTEN COMBI-PAK COMFORTAB-3",
+   "sig": "TAKE AS DIRECTED FOR 3 DAYS",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "3",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "PACK",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "azole antifungal",
+  "indications": [
+   {
+    "indication": "vulvovaginal candidiasis",
+    "icd9": "112",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "canesten",
+   "clotrimazole",
+   "yeast"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": [
+   "Combi-pak: quantity unit is the pack, not tablets."
+  ]
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 523,
+  "name": "CEFIXIME 400 MG TABLET",
+  "oscar": {
+   "drug_search_name": "CEFIXIME 400 MG TABLET",
+   "sig": "1 TAB PO OD",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "7",
+   "dispensing_units": "DAYS",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "cephalosporin",
+  "indications": [
+   {
+    "indication": "UTI / gonorrhea alt",
+    "icd9": "599",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "cefixime",
+   "suprax"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": [
+   "Generic cefixime 400 mg OD x7 - confirm indication."
+  ]
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 540,
+  "name": "CEFIXIME 400 MG TABLET - C&G",
+  "oscar": {
+   "drug_search_name": "CEFIXIME 400 MG TABLET",
+   "sig": "2 TABS PO x 1 DOSE",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "2",
+   "dispensing_units": " TABS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "cephalosporin",
+  "indications": [
+   {
+    "indication": "gonorrhea",
+    "icd9": "098",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "sti"
+  ],
+  "keywords": [
+   "cefixime",
+   "gonorrhea",
+   "c&g",
+   "sti"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 535,
+  "name": "CEPHALEXIN 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "CEPHALEXIN 500 MG TABLET",
+   "sig": "1 TAB PO QID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "QID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "5",
+   "dispensing_units": "DAYS",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "cephalosporin",
+  "indications": [
+   {
+    "indication": "skin infection/cellulitis",
+    "icd9": "682",
+    "icd9_desc": null
+   },
+   {
+    "indication": "UTI",
+    "icd9": "599",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "cephalexin",
+   "keflex"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 742,
+  "name": "CICLOPIROX OLAMINE 1 % LOTION",
+  "oscar": {
+   "drug_search_name": "CICLOPIROX OLAMINE 1 % LOTION",
+   "sig": "1 APPLICATION TO AFFECTED AREAS BID PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "60",
+   "dispensing_units": "GRAMS",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antifungal topical",
+  "indications": [
+   {
+    "indication": "tinea / seborrheic dermatitis",
+    "icd9": "110",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "ciclopirox",
+   "loprox"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 504,
+  "name": "CIPRODEX 0.3 %-0.1 % EAR DROPS",
+  "oscar": {
+   "drug_search_name": "CIPRODEX 0.3 %-0.1 % EAR DROPS",
+   "sig": "4 DROPS TO EACH EAR BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "7",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "otic quinolone+steroid",
+  "indications": [
+   {
+    "indication": "otitis externa",
+    "icd9": "380",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "ciprodex",
+   "swimmers ear",
+   "ear drops"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 557,
+  "name": "CIPROFLOXACIN 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "CIPROFLOXACIN 500 MG TABLET",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "5",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "fluoroquinolone",
+  "indications": [
+   {
+    "indication": "UTI",
+    "icd9": "599",
+    "icd9_desc": null
+   },
+   {
+    "indication": "traveller's diarrhea",
+    "icd9": "009",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "cipro",
+   "ciprofloxacin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 564,
+  "name": "CLARITHROMYCIN 500 MG TABLET - TRIPLE THERAPY",
+  "oscar": {
+   "drug_search_name": "CLARITHROMYCIN 500 MG TABLET",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "2",
+   "dispensing_units": "WEEKS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "macrolide",
+  "indications": [
+   {
+    "indication": "H. pylori eradication",
+    "icd9": "041",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "triple-therapy"
+  ],
+  "keywords": [
+   "h pylori",
+   "triple therapy",
+   "clarithromycin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": [
+   "BID with qty 2 does not cover 14 days (expected 28); likely a per-pack placeholder."
+  ]
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 526,
+  "name": "CLINDAMYCIN 300 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "CLINDAMYCIN 300 MG CAPSULE",
+   "sig": "1 TAB PO QID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "QID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "WEEK",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "lincosamide",
+  "indications": [
+   {
+    "indication": "skin/soft tissue infection",
+    "icd9": "686",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "clindamycin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 566,
+  "name": "CLOXACILLIN 125 MG/5 ML ORAL SOLUTION - Pediatic Impetigo",
+  "oscar": {
+   "drug_search_name": "CLOXACILLIN 125 MG/5 ML ORAL SOLUTION",
+   "sig": "5 ML PO Q6H",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "Q6H",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "WEEK",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "penicillinase-resistant penicillin",
+  "indications": [
+   {
+    "indication": "impetigo (pediatric)",
+    "icd9": "684",
+    "icd9_desc": "Impetigo"
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "pediatric"
+  ],
+  "keywords": [
+   "cloxacillin",
+   "impetigo"
+  ],
+  "pediatric": true,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 511,
+  "name": "COLCHICINE 0.6 MG TABLET",
+  "oscar": {
+   "drug_search_name": "COLCHICINE 0.6 MG TABLET",
+   "sig": "2 TABLETS PO x 1 DOSE. THEN 1 TABLET PO AFTER 1 HOUR. THEN 1 TAB PO OD UNTIL FLARE RESOLVES",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "8",
+   "dispensing_units": "TABS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antigout",
+  "indications": [
+   {
+    "indication": "acute gout flare",
+    "icd9": "274",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "colchicine",
+   "gout"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 781,
+  "name": "CPAP Machine",
+  "oscar": {
+   "drug_search_name": "CPAP Machine",
+   "sig": "Wear nightly as directed by sleep clinic.",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "UNIT",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "device",
+  "indications": [
+   {
+    "indication": "obstructive sleep apnea",
+    "icd9": "327",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "device"
+  ],
+  "keywords": [
+   "cpap",
+   "sleep apnea"
+  ],
+  "pediatric": false,
+  "pharmacist_note": null,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 518,
+  "name": "CYCLOBENZAPRINE 10 MG TABLET",
+  "oscar": {
+   "drug_search_name": "CYCLOBENZAPRINE 10 MG TABLET",
+   "sig": "1 TAB PO HS PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "WEEK",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "muscle relaxant",
+  "indications": [
+   {
+    "indication": "muscle spasm / back pain",
+    "icd9": "724",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "cyclobenzaprine",
+   "flexeril"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 578,
+  "name": "DERMOTIC OIL 0.01 % EAR DROPS - ear eczema",
+  "oscar": {
+   "drug_search_name": "DERMOTIC OIL 0.01 % EAR DROPS",
+   "sig": "5 drops into the affected ear twice daily for 7 to 14 days",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "14",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "BOTTLE",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "otic corticosteroid",
+  "indications": [
+   {
+    "indication": "ear eczema / otitis externa",
+    "icd9": "692",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "dermotic",
+   "ear eczema"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 500,
+  "name": "DEXTROMETHORPHAN-GUAIFENESIN 10 MG-100 MG/5 ML ORAL SYRUP",
+  "oscar": {
+   "drug_search_name": "DEXTROMETHORPHAN-GUAIFENESIN 10 MG-100 MG/5 ML ORAL SYRUP",
+   "sig": "5ML PO TID PRN FOR COUGH",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "TID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "5",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antitussive/expectorant",
+  "indications": [
+   {
+    "indication": "cough",
+    "icd9": "786",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "cough syrup",
+   "dm",
+   "guaifenesin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 507,
+  "name": "DICLOFEN 50MG-MISOP 200MCG TAB",
+  "oscar": {
+   "drug_search_name": "DICLOFEN 50MG-MISOP 200MCG TAB",
+   "sig": "1 TAB PO BID PRN FOR PAIN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "MONTH",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "NSAID+PPI-like prostaglandin",
+  "indications": [
+   {
+    "indication": "pain, inflammatory arthritis",
+    "icd9": "719",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "nsaid"
+  ],
+  "keywords": [
+   "arthrotec",
+   "diclofenac misoprostol"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 517,
+  "name": "DICLOFENAC EC 50 MG TABLET",
+  "oscar": {
+   "drug_search_name": "DICLOFENAC EC 50 MG TABLET",
+   "sig": "1 TAB PO BID PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "WEEK",
+   "repeats": "1",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "NSAID",
+  "indications": [
+   {
+    "indication": "musculoskeletal pain",
+    "icd9": "719",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "nsaid"
+  ],
+  "keywords": [
+   "diclofenac",
+   "voltaren"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 606,
+  "name": "DIMENHYDRINATE 50 MG TABLET",
+  "oscar": {
+   "drug_search_name": "DIMENHYDRINATE 50 MG TABLET",
+   "sig": "1 TAB PO BID PRN FOR NAUSEA",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "3",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antiemetic",
+  "indications": [
+   {
+    "indication": "nausea / motion sickness",
+    "icd9": "787",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "gravol",
+   "dimenhydrinate"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 583,
+  "name": "ERYTHROMYCIN 5 MG/GM EYE OINT - bacterial conjunctivitis",
+  "oscar": {
+   "drug_search_name": "ERYTHROMYCIN 5 MG/GM EYE OINT",
+   "sig": "Instill ~1 cm ribbon into affected eye(s) 4 times daily for 7 days",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "7",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "TUBE",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "ophthalmic antibiotic",
+  "indications": [
+   {
+    "indication": "bacterial conjunctivitis",
+    "icd9": "372",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "erythromycin",
+   "eye ointment",
+   "pink eye"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 572,
+  "name": "FLEXERIL 10 MG TABLET",
+  "oscar": {
+   "drug_search_name": "FLEXERIL 10 MG TABLET",
+   "sig": "1 TAB PO HS PRN FOR BACK SPASM",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "WEEK",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "muscle relaxant",
+  "indications": [
+   {
+    "indication": "back spasm",
+    "icd9": "724",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "flexeril",
+   "cyclobenzaprine"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 544,
+  "name": "GLYCOPYRROLATE Palliative",
+  "oscar": {
+   "drug_search_name": "GLYCOPYRROLATE Palliative",
+   "sig": "0.2 mg to 0.4 mg, Soln-Inj, SUBCUT, Q4H, PRN for oral secretions",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "0",
+   "dispensing_units": "",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "anticholinergic",
+  "indications": [
+   {
+    "indication": "palliative: oral secretions",
+    "icd9": "V66",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "palliative"
+  ],
+  "keywords": [
+   "glycopyrrolate",
+   "death rattle"
+  ],
+  "pediatric": false,
+  "pharmacist_note": null,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 512,
+  "name": "HYDROCORTISONE 1 % CREAM",
+  "oscar": {
+   "drug_search_name": "HYDROCORTISONE 1 % CREAM",
+   "sig": "Apply thin layer to affected areas once daily.",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "30",
+   "dispensing_units": "GRAMS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "topical corticosteroid",
+  "indications": [
+   {
+    "indication": "dermatitis",
+    "icd9": "692",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "hydrocortisone",
+   "eczema"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 582,
+  "name": "HYDROCORTISONE 2.5 % CREAM - eyelid eczema",
+  "oscar": {
+   "drug_search_name": "HYDROCORTISONE 2.5 % CREAM",
+   "sig": "1 APPLICATION TO AFFECTED AREAS OD PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "30",
+   "dispensing_units": "GRAMS",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "topical corticosteroid",
+  "indications": [
+   {
+    "indication": "eyelid eczema",
+    "icd9": "373",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "hydrocortisone",
+   "eyelid"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 543,
+  "name": "HYDROMORPHONE Palliative",
+  "oscar": {
+   "drug_search_name": "HYDROMORPHONE Palliative",
+   "sig": "0.5 mg to 1 mg SUBCUT, Q1H, PRN for shortness of breath, pain or cough",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "2",
+   "dispensing_units": "",
+   "repeats": "1",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "opioid",
+  "indications": [
+   {
+    "indication": "palliative: dyspnea/pain/cough",
+    "icd9": "V66",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "palliative",
+   "controlled",
+   "triplicate"
+  ],
+  "keywords": [
+   "hydromorphone",
+   "dilaudid"
+  ],
+  "pediatric": false,
+  "pharmacist_note": null,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 521,
+  "name": "INDOMETHACIN 50 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "INDOMETHACIN 50 MG CAPSULE",
+   "sig": "1 TAB PO TID PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "TID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "WEEK",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "NSAID",
+  "indications": [
+   {
+    "indication": "acute gout / inflammatory pain",
+    "icd9": "274",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "nsaid"
+  ],
+  "keywords": [
+   "indomethacin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 618,
+  "name": "JUBLIA 10 % SOLUTION",
+  "oscar": {
+   "drug_search_name": "JUBLIA 10 % SOLUTION",
+   "sig": "JUBLIA 10 % SOLUTION\n1 APPLICATION DAILY\nQty:1 BOTTLE Repeats:0",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "BOTTLE",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "topical antifungal",
+  "indications": [
+   {
+    "indication": "onychomycosis",
+    "icd9": "110",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "jublia",
+   "efinaconazole",
+   "nail fungus"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": [
+   "Sig contains newline and 'Qty/Repeats' text; clean it."
+  ]
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 560,
+  "name": "LAMISIL 1% CREAM",
+  "oscar": {
+   "drug_search_name": "LAMISIL 1% CREAM",
+   "sig": "1 APPLICATION TO APPFECTED AREAS ONCE DAILY UNTIL RESOLUTION",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "100",
+   "dispensing_units": "GRAMS",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "topical antifungal",
+  "indications": [
+   {
+    "indication": "tinea / jock itch / athlete's foot",
+    "icd9": "110",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "lamisil",
+   "terbinafine cream"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 563,
+  "name": "LANSOPRAZOLE DR 30 MG CAPSULE - TRIPLE THERAPY",
+  "oscar": {
+   "drug_search_name": "LANSOPRAZOLE DR 30 MG CAPSULE",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "2",
+   "dispensing_units": "WEEKS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "proton pump inhibitor",
+  "indications": [
+   {
+    "indication": "H. pylori eradication",
+    "icd9": "041",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "triple-therapy"
+  ],
+  "keywords": [
+   "lansoprazole",
+   "h pylori",
+   "triple therapy"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": [
+   "BID with qty 2 does not cover 14 days (expected 28); likely a per-pack placeholder."
+  ]
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 514,
+  "name": "MACROBID 100 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "MACROBID 100 MG CAPSULE",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "5",
+   "dispensing_units": "DAYS",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "urinary antibiotic",
+  "indications": [
+   {
+    "indication": "uncomplicated cystitis",
+    "icd9": "595",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "macrobid",
+   "nitrofurantoin",
+   "uti"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 533,
+  "name": "METRONIDAZOLE 500 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "METRONIDAZOLE 500 MG CAPSULE",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "7",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "nitroimidazole",
+  "indications": [
+   {
+    "indication": "bacterial vaginosis",
+    "icd9": "616",
+    "icd9_desc": null
+   },
+   {
+    "indication": "trichomonas",
+    "icd9": "131",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "sti"
+  ],
+  "keywords": [
+   "metronidazole",
+   "flagyl"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 558,
+  "name": "METRONIDAZOLE 500 MG CAPSULE - DIVERTICULITIS",
+  "oscar": {
+   "drug_search_name": "METRONIDAZOLE 500 MG CAPSULE",
+   "sig": "1 TAB PO TID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "TID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "5",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "nitroimidazole",
+  "indications": [
+   {
+    "indication": "diverticulitis (with another antibiotic)",
+    "icd9": "562",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "metronidazole",
+   "diverticulitis"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 556,
+  "name": "NAPROXEN 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "NAPROXEN 500 MG TABLET",
+   "sig": "1 TAB PO BID PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "2",
+   "dispensing_units": "WEEKS",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "NSAID",
+  "indications": [
+   {
+    "indication": "musculoskeletal pain, dysmenorrhea",
+    "icd9": "719",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "nsaid"
+  ],
+  "keywords": [
+   "naproxen",
+   "naprosyn"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 530,
+  "name": "NASONEX 50 MCG NASAL SPRAY",
+  "oscar": {
+   "drug_search_name": "NASONEX 50 MCG NASAL SPRAY",
+   "sig": "1 SPRAY TO BOTH NOSTRILS OD PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "BOTTLE",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "nasal corticosteroid",
+  "indications": [
+   {
+    "indication": "allergic rhinitis",
+    "icd9": "477",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "nasonex",
+   "mometasone"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 545,
+  "name": "NOZINAN 25 MG/ML AMPOULE Palliative",
+  "oscar": {
+   "drug_search_name": "NOZINAN 25 MG/ML AMPOULE Palliative",
+   "sig": "6.25 mg SUBCUT, Q1H, PRN  for delirium or agitation",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "2",
+   "dispensing_units": "",
+   "repeats": "1",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "phenothiazine",
+  "indications": [
+   {
+    "indication": "palliative: delirium/agitation",
+    "icd9": "V66",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "palliative"
+  ],
+  "keywords": [
+   "nozinan",
+   "methotrimeprazine"
+  ],
+  "pediatric": false,
+  "pharmacist_note": null,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 604,
+  "name": "NYSTATIN 100,000 UNIT/ML SUSP",
+  "oscar": {
+   "drug_search_name": "NYSTATIN 100,000 UNIT/ML SUSP",
+   "sig": "5ML swish in the mouth and retain for as long as possible (several minutes) before swallowing QID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "QID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "7",
+   "dispensing_units": "DAYS",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "antifungal",
+  "indications": [
+   {
+    "indication": "oral thrush",
+    "icd9": "112",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "nystatin",
+   "thrush"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 568,
+  "name": "OLOPATADINE 0.1 % EYE DROPS",
+  "oscar": {
+   "drug_search_name": "OLOPATADINE 0.1 % EYE DROPS",
+   "sig": "Instill 1 drop into each affected eye twice daily (allowing 6 to 8 hours between doses)",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "BOTTLE",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antihistamine ophthalmic",
+  "indications": [
+   {
+    "indication": "allergic conjunctivitis",
+    "icd9": "372",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "olopatadine",
+   "pataday",
+   "eye allergy"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 570,
+  "name": "ONRELTEA 0.33 % GEL - ROSACEA",
+  "oscar": {
+   "drug_search_name": "ONRELTEA 0.33 % GEL",
+   "sig": "Apply a pea-size amount once daily as a thin layer across the entire face covering the central forehead, each cheek, nose, and chin.",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "TUBE/CONTAINER",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "topical antirosacea",
+  "indications": [
+   {
+    "indication": "rosacea",
+    "icd9": "695",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "onreltea",
+   "brimonidine",
+   "rosacea"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 591,
+  "name": "PMS-SUMATRIPTAN 50 MG TABLET",
+  "oscar": {
+   "drug_search_name": "PMS-SUMATRIPTAN 50 MG TABLET",
+   "sig": "1 TABS PO X 1 DOSE AT FIRST SIGN OF MIGRAINE",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "6",
+   "dispensing_units": "TABS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "triptan",
+  "indications": [
+   {
+    "indication": "migraine",
+    "icd9": "346",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "sumatriptan",
+   "imitrex",
+   "migraine"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 613,
+  "name": "POLYETHYLENE GLYCOL 3350 17 GRAM ORAL POWDER PACKET",
+  "oscar": {
+   "drug_search_name": "POLYETHYLENE GLYCOL 3350 17 GRAM ORAL POWDER PACKET",
+   "sig": "17 GRAMS IN WATER PO",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "3",
+   "dispensing_units": "PACKS",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "osmotic laxative",
+  "indications": [
+   {
+    "indication": "constipation",
+    "icd9": "564",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "peg",
+   "restoralax",
+   "lax-a-day"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 600,
+  "name": "PRAZIQUANTEL 600 MG TABLET - Anthelmintic",
+  "oscar": {
+   "drug_search_name": "PRAZIQUANTEL 600 MG TABLET",
+   "sig": "1 TAB PO",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "TAB",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "anthelmintic",
+  "indications": [
+   {
+    "indication": "parasitic infection / traveller prophylaxis",
+    "icd9": "128",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "praziquantel"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 577,
+  "name": "PREDNISONE 5 MG TABLET - short allergy",
+  "oscar": {
+   "drug_search_name": "PREDNISONE 5 MG TABLET",
+   "sig": "3 TABS PO ON DAY 1, THEN 2 TABS PO ON DAY 2, THEN 1 TAB PO ON DAY 3",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "6",
+   "dispensing_units": "TABS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "corticosteroid",
+  "indications": [
+   {
+    "indication": "allergic reaction / dermatitis",
+    "icd9": "995",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "steroid"
+  ],
+  "keywords": [
+   "prednisone",
+   "allergy"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 524,
+  "name": "PSEUDOEPHEDRINE 60 MG TABLET",
+  "oscar": {
+   "drug_search_name": "PSEUDOEPHEDRINE 60 MG TABLET",
+   "sig": "1 TAB PO QID PRN (MAX 240MG PER DAY)",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "QID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "2",
+   "dispensing_units": "WEEKS",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "decongestant",
+  "indications": [
+   {
+    "indication": "nasal congestion",
+    "icd9": "477",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "pseudoephedrine",
+   "sudafed"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 502,
+  "name": "SALBUTAMOL HFA 100 MCG INHALER",
+  "oscar": {
+   "drug_search_name": "SALBUTAMOL HFA 100 MCG INHALER",
+   "sig": "1 PUFF TID PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "TID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "UNIT",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "SABA",
+  "indications": [
+   {
+    "indication": "asthma / bronchospasm",
+    "icd9": "493",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "salbutamol",
+   "ventolin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 519,
+  "name": "SHINGRIX",
+  "oscar": {
+   "drug_search_name": "SHINGRIX",
+   "sig": "0.5 CC IM x 1 DOSE Q2 MONTHS",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "2",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "DOSE",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "vaccine",
+  "indications": [
+   {
+    "indication": "herpes zoster prevention",
+    "icd9": "V04",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "vaccine"
+  ],
+  "keywords": [
+   "shingrix",
+   "zoster"
+  ],
+  "pediatric": false,
+  "pharmacist_note": null,
+  "review": true,
+  "review_notes": [
+   "Vaccine entry; consider whether it belongs under Rx favourites at all."
+  ]
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 546,
+  "name": "SULFATRIM DS 800 MG-160 MG TAB",
+  "oscar": {
+   "drug_search_name": "SULFATRIM DS 800 MG-160 MG TAB",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "4",
+   "dispensing_units": "WEEKS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "sulfonamide",
+  "indications": [
+   {
+    "indication": "UTI",
+    "icd9": "599",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "septra",
+   "bactrim",
+   "sulfatrim",
+   "tmp-smx"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 598,
+  "name": "SUMATRIPTAN 50 MG TABLET - MIGRAINE",
+  "oscar": {
+   "drug_search_name": "SUMATRIPTAN 50 MG TABLET",
+   "sig": "50 to 100 mg as a single dose (Ref). If symptoms persist or return, may repeat dose (usually same as first dose) after ?2 hours. Maximum dose: 100 mg/dose; 200 mg per 24 hours.",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "10",
+   "dispensing_units": "TABS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "triptan",
+  "indications": [
+   {
+    "indication": "migraine",
+    "icd9": "346",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "sumatriptan",
+   "imitrex",
+   "migraine"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": [
+   "Sig text is a pasted reference with a garbled '?2 hours'; clean it."
+  ]
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 527,
+  "name": "TEVA-VALACYCLOVIR 1,000 MG TAB (orolabial recurrent)",
+  "oscar": {
+   "drug_search_name": "TEVA-VALACYCLOVIR 1,000 MG TAB (orolabial recurrent)",
+   "sig": "2 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "DAY",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "antiviral",
+  "indications": [
+   {
+    "indication": "orolabial herpes (cold sore)",
+    "icd9": "054",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antiviral"
+  ],
+  "keywords": [
+   "valacyclovir",
+   "cold sore",
+   "orolabial"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 554,
+  "name": "TOBRAMYCIN 0.3 % EYE DROPS",
+  "oscar": {
+   "drug_search_name": "TOBRAMYCIN 0.3 % EYE DROPS",
+   "sig": "1 DROP TO EACH EYE BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "1",
+   "dispensing_units": "BOTTLE",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "ophthalmic antibiotic",
+  "indications": [
+   {
+    "indication": "bacterial conjunctivitis",
+    "icd9": "372",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "tobramycin",
+   "tobrex",
+   "eye drops"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 525,
+  "name": "Triple Pack",
+  "oscar": {
+   "drug_search_name": "Triple Pack",
+   "sig": "1 TAB OF EACH TWICE DAILY",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "14",
+   "dispensing_units": "DAYS",
+   "repeats": "1",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "H. pylori combination pack",
+  "indications": [
+   {
+    "indication": "H. pylori eradication",
+    "icd9": "041",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "triple-therapy"
+  ],
+  "keywords": [
+   "triple pack",
+   "h pylori",
+   "hp-pac"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 501,
+  "name": "TYLENOL WITH CODEINE NO 3 TAB",
+  "oscar": {
+   "drug_search_name": "TYLENOL WITH CODEINE NO 3 TAB",
+   "sig": "1 TAB PO TID PRN",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "TID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "21",
+   "dispensing_units": "TABS",
+   "repeats": "0",
+   "prn": true,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "opioid combination",
+  "indications": [
+   {
+    "indication": "moderate pain",
+    "icd9": "780",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "controlled",
+   "triplicate"
+  ],
+  "keywords": [
+   "tylenol 3",
+   "t3",
+   "codeine"
+  ],
+  "pediatric": false,
+  "pharmacist_note": null,
+  "review": true,
+  "review_notes": [
+   "TID PRN with qty 21 = 7 days; matches."
+  ]
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 562,
+  "name": "VALACYCLOVIR 1,000 MG TABLET - SHINGLES",
+  "oscar": {
+   "drug_search_name": "VALACYCLOVIR 1,000 MG TABLET",
+   "sig": "1 TAB PO OD",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "OD",
+   "duration": "",
+   "duration_unit": "D",
+   "quantity": "7",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": true,
+  "drug_class": "antiviral",
+  "indications": [
+   {
+    "indication": "herpes zoster / shingles",
+    "icd9": "053",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antiviral"
+  ],
+  "keywords": [
+   "valacyclovir",
+   "shingles",
+   "zoster"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "favourite",
+  "favorite_id": 534,
+  "name": "VALACYCLOVIR 500 MG TABLET (orolabial recurrent)",
+  "oscar": {
+   "drug_search_name": "VALACYCLOVIR 500 MG TABLET (orolabial recurrent)",
+   "sig": "1 TAB PO BID",
+   "take_min": "0.0",
+   "take_max": "0.0",
+   "frequency_code": "BID",
+   "duration": "0",
+   "duration_unit": "D",
+   "quantity": "3",
+   "dispensing_units": "DAYS",
+   "repeats": "0",
+   "prn": false,
+   "no_subs": false
+  },
+  "in_favourites": true,
+  "verified_in_oscar": null,
+  "drug_class": "antiviral",
+  "indications": [
+   {
+    "indication": "orolabial herpes (cold sore)",
+    "icd9": "054",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antiviral"
+  ],
+  "keywords": [
+   "valacyclovir",
+   "cold sore",
+   "orolabial"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "DOXYCYCLINE 100 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "DOXYCYCLINE 100 MG CAPSULE",
+   "sig": "1 CAP PO BID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 14,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "tetracycline",
+  "indications": [
+   {
+    "indication": "chlamydia",
+    "icd9": "079",
+    "icd9_desc": null
+   },
+   {
+    "indication": "urethritis/cervicitis",
+    "icd9": "099",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "sti"
+  ],
+  "keywords": [
+   "doxycycline",
+   "chlamydia",
+   "sti",
+   "doxy"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "DOXYCYCLINE 100 MG TABLET",
+  "oscar": {
+   "drug_search_name": "DOXYCYCLINE 100 MG TABLET",
+   "sig": "1 TAB PO BID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 14,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "tetracycline",
+  "indications": [
+   {
+    "indication": "chlamydia",
+    "icd9": "079",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "sti"
+  ],
+  "keywords": [
+   "doxycycline",
+   "chlamydia"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "DOXYCYCLINE 100 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "DOXYCYCLINE 100 MG CAPSULE",
+   "sig": "1 CAP PO BID x 14 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 14,
+   "duration_unit": "D",
+   "quantity": 28,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "tetracycline",
+  "indications": [
+   {
+    "indication": "PID / epididymitis",
+    "icd9": "614",
+    "icd9_desc": null
+   },
+   {
+    "indication": "proctitis",
+    "icd9": "569",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "sti"
+  ],
+  "keywords": [
+   "doxycycline",
+   "pid",
+   "epididymitis"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "DOXYCYCLINE 100 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "DOXYCYCLINE 100 MG CAPSULE",
+   "sig": "2 CAP PO HS x 1 DAY",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "HS",
+   "duration": 1,
+   "duration_unit": "D",
+   "quantity": 2,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "tetracycline",
+  "indications": [
+   {
+    "indication": "doxy-PEP post-exposure STI prophylaxis (200 mg)",
+    "icd9": "V01",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "sti",
+   "prophylaxis"
+  ],
+  "keywords": [
+   "doxy pep",
+   "post exposure"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "METRONIDAZOLE 500 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "METRONIDAZOLE 500 MG CAPSULE",
+   "sig": "1 TAB PO BID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 14,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "nitroimidazole",
+  "indications": [
+   {
+    "indication": "bacterial vaginosis",
+    "icd9": "616",
+    "icd9_desc": null
+   },
+   {
+    "indication": "trichomonas",
+    "icd9": "131",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic",
+   "sti"
+  ],
+  "keywords": [
+   "metronidazole",
+   "bv",
+   "trich"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "NITROFURANTOIN MONOHYDRATE/MACROCRYSTALS 100 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "NITROFURANTOIN MONOHYDRATE/MACROCRYSTALS 100 MG CAPSULE",
+   "sig": "1 CAP PO BID x 5 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 5,
+   "duration_unit": "D",
+   "quantity": 10,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "urinary antibiotic",
+  "indications": [
+   {
+    "indication": "uncomplicated cystitis",
+    "icd9": "595",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "nitrofurantoin",
+   "macrobid",
+   "uti",
+   "cystitis"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "TRIMETHOPRIM 100 MG TABLET",
+  "oscar": {
+   "drug_search_name": "TRIMETHOPRIM 100 MG TABLET",
+   "sig": "1 TAB PO BID x 3 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 3,
+   "duration_unit": "D",
+   "quantity": 6,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "folate antagonist",
+  "indications": [
+   {
+    "indication": "uncomplicated cystitis",
+    "icd9": "595",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "trimethoprim",
+   "uti"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "SULFAMETHOXAZOLE 800 MG-TRIMETHOPRIM 160 MG TABLET",
+  "oscar": {
+   "drug_search_name": "SULFAMETHOXAZOLE 800 MG-TRIMETHOPRIM 160 MG TABLET",
+   "sig": "1 TAB PO BID x 3 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 3,
+   "duration_unit": "D",
+   "quantity": 6,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "sulfonamide",
+  "indications": [
+   {
+    "indication": "uncomplicated cystitis",
+    "icd9": "595",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "septra",
+   "bactrim",
+   "uti"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "FOSFOMYCIN TROMETHAMINE 3 GRAM ORAL PACKET",
+  "oscar": {
+   "drug_search_name": "FOSFOMYCIN TROMETHAMINE 3 GRAM ORAL PACKET",
+   "sig": "1 SACHET PO OD x 1 DAY",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 1,
+   "duration_unit": "D",
+   "quantity": 1,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "urinary antibiotic",
+  "indications": [
+   {
+    "indication": "uncomplicated cystitis, single dose",
+    "icd9": "595",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "fosfomycin",
+   "monurol",
+   "uti"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 1 SACHET(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CEPHALEXIN 500 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "CEPHALEXIN 500 MG CAPSULE",
+   "sig": "1 CAP PO QID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "QID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 28,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "cephalosporin",
+  "indications": [
+   {
+    "indication": "pyelonephritis step-down / cellulitis",
+    "icd9": "590",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "cephalexin",
+   "keflex"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CIPROFLOXACIN 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "CIPROFLOXACIN 500 MG TABLET",
+   "sig": "1 TAB PO BID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 14,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "fluoroquinolone",
+  "indications": [
+   {
+    "indication": "complicated UTI / pyelonephritis",
+    "icd9": "590",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "cipro",
+   "pyelonephritis"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "FLUCONAZOLE 150 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "FLUCONAZOLE 150 MG CAPSULE",
+   "sig": "1 CAP PO OD x 1 DAY",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 1,
+   "duration_unit": "D",
+   "quantity": 1,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "azole antifungal",
+  "indications": [
+   {
+    "indication": "vaginal candidiasis",
+    "icd9": "112",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "fluconazole",
+   "yeast",
+   "candida"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CLOTRIMAZOLE 2 % VAGINAL CREAM",
+  "oscar": {
+   "drug_search_name": "CLOTRIMAZOLE 2 % VAGINAL CREAM",
+   "sig": "1 APPLICATOR PV HS x 3 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "HS",
+   "duration": 3,
+   "duration_unit": "D",
+   "quantity": 3,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "azole antifungal",
+  "indications": [
+   {
+    "indication": "vaginal candidiasis",
+    "icd9": "112",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "clotrimazole",
+   "canesten",
+   "yeast"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 3 APPLICATOR(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "ACYCLOVIR 400 MG TABLET",
+  "oscar": {
+   "drug_search_name": "ACYCLOVIR 400 MG TABLET",
+   "sig": "1 TAB PO TID x 5 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 5,
+   "duration_unit": "D",
+   "quantity": 15,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antiviral",
+  "indications": [
+   {
+    "indication": "genital herpes recurrence",
+    "icd9": "054",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antiviral",
+   "sti"
+  ],
+  "keywords": [
+   "acyclovir",
+   "herpes"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "VALACYCLOVIR 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "VALACYCLOVIR 500 MG TABLET",
+   "sig": "1 TAB PO BID x 3 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 3,
+   "duration_unit": "D",
+   "quantity": 6,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antiviral",
+  "indications": [
+   {
+    "indication": "genital herpes recurrence (3 day)",
+    "icd9": "054",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antiviral",
+   "sti"
+  ],
+  "keywords": [
+   "valacyclovir",
+   "herpes"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "VALACYCLOVIR 1,000 MG TABLET",
+  "oscar": {
+   "drug_search_name": "VALACYCLOVIR 1,000 MG TABLET",
+   "sig": "1 TAB PO TID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 21,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antiviral",
+  "indications": [
+   {
+    "indication": "herpes zoster",
+    "icd9": "053",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antiviral"
+  ],
+  "keywords": [
+   "valacyclovir",
+   "shingles"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "VALACYCLOVIR 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "VALACYCLOVIR 500 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antiviral",
+  "indications": [
+   {
+    "indication": "genital herpes suppression",
+    "icd9": "054",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antiviral",
+   "sti"
+  ],
+  "keywords": [
+   "valacyclovir",
+   "suppression"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "AMOXICILLIN 500 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "AMOXICILLIN 500 MG CAPSULE",
+   "sig": "1 CAP PO TID x 10 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 10,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "penicillin",
+  "indications": [
+   {
+    "indication": "streptococcal pharyngitis",
+    "icd9": "034",
+    "icd9_desc": null
+   },
+   {
+    "indication": "acute otitis media",
+    "icd9": "382",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "amoxicillin",
+   "strep",
+   "otitis"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "PENICILLIN V POTASSIUM 300 MG TABLET",
+  "oscar": {
+   "drug_search_name": "PENICILLIN V POTASSIUM 300 MG TABLET",
+   "sig": "1 TAB PO QID x 10 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "QID",
+   "duration": 10,
+   "duration_unit": "D",
+   "quantity": 40,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "penicillin",
+  "indications": [
+   {
+    "indication": "streptococcal pharyngitis",
+    "icd9": "034",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "penicillin v",
+   "pen vk",
+   "strep throat"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "AMOXICILLIN 875 MG-POTASSIUM CLAVULANATE 125 MG TABLET",
+  "oscar": {
+   "drug_search_name": "AMOXICILLIN 875 MG-POTASSIUM CLAVULANATE 125 MG TABLET",
+   "sig": "1 TAB PO BID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 14,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "penicillin+inhibitor",
+  "indications": [
+   {
+    "indication": "sinusitis",
+    "icd9": "461",
+    "icd9_desc": null
+   },
+   {
+    "indication": "animal bite",
+    "icd9": "919",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "augmentin",
+   "sinusitis"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "AZITHROMYCIN 250 MG TABLET",
+  "oscar": {
+   "drug_search_name": "AZITHROMYCIN 250 MG TABLET",
+   "sig": "2 TAB PO ON DAY ONE. FOLLOWED BY 1 TAB PO OD FOR FOUR DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 1,
+   "duration_unit": "D",
+   "quantity": 6,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "macrolide",
+  "indications": [
+   {
+    "indication": "CAP / bronchitis (Z-pack, day 1 then 1 tab x4)",
+    "icd9": "486",
+    "icd9_desc": "Pneumonia, organism unspecified"
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "azithromycin",
+   "z-pack"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CLARITHROMYCIN 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "CLARITHROMYCIN 500 MG TABLET",
+   "sig": "1 TAB PO BID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 14,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "macrolide",
+  "indications": [
+   {
+    "indication": "CAP (penicillin allergy)",
+    "icd9": "486",
+    "icd9_desc": "Pneumonia, organism unspecified"
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "clarithromycin",
+   "biaxin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CEFPROZIL 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "CEFPROZIL 500 MG TABLET",
+   "sig": "1 TAB PO BID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 14,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "cephalosporin",
+  "indications": [
+   {
+    "indication": "pharyngitis / sinusitis (non-anaphylactic penicillin allergy)",
+    "icd9": "034",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "cefprozil",
+   "cefzil"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "PREDNISONE 50 MG TABLET",
+  "oscar": {
+   "drug_search_name": "PREDNISONE 50 MG TABLET",
+   "sig": "1 TAB PO OD x 5 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 5,
+   "duration_unit": "D",
+   "quantity": 5,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "corticosteroid",
+  "indications": [
+   {
+    "indication": "COPD / asthma exacerbation",
+    "icd9": "496",
+    "icd9_desc": "Chronic airway obstruction, not elsewhere classified"
+   }
+  ],
+  "tags": [
+   "steroid"
+  ],
+  "keywords": [
+   "prednisone",
+   "exacerbation"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "APO-SALBUTAMOL HFA 100 MCG",
+  "oscar": {
+   "drug_search_name": "APO-SALBUTAMOL HFA 100 MCG",
+   "sig": "2 PUFF INH QID PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "QID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 240,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "SABA",
+  "indications": [
+   {
+    "indication": "asthma / wheeze",
+    "icd9": "493",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "salbutamol",
+   "ventolin",
+   "puffer"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 240 PUFF(S) is a count estimate; set to package size in OSCAR. PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "FLUTICASONE PROPIONATE 125 MCG/DOSE INHALER",
+  "oscar": {
+   "drug_search_name": "FLUTICASONE PROPIONATE 125 MCG/DOSE INHALER",
+   "sig": "2 PUFF INH BID x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 120,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "inhaled corticosteroid",
+  "indications": [
+   {
+    "indication": "asthma maintenance",
+    "icd9": "493",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "flovent",
+   "fluticasone",
+   "asthma"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": false,
+  "review": true,
+  "review_notes": [
+   "Quantity 120 PUFF(S) is a count estimate; set to package size in OSCAR.",
+   "No exact OSCAR drug-database match; pick product manually. Candidates: TERBUTALINE 0.5 MG/DOSE BREATH ACTIVATED POWDER INHALER; QVAR 50 MCG/DOSE INHALER; QVAR100 MCG/DOSE INHALER"
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "SYMBICORT 200 TURBUHALER",
+  "oscar": {
+   "drug_search_name": "SYMBICORT 200 TURBUHALER",
+   "sig": "1 PUFF INH BID x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 60,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "ICS/LABA",
+  "indications": [
+   {
+    "indication": "asthma / COPD maintenance",
+    "icd9": "493",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "symbicort",
+   "ics laba"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 60 PUFF(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "MONTELUKAST 10 MG TABLET",
+  "oscar": {
+   "drug_search_name": "MONTELUKAST 10 MG TABLET",
+   "sig": "1 TAB PO HS x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "HS",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "leukotriene antagonist",
+  "indications": [
+   {
+    "indication": "asthma / allergic rhinitis",
+    "icd9": "477",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "montelukast",
+   "singulair"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "APO-MOMETASONE 50MCG NASAL SPR",
+  "oscar": {
+   "drug_search_name": "APO-MOMETASONE 50MCG NASAL SPR",
+   "sig": "2 SPRAY NASAL OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 60,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "nasal corticosteroid",
+  "indications": [
+   {
+    "indication": "allergic rhinitis",
+    "icd9": "477",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "nasonex",
+   "mometasone"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 60 SPRAY(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CETIRIZINE 10 MG TABLET",
+  "oscar": {
+   "drug_search_name": "CETIRIZINE 10 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antihistamine",
+  "indications": [
+   {
+    "indication": "allergic rhinitis / urticaria",
+    "icd9": "477",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "cetirizine",
+   "reactine",
+   "allergy"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "LORATADINE 10 MG TABLET",
+  "oscar": {
+   "drug_search_name": "LORATADINE 10 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antihistamine",
+  "indications": [
+   {
+    "indication": "allergic rhinitis",
+    "icd9": "477",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "loratadine",
+   "claritin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "OXYMETAZOLINE 0.05 % NASAL SPRAY",
+  "oscar": {
+   "drug_search_name": "OXYMETAZOLINE 0.05 % NASAL SPRAY",
+   "sig": "2 SPRAY NASAL BID x 3 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 3,
+   "duration_unit": "D",
+   "quantity": 12,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical decongestant",
+  "indications": [
+   {
+    "indication": "nasal congestion (max 3 days)",
+    "icd9": "460",
+    "icd9_desc": "Acute nasopharyngitis [common cold]"
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "oxymetazoline",
+   "otrivin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 12 SPRAY(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "MUPIROCIN 2 % TOPICAL OINTMENT",
+  "oscar": {
+   "drug_search_name": "MUPIROCIN 2 % TOPICAL OINTMENT",
+   "sig": "1 APPLICATION TOP TID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 21,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical antibiotic",
+  "indications": [
+   {
+    "indication": "impetigo",
+    "icd9": "684",
+    "icd9_desc": "Impetigo"
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "mupirocin",
+   "bactroban",
+   "impetigo"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 21 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "FUSIDIC ACID 2 % TOPICAL CREAM",
+  "oscar": {
+   "drug_search_name": "FUSIDIC ACID 2 % TOPICAL CREAM",
+   "sig": "1 APPLICATION TOP TID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 21,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical antibiotic",
+  "indications": [
+   {
+    "indication": "impetigo",
+    "icd9": "684",
+    "icd9_desc": "Impetigo"
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "fusidic acid",
+   "fucidin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 21 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "FUCIDIN 2 % OINTMENT",
+  "oscar": {
+   "drug_search_name": "FUCIDIN 2 % OINTMENT",
+   "sig": "1 APPLICATION TOP TID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 21,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical antibiotic",
+  "indications": [
+   {
+    "indication": "impetigo",
+    "icd9": "684",
+    "icd9_desc": "Impetigo"
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "fusidic acid",
+   "fucidin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": null,
+  "review": true,
+  "review_notes": [
+   "Quantity 21 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "BETAMETHASONE VALERATE 0.1 % TOPICAL CREAM",
+  "oscar": {
+   "drug_search_name": "BETAMETHASONE VALERATE 0.1 % TOPICAL CREAM",
+   "sig": "1 APPLICATION TOP BID x 14 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 14,
+   "duration_unit": "D",
+   "quantity": 28,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical corticosteroid",
+  "indications": [
+   {
+    "indication": "dermatitis / eczema",
+    "icd9": "692",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "betaderm",
+   "betamethasone",
+   "eczema"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 28 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "TRIAMCINOLONE ACETONIDE 0.1 % TOPICAL CREAM",
+  "oscar": {
+   "drug_search_name": "TRIAMCINOLONE ACETONIDE 0.1 % TOPICAL CREAM",
+   "sig": "1 APPLICATION TOP BID x 14 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 14,
+   "duration_unit": "D",
+   "quantity": 28,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical corticosteroid",
+  "indications": [
+   {
+    "indication": "dermatitis / eczema",
+    "icd9": "692",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "triamcinolone",
+   "aristocort"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 28 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CLOBETASOL 0.05 % TOPICAL CREAM",
+  "oscar": {
+   "drug_search_name": "CLOBETASOL 0.05 % TOPICAL CREAM",
+   "sig": "1 APPLICATION TOP BID x 14 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 14,
+   "duration_unit": "D",
+   "quantity": 28,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical corticosteroid (potent)",
+  "indications": [
+   {
+    "indication": "psoriasis / severe eczema",
+    "icd9": "696",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "clobetasol",
+   "dovobet",
+   "psoriasis"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 28 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "TERBINAFINE HCL 1 % TOPICAL CREAM",
+  "oscar": {
+   "drug_search_name": "TERBINAFINE HCL 1 % TOPICAL CREAM",
+   "sig": "1 APPLICATION TOP OD x 14 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 14,
+   "duration_unit": "D",
+   "quantity": 14,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical antifungal",
+  "indications": [
+   {
+    "indication": "tinea pedis/cruris/corporis",
+    "icd9": "110",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "terbinafine",
+   "lamisil",
+   "tinea"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 14 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CLOTRIMAZOLE 1 % CREAM",
+  "oscar": {
+   "drug_search_name": "CLOTRIMAZOLE 1 % CREAM",
+   "sig": "1 APPLICATION TOP BID x 28 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 28,
+   "duration_unit": "D",
+   "quantity": 56,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical antifungal",
+  "indications": [
+   {
+    "indication": "tinea",
+    "icd9": "110",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "clotrimazole",
+   "tinea"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 56 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "TERBINAFINE 250 MG TABLET",
+  "oscar": {
+   "drug_search_name": "TERBINAFINE 250 MG TABLET",
+   "sig": "1 TAB PO OD x 84 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 84,
+   "duration_unit": "D",
+   "quantity": 84,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "oral antifungal",
+  "indications": [
+   {
+    "indication": "onychomycosis",
+    "icd9": "110",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "terbinafine",
+   "nail fungus"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CLINDAMYCIN PHOSPHATE 1 % GEL",
+  "oscar": {
+   "drug_search_name": "CLINDAMYCIN PHOSPHATE 1 % GEL",
+   "sig": "1 APPLICATION TOP OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical antibiotic",
+  "indications": [
+   {
+    "indication": "acne",
+    "icd9": "706",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "clindamycin",
+   "acne"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": false,
+  "review": true,
+  "review_notes": [
+   "Quantity 30 APPLICATION(S) is a count estimate; set to package size in OSCAR.",
+   "No exact OSCAR drug-database match; pick product manually. Candidates: "
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "ADAPALENE 0.1 % TOPICAL GEL",
+  "oscar": {
+   "drug_search_name": "ADAPALENE 0.1 % TOPICAL GEL",
+   "sig": "1 APPLICATION TOP HS x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "HS",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "retinoid",
+  "indications": [
+   {
+    "indication": "acne",
+    "icd9": "706",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "differin",
+   "adapalene",
+   "acne"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 30 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CLINDAMYCIN 1 %-BENZOYL PEROXIDE 5 % TOPICAL GEL",
+  "oscar": {
+   "drug_search_name": "CLINDAMYCIN 1 %-BENZOYL PEROXIDE 5 % TOPICAL GEL",
+   "sig": "1 APPLICATION TOP OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical acne combo",
+  "indications": [
+   {
+    "indication": "acne",
+    "icd9": "706",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "clindoxyl",
+   "acne"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 30 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "DOXYCYCLINE 100 MG TABLET",
+  "oscar": {
+   "drug_search_name": "DOXYCYCLINE 100 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "tetracycline",
+  "indications": [
+   {
+    "indication": "acne / rosacea (months)",
+    "icd9": "706",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "doxycycline",
+   "acne"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "PERMETHRIN 5 % TOPICAL CREAM",
+  "oscar": {
+   "drug_search_name": "PERMETHRIN 5 % TOPICAL CREAM",
+   "sig": "1 APPLICATION TOP OD x 1 DAY",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 1,
+   "duration_unit": "D",
+   "quantity": 1,
+   "dispensing_units": null,
+   "repeats": 1,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "scabicide",
+  "indications": [
+   {
+    "indication": "scabies",
+    "icd9": "133",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "permethrin",
+   "scabies",
+   "nix"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 1 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "PERMETHRIN 1 % TOPICAL LIQUID",
+  "oscar": {
+   "drug_search_name": "PERMETHRIN 1 % TOPICAL LIQUID",
+   "sig": "1 APPLICATION TOP OD x 1 DAY",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 1,
+   "duration_unit": "D",
+   "quantity": 1,
+   "dispensing_units": null,
+   "repeats": 1,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "pediculicide",
+  "indications": [
+   {
+    "indication": "head lice",
+    "icd9": "132",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "lice",
+   "nix"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 1 APPLICATION(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "MEBENDAZOLE 100 MG TABLET",
+  "oscar": {
+   "drug_search_name": "MEBENDAZOLE 100 MG TABLET",
+   "sig": "1 TAB PO OD x 1 DAY",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 1,
+   "duration_unit": "D",
+   "quantity": 1,
+   "dispensing_units": null,
+   "repeats": 1,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "anthelmintic",
+  "indications": [
+   {
+    "indication": "pinworm",
+    "icd9": "127",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "vermox",
+   "pinworm"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "PANTOPRAZOLE DR 40 MG TABLET",
+  "oscar": {
+   "drug_search_name": "PANTOPRAZOLE DR 40 MG TABLET",
+   "sig": "1 TAB PO OD x 56 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 56,
+   "duration_unit": "D",
+   "quantity": 56,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "proton pump inhibitor",
+  "indications": [
+   {
+    "indication": "GERD / dyspepsia",
+    "icd9": "530",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "pantoprazole",
+   "pantoloc",
+   "gerd",
+   "reflux"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "OMEPRAZOLE 20 MG CAPSULE,DELAYED RELEASE",
+  "oscar": {
+   "drug_search_name": "OMEPRAZOLE 20 MG CAPSULE,DELAYED RELEASE",
+   "sig": "1 CAP PO OD x 56 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 56,
+   "duration_unit": "D",
+   "quantity": 56,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "proton pump inhibitor",
+  "indications": [
+   {
+    "indication": "GERD / dyspepsia",
+    "icd9": "530",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "omeprazole",
+   "losec"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "ONDANSETRON 4 MG TABLET",
+  "oscar": {
+   "drug_search_name": "ONDANSETRON 4 MG TABLET",
+   "sig": "1 TAB PO Q8H PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "Q8H",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 90,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "antiemetic",
+  "indications": [
+   {
+    "indication": "nausea / vomiting",
+    "icd9": "787",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "ondansetron",
+   "zofran",
+   "nausea"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "DOMPERIDONE 10 MG TABLET",
+  "oscar": {
+   "drug_search_name": "DOMPERIDONE 10 MG TABLET",
+   "sig": "1 TAB PO TID x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 90,
+   "dispensing_units": null,
+   "repeats": 1,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "prokinetic",
+  "indications": [
+   {
+    "indication": "gastroparesis / nausea",
+    "icd9": "787",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "domperidone",
+   "motilium"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "LOPERAMIDE 2 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "LOPERAMIDE 2 MG CAPSULE",
+   "sig": "1 CAP PO QID PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "QID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 120,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "antidiarrheal",
+  "indications": [
+   {
+    "indication": "diarrhea",
+    "icd9": "009",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "loperamide",
+   "imodium"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "AZITHROMYCIN 250 MG TABLET",
+  "oscar": {
+   "drug_search_name": "AZITHROMYCIN 250 MG TABLET",
+   "sig": "2 TAB PO OD x 3 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 3,
+   "duration_unit": "D",
+   "quantity": 6,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "macrolide",
+  "indications": [
+   {
+    "indication": "traveller's diarrhea",
+    "icd9": "009",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "azithromycin",
+   "traveller",
+   "diarrhea"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "DOCUSATE SODIUM 200 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "DOCUSATE SODIUM 200 MG CAPSULE",
+   "sig": "1 CAP PO BID x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 60,
+   "dispensing_units": null,
+   "repeats": 1,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "stool softener",
+  "indications": [
+   {
+    "indication": "constipation",
+    "icd9": "564",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "colace",
+   "docusate"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "SENNOSIDES 8.6 MG TABLET",
+  "oscar": {
+   "drug_search_name": "SENNOSIDES 8.6 MG TABLET",
+   "sig": "2 TAB PO HS x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "HS",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 60,
+   "dispensing_units": null,
+   "repeats": 1,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "stimulant laxative",
+  "indications": [
+   {
+    "indication": "constipation",
+    "icd9": "564",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "senokot",
+   "sennosides"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "HYOSCINE BUTYLBROMIDE 10 MG TABLET",
+  "oscar": {
+   "drug_search_name": "HYOSCINE BUTYLBROMIDE 10 MG TABLET",
+   "sig": "1 TAB PO TID PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 90,
+   "dispensing_units": null,
+   "repeats": 1,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "antispasmodic",
+  "indications": [
+   {
+    "indication": "abdominal cramping / IBS",
+    "icd9": "564",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "buscopan",
+   "ibs"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "IBUPROFEN 400 MG TABLET",
+  "oscar": {
+   "drug_search_name": "IBUPROFEN 400 MG TABLET",
+   "sig": "1 TAB PO TID PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 90,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "NSAID",
+  "indications": [
+   {
+    "indication": "pain / dysmenorrhea",
+    "icd9": "625",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "nsaid",
+   "otc"
+  ],
+  "keywords": [
+   "ibuprofen",
+   "advil"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "NAPROXEN 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "NAPROXEN 500 MG TABLET",
+   "sig": "1 TAB PO BID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 14,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "NSAID",
+  "indications": [
+   {
+    "indication": "musculoskeletal pain",
+    "icd9": "729",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "nsaid"
+  ],
+  "keywords": [
+   "naproxen",
+   "naprosyn"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "MELOXICAM 15 MG TABLET",
+  "oscar": {
+   "drug_search_name": "MELOXICAM 15 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "NSAID",
+  "indications": [
+   {
+    "indication": "osteoarthritis",
+    "icd9": "715",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "nsaid"
+  ],
+  "keywords": [
+   "meloxicam",
+   "mobicox"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "DICLOFENAC 1.5 % TOPICAL DROPS",
+  "oscar": {
+   "drug_search_name": "DICLOFENAC 1.5 % TOPICAL DROPS",
+   "sig": "40 DROPS TO AFFECTED KNEE QID x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "QID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 150,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical NSAID",
+  "indications": [
+   {
+    "indication": "knee osteoarthritis",
+    "icd9": "715",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "nsaid"
+  ],
+  "keywords": [
+   "pennsaid",
+   "diclofenac topical"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "RIZATRIPTAN 10 MG TABLET",
+  "oscar": {
+   "drug_search_name": "RIZATRIPTAN 10 MG TABLET",
+   "sig": "1 TAB PO OD PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "triptan",
+  "indications": [
+   {
+    "indication": "migraine",
+    "icd9": "346",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "rizatriptan",
+   "maxalt"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "TOPIRAMATE 25 MG TABLET",
+  "oscar": {
+   "drug_search_name": "TOPIRAMATE 25 MG TABLET",
+   "sig": "1 TAB PO HS x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "HS",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "anticonvulsant",
+  "indications": [
+   {
+    "indication": "migraine prophylaxis",
+    "icd9": "346",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "topiramate",
+   "topamax"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "GABAPENTIN 300 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "GABAPENTIN 300 MG CAPSULE",
+   "sig": "1 CAP PO HS x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "HS",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "gabapentinoid",
+  "indications": [
+   {
+    "indication": "neuropathic pain",
+    "icd9": "355",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "gabapentin",
+   "neurontin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "DIMENHYDRINATE 50 MG TABLET",
+  "oscar": {
+   "drug_search_name": "DIMENHYDRINATE 50 MG TABLET",
+   "sig": "1 TAB PO Q6H PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "Q6H",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 120,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "antiemetic/antivertigo",
+  "indications": [
+   {
+    "indication": "vertigo / motion sickness",
+    "icd9": "386",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "gravol",
+   "dimenhydrinate"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "BETAHISTINE 16 MG TABLET",
+  "oscar": {
+   "drug_search_name": "BETAHISTINE 16 MG TABLET",
+   "sig": "1 TAB PO TID x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 90,
+   "dispensing_units": null,
+   "repeats": 1,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antivertigo",
+  "indications": [
+   {
+    "indication": "Meniere / vertigo",
+    "icd9": "386",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "betahistine",
+   "serc"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "RAMIPRIL 5 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "RAMIPRIL 5 MG CAPSULE",
+   "sig": "1 CAP PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "ACE inhibitor",
+  "indications": [
+   {
+    "indication": "hypertension",
+    "icd9": "401",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "ramipril",
+   "altace",
+   "htn"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "PERINDOPRIL ERBUMINE 4 MG TABLET",
+  "oscar": {
+   "drug_search_name": "PERINDOPRIL ERBUMINE 4 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "ACE inhibitor",
+  "indications": [
+   {
+    "indication": "hypertension",
+    "icd9": "401",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "perindopril",
+   "coversyl"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "TELMISARTAN 40 MG TABLET",
+  "oscar": {
+   "drug_search_name": "TELMISARTAN 40 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "ARB",
+  "indications": [
+   {
+    "indication": "hypertension",
+    "icd9": "401",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "telmisartan",
+   "micardis"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "AMLODIPINE 5 MG TABLET",
+  "oscar": {
+   "drug_search_name": "AMLODIPINE 5 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "calcium channel blocker",
+  "indications": [
+   {
+    "indication": "hypertension",
+    "icd9": "401",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "amlodipine",
+   "norvasc"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "HYDROCHLOROTHIAZIDE 12.5 MG TABLET",
+  "oscar": {
+   "drug_search_name": "HYDROCHLOROTHIAZIDE 12.5 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "thiazide",
+  "indications": [
+   {
+    "indication": "hypertension",
+    "icd9": "401",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "hctz",
+   "hydrochlorothiazide"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "ATORVASTATIN 20 MG TABLET",
+  "oscar": {
+   "drug_search_name": "ATORVASTATIN 20 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "statin",
+  "indications": [
+   {
+    "indication": "hyperlipidemia",
+    "icd9": "272",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "atorvastatin",
+   "lipitor",
+   "cholesterol"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "ROSUVASTATIN 10 MG TABLET",
+  "oscar": {
+   "drug_search_name": "ROSUVASTATIN 10 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "statin",
+  "indications": [
+   {
+    "indication": "hyperlipidemia",
+    "icd9": "272",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "rosuvastatin",
+   "crestor",
+   "cholesterol"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "METFORMIN 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "METFORMIN 500 MG TABLET",
+   "sig": "1 TAB PO BID x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 60,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "biguanide",
+  "indications": [
+   {
+    "indication": "type 2 diabetes",
+    "icd9": "250",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "metformin",
+   "diabetes",
+   "glucophage"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "LEVOTHYROXINE 50 MCG TABLET",
+  "oscar": {
+   "drug_search_name": "LEVOTHYROXINE 50 MCG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "thyroid hormone",
+  "indications": [
+   {
+    "indication": "hypothyroidism",
+    "icd9": "244",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "levothyroxine",
+   "synthroid",
+   "euthyrox"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "ACETYLSALICYLIC ACID 81 MG TABLET,DELAYED RELEASE",
+  "oscar": {
+   "drug_search_name": "ACETYLSALICYLIC ACID 81 MG TABLET,DELAYED RELEASE",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antiplatelet",
+  "indications": [
+   {
+    "indication": "cardiovascular prevention",
+    "icd9": "414",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "asa",
+   "aspirin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "APO-SERTRALINE 50 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "APO-SERTRALINE 50 MG CAPSULE",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "SSRI",
+  "indications": [
+   {
+    "indication": "depression",
+    "icd9": "311",
+    "icd9_desc": "Depressive disorder, not elsewhere classified"
+   },
+   {
+    "indication": "anxiety",
+    "icd9": "300",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "sertraline",
+   "zoloft",
+   "ssri"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "ESCITALOPRAM 10 MG TABLET",
+  "oscar": {
+   "drug_search_name": "ESCITALOPRAM 10 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "SSRI",
+  "indications": [
+   {
+    "indication": "depression",
+    "icd9": "311",
+    "icd9_desc": "Depressive disorder, not elsewhere classified"
+   },
+   {
+    "indication": "anxiety",
+    "icd9": "300",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "escitalopram",
+   "cipralex",
+   "ssri"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "BUPROPION HCL XL 150 MG TABLET",
+  "oscar": {
+   "drug_search_name": "BUPROPION HCL XL 150 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "NDRI",
+  "indications": [
+   {
+    "indication": "depression",
+    "icd9": "311",
+    "icd9_desc": "Depressive disorder, not elsewhere classified"
+   },
+   {
+    "indication": "smoking cessation",
+    "icd9": "305",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "bupropion",
+   "wellbutrin",
+   "zyban"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "APO-VARENICLINE 1 MG TABLET",
+  "oscar": {
+   "drug_search_name": "APO-VARENICLINE 1 MG TABLET",
+   "sig": "1 TAB PO BID x 84 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 84,
+   "duration_unit": "D",
+   "quantity": 168,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "smoking cessation",
+  "indications": [
+   {
+    "indication": "smoking cessation",
+    "icd9": "305",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "varenicline",
+   "champix"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "HYDROXYZINE 25 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "HYDROXYZINE 25 MG CAPSULE",
+   "sig": "1 CAP PO HS PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "HS",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 1,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "antihistamine/anxiolytic",
+  "indications": [
+   {
+    "indication": "anxiety / pruritus",
+    "icd9": "300",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "hydroxyzine",
+   "atarax"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "MELATONIN 3 MG TABLET",
+  "oscar": {
+   "drug_search_name": "MELATONIN 3 MG TABLET",
+   "sig": "1 TAB PO HS PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "HS",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "sleep aid",
+  "indications": [
+   {
+    "indication": "insomnia",
+    "icd9": "780",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "melatonin",
+   "sleep"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "LEVONORGESTREL 1.5 MG TABLET",
+  "oscar": {
+   "drug_search_name": "LEVONORGESTREL 1.5 MG TABLET",
+   "sig": "1 TAB PO OD x 1 DAY",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 1,
+   "duration_unit": "D",
+   "quantity": 1,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "emergency contraception",
+  "indications": [
+   {
+    "indication": "emergency contraception",
+    "icd9": "917",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "plan b",
+   "levonorgestrel",
+   "morning after"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "ULIPRISTAL 30 MG TABLET",
+  "oscar": {
+   "drug_search_name": "ULIPRISTAL 30 MG TABLET",
+   "sig": "1 TAB PO OD x 1 DAY",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 1,
+   "duration_unit": "D",
+   "quantity": 1,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "emergency contraception",
+  "indications": [
+   {
+    "indication": "emergency contraception",
+    "icd9": "917",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "ella",
+   "ulipristal"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "TRANEXAMIC ACID 500 MG TABLET",
+  "oscar": {
+   "drug_search_name": "TRANEXAMIC ACID 500 MG TABLET",
+   "sig": "2 TAB PO TID x 5 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 5,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antifibrinolytic",
+  "indications": [
+   {
+    "indication": "heavy menstrual bleeding",
+    "icd9": "626",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "tranexamic",
+   "cyklokapron",
+   "heavy periods"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "NORETHINDRONE ACETATE 5 MG TABLET",
+  "oscar": {
+   "drug_search_name": "NORETHINDRONE ACETATE 5 MG TABLET",
+   "sig": "1 TAB PO BID x 10 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 10,
+   "duration_unit": "D",
+   "quantity": 20,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "progestin",
+  "indications": [
+   {
+    "indication": "abnormal uterine bleeding",
+    "icd9": "626",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "norethindrone",
+   "aygestin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "ESTRADIOL 10 MCG VAGINAL TABLET",
+  "oscar": {
+   "drug_search_name": "ESTRADIOL 10 MCG VAGINAL TABLET",
+   "sig": "1 TAB PV OD x 14 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 14,
+   "duration_unit": "D",
+   "quantity": 14,
+   "dispensing_units": null,
+   "repeats": 3,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "topical estrogen",
+  "indications": [
+   {
+    "indication": "vaginal atrophy",
+    "icd9": "627",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "estrace",
+   "vaginal estrogen"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "TADALAFIL 20 MG TABLET",
+  "oscar": {
+   "drug_search_name": "TADALAFIL 20 MG TABLET",
+   "sig": "1 TAB PO OD PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "PDE5 inhibitor",
+  "indications": [
+   {
+    "indication": "erectile dysfunction",
+    "icd9": "607",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "tadalafil",
+   "cialis",
+   "ed"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "SILDENAFIL 100 MG TABLET",
+  "oscar": {
+   "drug_search_name": "SILDENAFIL 100 MG TABLET",
+   "sig": "1 TAB PO OD PRN x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": true,
+   "no_subs": false
+  },
+  "drug_class": "PDE5 inhibitor",
+  "indications": [
+   {
+    "indication": "erectile dysfunction",
+    "icd9": "607",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "sildenafil",
+   "viagra",
+   "ed"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "PRN: confirm quantity/limit."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "POLYMYXIN B-GRAMICIDIN OPHTHALMIC SOLUTION",
+  "oscar": {
+   "drug_search_name": "POLYMYXIN B-GRAMICIDIN OPHTHALMIC SOLUTION",
+   "sig": "2 DROPS OPHTH QID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "QID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 56,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "ophthalmic antibiotic",
+  "indications": [
+   {
+    "indication": "bacterial conjunctivitis",
+    "icd9": "372",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "polysporin drops",
+   "pink eye"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": false,
+  "review": true,
+  "review_notes": [
+   "Quantity 56 DROPS(S) is a count estimate; set to package size in OSCAR.",
+   "No exact OSCAR drug-database match; pick product manually. Candidates: "
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "MOXIFLOXACIN 0.5 % EYE DROPS",
+  "oscar": {
+   "drug_search_name": "MOXIFLOXACIN 0.5 % EYE DROPS",
+   "sig": "1 DROP OPHTH TID x 7 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "TID",
+   "duration": 7,
+   "duration_unit": "D",
+   "quantity": 21,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "ophthalmic antibiotic",
+  "indications": [
+   {
+    "indication": "bacterial conjunctivitis",
+    "icd9": "372",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "antibiotic"
+  ],
+  "keywords": [
+   "vigamox",
+   "moxifloxacin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 21 DROP(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "KETOTIFEN 0.025 % EYE DROPS",
+  "oscar": {
+   "drug_search_name": "KETOTIFEN 0.025 % EYE DROPS",
+   "sig": "1 DROP OPHTH BID x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 60,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "ophthalmic antihistamine",
+  "indications": [
+   {
+    "indication": "allergic conjunctivitis",
+    "icd9": "372",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "zaditor",
+   "ketotifen"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": [
+   "Quantity 60 DROP(S) is a count estimate; set to package size in OSCAR."
+  ]
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CHOLECALCIFEROL (VITAMIN D3) 1,000 UNIT (25 MCG) TABLET",
+  "oscar": {
+   "drug_search_name": "CHOLECALCIFEROL (VITAMIN D3) 1,000 UNIT (25 MCG) TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "vitamin",
+  "indications": [
+   {
+    "indication": "vitamin D deficiency",
+    "icd9": "268",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "vitamin d",
+   "cholecalciferol"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "FERROUS FUMARATE 300 MG (100 MG IRON) TABLET",
+  "oscar": {
+   "drug_search_name": "FERROUS FUMARATE 300 MG (100 MG IRON) TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "iron",
+  "indications": [
+   {
+    "indication": "iron deficiency",
+    "icd9": "280",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "iron",
+   "ferrous",
+   "anemia"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "CYANOCOBALAMIN (VIT B-12) 1,000 MCG TABLET",
+  "oscar": {
+   "drug_search_name": "CYANOCOBALAMIN (VIT B-12) 1,000 MCG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "vitamin",
+  "indications": [
+   {
+    "indication": "B12 deficiency",
+    "icd9": "281",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [
+   "otc"
+  ],
+  "keywords": [
+   "b12",
+   "cyanocobalamin"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "COLCHICINE 0.6 MG TABLET",
+  "oscar": {
+   "drug_search_name": "COLCHICINE 0.6 MG TABLET",
+   "sig": "1 TAB PO BID x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "BID",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 60,
+   "dispensing_units": null,
+   "repeats": 0,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antigout",
+  "indications": [
+   {
+    "indication": "gout prophylaxis",
+    "icd9": "274",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "colchicine",
+   "gout"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "ALLOPURINOL 100 MG TABLET",
+  "oscar": {
+   "drug_search_name": "ALLOPURINOL 100 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "xanthine oxidase inhibitor",
+  "indications": [
+   {
+    "indication": "gout prevention",
+    "icd9": "274",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "allopurinol",
+   "zyloprim"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "TAMSULOSIN SR 0.4 MG CAPSULE",
+  "oscar": {
+   "drug_search_name": "TAMSULOSIN SR 0.4 MG CAPSULE",
+   "sig": "1 CAP PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "alpha blocker",
+  "indications": [
+   {
+    "indication": "BPH",
+    "icd9": "600",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "tamsulosin",
+   "flomax",
+   "bph"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ },
+ {
+  "source": "catalogue",
+  "favorite_id": null,
+  "name": "SOLIFENACIN 5 MG TABLET",
+  "oscar": {
+   "drug_search_name": "SOLIFENACIN 5 MG TABLET",
+   "sig": "1 TAB PO OD x 30 DAYS",
+   "take_min": null,
+   "take_max": null,
+   "frequency_code": "OD",
+   "duration": 30,
+   "duration_unit": "D",
+   "quantity": 30,
+   "dispensing_units": null,
+   "repeats": 2,
+   "prn": false,
+   "no_subs": false
+  },
+  "drug_class": "antimuscarinic",
+  "indications": [
+   {
+    "indication": "overactive bladder",
+    "icd9": "596",
+    "icd9_desc": null
+   }
+  ],
+  "tags": [],
+  "keywords": [
+   "solifenacin",
+   "vesicare",
+   "oab"
+  ],
+  "pediatric": false,
+  "pharmacist_note": "Pharmacist may adjust dose/concentration/formulation based on local availability and/or clinical judgement. No verbal confirmation required. Can dispense as you see fit.",
+  "in_favourites": false,
+  "verified_in_oscar": true,
+  "review": true,
+  "review_notes": []
+ }
+]

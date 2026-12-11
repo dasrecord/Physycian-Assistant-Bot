@@ -135,6 +135,7 @@ Health Card: 9743702042"></textarea>
         <div class="note-actions">
           <button id="btn-copy"    class="btn btn-ghost btn-sm" disabled>&#128203; Copy</button>
           <button id="btn-oscar"   class="btn btn-oscar btn-sm" disabled>&#8594; OSCAR</button>
+          <button id="btn-rx"      class="btn btn-oscar btn-sm" disabled title="Draft prescriptions from the Plan">&#8478; Rx</button>
           <button id="btn-billing" class="btn btn-billing btn-sm" disabled>&#128179; Billing</button>
           <label class="prolonged-counselling-toggle" for="prolonged-counselling" title="For counselling visits of at least 20 minutes">
             <input id="prolonged-counselling" type="checkbox" />
@@ -224,6 +225,29 @@ Health Card: 9743702042"></textarea>
     <div class="oscar-review-actions">
       <button id="oscar-review-cancel" class="btn btn-ghost btn-sm">Cancel</button>
       <button id="oscar-review-save" class="btn btn-oscar btn-sm">Save selected entries to OSCAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- Prescription prefill: you review here, then sign and send inside OSCAR -->
+<div id="rx-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rx-title">
+  <div class="modal-box oscar-review-box">
+    <div class="modal-hdr">
+      <h3 id="rx-title">Prescriptions from Plan</h3>
+      <button id="rx-close" class="modal-close" aria-label="Close prescriptions">&times;</button>
+    </div>
+    <p class="oscar-review-warning">This saves a draft in OSCAR and opens its review window with your note and signature 1. You press Fax yourself.</p>
+    <label class="field-label" for="rx-demographic">OSCAR demographic no.</label>
+    <input id="rx-demographic" type="text" inputmode="numeric" placeholder="Looked up from the PHN" />
+    <small id="rx-demographic-status"></small>
+    <div id="rx-pharmacy" class="oscar-review-identity"></div>
+    <label><input id="rx-update-pharmacy" type="checkbox" checked /> Set this pharmacy as the patient's preferred pharmacy</label>
+    <div id="rx-intents"></div>
+    <label class="field-label" for="rx-note">Note to pharmacist</label>
+    <textarea id="rx-note" rows="3" maxlength="600"></textarea>
+    <div class="oscar-review-actions">
+      <button id="rx-cancel" class="btn btn-ghost btn-sm">Cancel</button>
+      <button id="rx-go" class="btn btn-oscar btn-sm">Draft in OSCAR</button>
     </div>
   </div>
 </div>

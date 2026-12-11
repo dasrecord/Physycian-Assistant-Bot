@@ -30,11 +30,11 @@ import signal
 import json
 import urllib.request
 from collections.abc import Callable
-from urllib.parse import urlencode, urlsplit, urlunsplit
+from urllib.parse import unquote_plus, urlencode, urlsplit, urlunsplit
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support.ui import Select, WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.service import Service as ChromeService
 from selenium.common.exceptions import (
@@ -82,6 +82,35 @@ _KNOWN_NOTE_HEADINGS = (
 
 REMOTE_DEBUG_PORT = 9224   # separate port from billing bot (9222) and upload bot (9223)
 BRAVE_VERSION = os.environ.get("BRAVE_VERSION", "").strip()
+# Keep the logged-in OSCAR browser open between actions to avoid repeated logins.
+KEEP_BROWSER = os.environ.get("OSCAR_KEEP_BROWSER", "1") != "0"
+
+
+def _fax_digits(value: str) -> str:
+    digits = re.sub(r"\D", "", value or "")
+    return digits[-10:] if len(digits) >= 10 else digits
+
+
+def _store_number(name: str) -> str:
+    match = re.search(r"#\s*(\d+)", name or "")
+    return match.group(1) if match else ""
+
+
+def _pharmacy_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+
+
+def parse_pharmacy(text: str) -> dict[str, str] | None:
+    """Extract the pharmacy name and fax from pasted patient-submitted text."""
+    match = re.search(
+        r"\*{0,2}Pharmacy\*{0,2}\s*:\s*\*{0,2}\s*(?P<name>.+?)\s*\*{0,2}\s*"
+        r"\bFAX\b\s*:?\s*\*{0,2}\s*(?P<fax>\+?[\d\-\(\)\s\.]{10,20})",
+        text or "",
+        re.I,
+    )
+    if not match or len(_fax_digits(match.group("fax"))) != 10:
+        return None
+    return {"name": match.group("name").strip(" *"), "fax": _fax_digits(match.group("fax"))}
 
 
 class OscarEMR:
@@ -242,7 +271,10 @@ class OscarEMR:
                 OSCAR_URL or "about:blank",
             ]
             self._brave_process = subprocess.Popen(
-                args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                args,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=KEEP_BROWSER,
             )
 
             # Wait for the bot-owned Brave instance to expose its debugging endpoint.
@@ -269,7 +301,7 @@ class OscarEMR:
         opts.add_experimental_option("debuggerAddress", f"127.0.0.1:{REMOTE_DEBUG_PORT}")
         opts.add_argument("--disable-blink-features=AutomationControlled")
 
-        brave_version = BRAVE_VERSION or self._detect_brave_version(brave_path)
+        brave_version = BRAVE_VERSION or self._debug_port_chromium_version() or self._detect_brave_version(brave_path)
         manager_options = {"driver_version": brave_version} if brave_version else {}
         try:
             self._notify(
@@ -425,6 +457,17 @@ class OscarEMR:
                 "The idle OSCAR browser did not close cleanly. Close the "
                 "Physician Assistant Bot OSCAR browser manually and retry."
             )
+
+    @staticmethod
+    def _debug_port_chromium_version() -> str | None:
+        """The running browser reports its real Chromium version, which is what ChromeDriver must match."""
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{REMOTE_DEBUG_PORT}/json/version", timeout=3) as r:
+                browser = json.load(r).get("Browser", "")
+        except Exception:
+            return None
+        match = re.search(r"/(\d+(?:\.\d+){3})", browser)
+        return match.group(1) if match else None
 
     @staticmethod
     def _detect_brave_version(brave_path: str) -> str | None:
@@ -1076,9 +1119,634 @@ class OscarEMR:
 
     # ── Cleanup ───────────────────────────────────────────────────────────────
 
+    def set_preferred_pharmacy(
+        self,
+        demographic_no: str,
+        pharmacy_name: str,
+        pharmacy_fax: str,
+        expected_patient_name: str = "",
+        make_primary: bool = True,
+        progress_callback: Callable[[str], None] | None = None,
+    ) -> dict:
+        """
+        Link an existing OSCAR pharmacy (matched by fax, then store number/name)
+        to a patient's preferred list and optionally move it to the top.
+
+        Never creates, edits or deletes shared pharmacy records.
+        """
+        if not re.fullmatch(r"\d{1,12}", str(demographic_no or "")):
+            return {"success": False, "error": "A numeric OSCAR demographic number is required."}
+        fax = _fax_digits(pharmacy_fax)
+        if len(fax) != 10:
+            return {"success": False, "error": "Pharmacy fax must contain a 10-digit number."}
+        if not OSCAR_URL or not OSCAR_USERNAME:
+            return {"success": False, "error": "OSCAR_URL / OSCAR_USERNAME not set in .env"}
+
+        try:
+            self._notify(progress_callback, "Connecting to the OSCAR browser…")
+            self._setup_driver(progress_callback)
+            driver = self._driver
+            wait = WebDriverWait(driver, 30)
+            self._login(wait)
+
+            base = self._oscar_base()
+            match = re.search(r"providerNo=(\d+)|provider_no=(\d+)", driver.page_source)
+            if not match:
+                return {"success": False, "error": "Could not determine the OSCAR provider number."}
+            provider_no = next(g for g in match.groups() if g)
+
+            self._notify(progress_callback, "Opening the patient's prescription page…")
+            driver.get(
+                f"{base}/oscarRx/choosePatient.do?providerNo={provider_no}&demographicNo={demographic_no}"
+            )
+            wait.until(lambda d: "choosePatient" in d.current_url or "Rx" in d.title)
+            header = driver.execute_script("return document.body.innerText") or ""
+            name_match = re.search(r"Patient Name:\s*(.+)", header)
+            chart_name = name_match.group(1).strip() if name_match else ""
+            if expected_patient_name and self._normalize_patient_name(
+                expected_patient_name
+            ) != self._normalize_patient_name(chart_name.split(" Age:")[0]):
+                return {
+                    "success": False,
+                    "error": "The chart opened for this demographic number does not match the expected patient name.",
+                }
+
+            driver.get(f"{base}/oscarRx/SelectPharmacy2.jsp")
+            wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "#pharmacyList tr.pharmacyItem")))
+            time.sleep(1.5)
+
+            rows = driver.execute_script(
+                """return [...document.querySelectorAll('#pharmacyList tr.pharmacyItem')].map(r => ({
+                    id: r.getAttribute('pharmid'),
+                    name: r.querySelector('.pharmacyName').innerText.trim(),
+                    city: r.querySelector('.city').innerText.trim(),
+                    fax: r.querySelector('.fax').innerText.trim()}))"""
+            )
+            candidates = [r for r in rows if _fax_digits(r["fax"]) == fax]
+            if len(candidates) > 1:
+                store = _store_number(pharmacy_name)
+                narrowed = [r for r in candidates if store and _store_number(r["name"]) == store]
+                if not narrowed:
+                    wanted = _pharmacy_key(pharmacy_name)
+                    narrowed = [r for r in candidates if _pharmacy_key(r["name"]) == wanted]
+                candidates = narrowed
+            if not candidates:
+                return {
+                    "success": False,
+                    "not_found": True,
+                    "error": "No OSCAR pharmacy matches that fax number and store.",
+                }
+            if len(candidates) > 1:
+                return {
+                    "success": False,
+                    "error": "Several OSCAR pharmacies match; choose one manually.",
+                    "candidates": [{"id": r["id"], "name": r["name"], "city": r["city"]} for r in candidates],
+                }
+            target = candidates[0]
+
+            def preferred_ids() -> list[str]:
+                return driver.execute_script(
+                    """return [...document.querySelectorAll('#preferredList div[pharmid]')]
+                        .map(d => d.getAttribute('pharmid'))"""
+                )
+
+            already_linked = target["id"] in preferred_ids()
+            if not already_linked:
+                self._notify(progress_callback, f"Adding {target['name']} to the preferred pharmacies…")
+                before = len(preferred_ids())
+                driver.execute_script(
+                    "jQuery(\"#pharmacyList tr.pharmacyItem[pharmid='\" + arguments[0] + \"']\").click();",
+                    target["id"],
+                )
+                wait.until(lambda d: target["id"] in preferred_ids() and len(preferred_ids()) > before)
+
+            moves = 0
+            while make_primary and preferred_ids()[0] != target["id"] and moves < 10:
+                self._notify(progress_callback, "Moving the pharmacy to the top…")
+                marker = driver.find_element(By.TAG_NAME, "html")
+                up_control = driver.find_element(
+                    By.CSS_SELECTOR,
+                    f"#preferredList div[pharmid='{target['id']}'] .prefUp",
+                )
+                driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", up_control)
+                up_control.click()
+                try:
+                    wait.until(EC.staleness_of(marker))
+                except TimeoutException:
+                    break
+                wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "#preferredList div[pharmid]")))
+                moves += 1
+
+            final = preferred_ids()
+            if target["id"] not in final or (make_primary and final[0] != target["id"]):
+                return {
+                    "success": False,
+                    "error": "OSCAR did not confirm the pharmacy change; check the preferred pharmacy list.",
+                    "pharmacy": target["name"],
+                }
+            return {
+                "success": True,
+                "pharmacy": target["name"],
+                "pharmacy_id": target["id"],
+                "fax": target["fax"],
+                "primary": bool(make_primary),
+                "already_linked": already_linked,
+            }
+        except (TimeoutException, RuntimeError) as exc:
+            log.exception("OSCAR pharmacy update failed")
+            return {"success": False, "error": f"OSCAR pharmacy update stopped: {str(exc)[:300]}"}
+        finally:
+            self._cleanup()
+
+    def prefill_prescription(
+        self,
+        demographic_no: str,
+        items: list[dict],
+        expected_patient_name: str = "",
+        progress_callback: Callable[[str], None] | None = None,
+        pharmacist_note: str = "",
+        open_review: bool = False,
+        signature_favourite: str = "",
+    ) -> dict:
+        """
+        Draft prescriptions on the patient's OSCAR Rx pad.
+
+        With open_review=True the draft is saved with OSCAR's own Save And Print
+        button, which opens the review modal; pharmacist_note is typed into the
+        modal's "Additional Notes to add to Rx" box and attached with Add to Rx.
+        The modal is left open for the clinician to sign and send.
+
+        Each item: {"drug": exact OSCAR drug name, "instructions": sig such as
+        "Take 1 tab po bid x 7 days", "quantity": int, "repeats": int, "comment": str}.
+        Without open_review the draft stays unsaved on the Rx pad. This never
+        clicks Print, Fax, Discontinue or any signing control.
+        """
+        if not re.fullmatch(r"\d{1,12}", str(demographic_no or "")):
+            return {"success": False, "error": "A numeric OSCAR demographic number is required."}
+        if not items:
+            return {"success": False, "error": "No prescription items were provided."}
+        for item in items:
+            if not str(item.get("drug", "")).strip() or not str(item.get("instructions", "")).strip():
+                return {"success": False, "error": "Each prescription needs a drug name and instructions."}
+            try:
+                qty = int(item.get("quantity", 0))
+                repeats = int(item.get("repeats", 0))
+            except (TypeError, ValueError):
+                return {"success": False, "error": "Quantity and repeats must be whole numbers."}
+            if qty <= 0 or not 0 <= repeats <= 12:
+                return {"success": False, "error": "Quantity must be positive and repeats between 0 and 12."}
+        if not OSCAR_URL or not OSCAR_USERNAME:
+            return {"success": False, "error": "OSCAR_URL / OSCAR_USERNAME not set in .env"}
+
+        try:
+            self._notify(progress_callback, "Connecting to the OSCAR browser…")
+            self._setup_driver(progress_callback)
+            driver = self._driver
+            wait = WebDriverWait(driver, 30)
+            self._login(wait)
+
+            base = self._oscar_base()
+            match = re.search(r"providerNo=(\d+)|provider_no=(\d+)", driver.page_source)
+            if not match:
+                return {"success": False, "error": "Could not determine the OSCAR provider number."}
+            provider_no = next(g for g in match.groups() if g)
+
+            self._notify(progress_callback, "Opening the patient's prescription page…")
+            driver.get(
+                f"{base}/oscarRx/choosePatient.do?providerNo={provider_no}&demographicNo={demographic_no}"
+            )
+            wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "#searchString")))
+            header = driver.execute_script("return document.body.innerText") or ""
+            name_match = re.search(r"Patient Name:\s*(.+)", header)
+            chart_name = name_match.group(1).strip() if name_match else ""
+            if expected_patient_name and self._normalize_patient_name(
+                expected_patient_name
+            ) != self._normalize_patient_name(chart_name.split(" Age:")[0]):
+                return {
+                    "success": False,
+                    "error": "The chart opened for this demographic number does not match the expected patient name.",
+                }
+
+            main_handle = driver.current_window_handle
+            drafted = []
+            for item in items:
+                drug = str(item["drug"]).strip()
+                self._notify(progress_callback, f"Finding {drug} in OSCAR…")
+                drug_id, candidates = self._find_drug(base, drug, main_handle)
+                if not drug_id:
+                    return {
+                        "success": False,
+                        "error": f"No exact OSCAR drug match for '{drug}'. Nothing further was drafted.",
+                        "candidates": candidates[:15],
+                        "drafted": drafted,
+                    }
+
+                before = set(
+                    driver.execute_script(
+                        "return [...document.querySelectorAll(\"[id^='set_']\")].map(e => e.id)"
+                    )
+                )
+                driver.execute_script("setSearchedDrug(arguments[0], arguments[1], true);", drug_id, self.matched_drug_name or drug)
+                wait.until(
+                    lambda d: set(
+                        d.execute_script(
+                            "return [...document.querySelectorAll(\"[id^='set_']\")].map(e => e.id)"
+                        )
+                    )
+                    - before
+                )
+                rid = (
+                    set(
+                        driver.execute_script(
+                            "return [...document.querySelectorAll(\"[id^='set_']\")].map(e => e.id)"
+                        )
+                    )
+                    - before
+                ).pop().split("_", 1)[1]
+
+                for field, value in (
+                    ("instructions", str(item["instructions"]).strip()),
+                    ("quantity", str(int(item["quantity"]))),
+                    ("repeats", str(int(item.get("repeats", 0)))),
+                    ("comment", str(item.get("comment", "")).strip()),
+                ):
+                    if field == "comment" and not value:
+                        continue
+                    element = driver.find_element(By.ID, f"{field}_{rid}")
+                    driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].value='';", element)
+                    element.click()
+                    element.send_keys(value)
+                    element.send_keys("\t")
+                    time.sleep(1.2)
+
+                fields = driver.execute_script(
+                    """const rid = arguments[0];
+                    const out = {};
+                    ['drugName','instructions','method','route','frequency','duration','durationUnit',
+                     'quantity','repeats','comment'].forEach(k => {
+                        const e = document.getElementById(k + '_' + rid);
+                        out[k] = e ? (e.value || e.innerText || '').trim() : '';
+                    });
+                    return out;""",
+                    rid,
+                )
+                warnings = [
+                    f"OSCAR did not parse {k} from the instructions"
+                    for k in ("route", "frequency", "duration")
+                    if not fields.get(k)
+                ]
+                if fields.get("quantity") != str(int(item["quantity"])):
+                    warnings.append("OSCAR did not keep the quantity; verify it before saving")
+                drafted.append({"fields": fields, "warnings": warnings})
+
+            review = None
+            if open_review:
+                review = self._open_review_modal(
+                    wait, pharmacist_note, progress_callback, signature_favourite
+                )
+
+            alerts = driver.execute_script(
+                """return document.getElementById('rxText').innerText.split('\\n')
+                    .map(s => s.trim()).filter(s => /allerg|interaction/i.test(s)).slice(0, 8)"""
+            )
+            pharmacy = driver.execute_script(
+                """const s = document.getElementById('Calcs');
+                return s && s.options[s.selectedIndex] ? s.options[s.selectedIndex].text.trim() : ''"""
+            )
+            return {
+                "success": True,
+                "saved": bool(review),
+                "patient": chart_name.split(" Age:")[0],
+                "pharmacy": pharmacy,
+                "drafted": drafted,
+                "alerts": alerts,
+                "review": review,
+                "next": (
+                    "Sign and send in the open OSCAR review modal."
+                    if review
+                    else "Review the draft in the OSCAR window, then Save And Print."
+                ),
+            }
+        except (TimeoutException, RuntimeError, NoSuchElementException) as exc:
+            log.exception("OSCAR prescription prefill failed")
+            return {"success": False, "error": f"OSCAR prescription prefill stopped: {str(exc)[:300]}"}
+        finally:
+            self._cleanup()
+
+    def _open_review_modal(
+        self,
+        wait: WebDriverWait,
+        pharmacist_note: str,
+        progress_callback: Callable[[str], None] | None,
+        signature_favourite: str = "",
+    ) -> dict:
+        """Click Save And Print, attach the pharmacist note, and pick a favourite signature."""
+        driver = self._driver
+        self._notify(progress_callback, "Saving the prescription and opening the review modal…")
+        button = driver.find_element(By.ID, "saveButton")
+        driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", button)
+        button.click()
+        wait.until(EC.presence_of_element_located((By.ID, "lightwindow_iframe")))
+        wait.until(lambda d: "ViewScript2" in (d.find_element(By.ID, "lightwindow_iframe").get_attribute("src") or ""))
+        driver.switch_to.frame(driver.find_element(By.ID, "lightwindow_iframe"))
+        try:
+            wait.until(EC.presence_of_element_located((By.ID, "additionalNotes")))
+            note = pharmacist_note.strip()
+            note_attached = False
+            if note:
+                self._notify(progress_callback, "Adding the note to the pharmacist…")
+                box = driver.find_element(By.ID, "additionalNotes")
+                box.click()
+                box.send_keys(note)
+                add_button = driver.find_element(
+                    By.CSS_SELECTOR, "input[type='button'][value='Add to Rx']"
+                )
+                add_button.click()
+                time.sleep(1.5)
+                driver.switch_to.frame(driver.find_element(By.ID, "preview"))
+                shown = driver.execute_script(
+                    "const e = document.getElementById('additNotes'); return e ? e.innerText : ''"
+                )
+                driver.switch_to.parent_frame()
+                note_attached = " ".join(shown.split()) == " ".join(note.split())
+            signature_applied = None
+            if signature_favourite:
+                self._notify(progress_callback, f"Selecting favourite signature {signature_favourite}…")
+                signature_applied = self._select_favourite_signature(wait, signature_favourite)
+            return {
+                "modal_open": True,
+                "note_attached": note_attached,
+                "note": note,
+                "signature_applied": signature_applied,
+            }
+        finally:
+            driver.switch_to.default_content()
+
+    def _select_favourite_signature(self, wait: WebDriverWait, favourite: str) -> bool:
+        """Inside the review modal frame, choose a saved signature; True if it was drawn."""
+        driver = self._driver
+        driver.switch_to.frame(driver.find_element(By.ID, "signatureFrame"))
+        try:
+            select = wait.until(EC.presence_of_element_located((By.ID, "favouriteSignatures")))
+            Select(select).select_by_visible_text(str(favourite))
+            time.sleep(1.5)
+            return bool(
+                driver.execute_script(
+                    """const c = document.getElementById('canvas');
+                    if (!c) return false;
+                    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+                    for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return true;
+                    return false;"""
+                )
+            )
+        except (TimeoutException, NoSuchElementException):
+            return False
+        finally:
+            driver.switch_to.parent_frame()
+
+    def _search_drugs(self, base: str, query: str, main_handle: str) -> list[list[str]]:
+        driver = self._driver
+        driver.switch_to.new_window("tab")
+        try:
+            driver.get(f"{base}/oscarRx/searchDrug.do?rx2=true&{urlencode({'searchString': query})}")
+            time.sleep(2)
+            return driver.execute_script(
+                """return [...document.querySelectorAll('a')].map(a => a.getAttribute('onclick') || '')
+                    .map(o => o.match(/^setDrugRx2\\('([^']+)','([^']*)'\\)/)).filter(Boolean)
+                    .map(m => [m[1], m[2]])"""
+            )
+        finally:
+            driver.close()
+            driver.switch_to.window(main_handle)
+
+    def _find_drug(self, base: str, query: str, main_handle: str) -> tuple[str | None, list[str]]:
+        """
+        Return the OSCAR drug id for the query, else candidates (never a guess).
+        Searches the full name, then the first word; the name OSCAR lists is left
+        in self.matched_drug_name. Matching rules live in emr/drug_match.py.
+        """
+        from emr.drug_match import match_name
+
+        self.matched_drug_name = None
+        pool = {r[1]: r for r in self._search_drugs(base, query, main_handle)}
+        drug_id, name, cands = match_name(query, list(pool.values()))
+        if not drug_id:
+            first = re.findall(r"[A-Za-z]{3,}", query)
+            if first:
+                for r in self._search_drugs(base, first[0], main_handle):
+                    pool.setdefault(r[1], r)
+                drug_id, name, cands = match_name(query, list(pool.values()))
+        self.matched_drug_name = name
+        return drug_id, cands
+
+    def read_day_sheet(
+        self,
+        date: str,
+        with_identity: bool = True,
+        with_notes: bool = False,
+        progress_callback: Callable[[str], None] | None = None,
+    ) -> dict:
+        """
+        Read the provider day sheet for date (YYYY-MM-DD). Read-only: only GETs.
+
+        Each appointment gets demographic_no / appointment_no (parsed from the
+        Encounter link without opening it), time, visit type, reason and status.
+        With with_identity, each distinct chart's Master Record is read once to
+        capture the PHN and DOB so the demographic number can be confirmed
+        against the PHN before anything is prepared for it.
+        """
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(date or "")):
+            return {"success": False, "error": "Date must be YYYY-MM-DD."}
+        if not OSCAR_URL or not OSCAR_USERNAME:
+            return {"success": False, "error": "OSCAR_URL / OSCAR_USERNAME not set in .env"}
+        year, month, day = (int(x) for x in date.split("-"))
+        try:
+            self._notify(progress_callback, "Connecting to the OSCAR browser…")
+            self._setup_driver(progress_callback)
+            driver = self._driver
+            wait = WebDriverWait(driver, 30)
+            self._login(wait)
+            base = self._oscar_base()
+            self._notify(progress_callback, f"Reading the day sheet for {date}…")
+            driver.get(
+                f"{base}/provider/providercontrol.jsp?year={year}&month={month}&day={day}"
+                "&view=0&displaymode=day&dboperation=searchappointmentday&viewall=0"
+            )
+            time.sleep(3)
+            raw = driver.execute_script(
+                """return [...document.querySelectorAll('.appt')].map(a => {
+                    const enc = a.querySelector('a.encounterBtn');
+                    const link = a.querySelector('a.apptLink');
+                    const img = a.querySelector('img');
+                    return {
+                        onclick: enc ? (enc.getAttribute('onclick') || '') : '',
+                        name: link ? link.textContent.trim() : '',
+                        status: img ? (img.getAttribute('title') || '') : '',
+                        text: (a.innerText || '').slice(0, 400),
+                    };
+                })"""
+            )
+            appointments = []
+            for item in raw:
+                onclick = item["onclick"].replace("&amp;", "&")
+                demo = re.search(r"demographicNo=(\d+)", onclick)
+                appt = re.search(r"appointmentNo=(\d+)", onclick)
+                if not demo:
+                    continue
+                reason = re.search(r"[?&]reason=([^&']*)", onclick)
+                start = re.search(r"startTime=(\d{2}:\d{2})", onclick)
+                visit = re.search(r"^\s*(Virtual|Phone|Telephone|In[- ]?person|Office)\b", item["text"], re.I | re.M)
+                appointments.append({
+                    "demographic_no": demo.group(1),
+                    "appointment_no": appt.group(1) if appt else "",
+                    "time": start.group(1) if start else "",
+                    "name": item["name"],
+                    "status": item["status"],
+                    "visit_type": visit.group(1) if visit else "",
+                    "reason": unquote_plus(reason.group(1)) if reason else "",
+                })
+            if with_identity:
+                seen: dict[str, dict] = {}
+                for a in appointments:
+                    n = a["demographic_no"]
+                    if n not in seen:
+                        self._notify(progress_callback, f"Confirming identity {len(seen) + 1}/{len({x['demographic_no'] for x in appointments})}…")
+                        driver.get(self._master_record_url(n))
+                        time.sleep(1.5)
+                        seen[n] = driver.execute_script(
+                            """const v = n => { const e = document.getElementsByName(n)[0]; return e ? e.value.trim() : ''; };
+                            return {phn: v('hin').replace(/\\D/g, ''),
+                                    dob: [v('year_of_birth'), v('month_of_birth'), v('date_of_birth')].join('-'),
+                                    last: v('last_name'), first: v('first_name')};"""
+                        )
+                    ident = seen[n]
+                    a["phn"] = ident["phn"]
+                    a["dob"] = ident["dob"]
+                    a["chart_name"] = f"{ident['last']}, {ident['first']}".strip(", ")
+                    a["name_exact"] = (
+                        self._normalize_patient_name(a["name"])
+                        == self._normalize_patient_name(a["chart_name"])
+                    )
+                    # The day sheet can show a preferred first name, so require the surname only.
+                    surname_ok = bool(
+                        set(re.findall(r"[a-z0-9]+", a["name"].split(",")[0].casefold()))
+                        & set(re.findall(r"[a-z0-9]+", ident["last"].casefold()))
+                    )
+                    a["identity_ok"] = bool(
+                        len(ident["phn"]) == 10
+                        and re.fullmatch(r"\d{4}-\d{2}-\d{2}", ident["dob"])
+                        and surname_ok
+                    )
+            if with_notes:
+                for i, a in enumerate(appointments, 1):
+                    self._notify(progress_callback, f"Reading chart notes {i}/{len(appointments)}…")
+                    a["notes"] = self._read_chart_notes(a["demographic_no"])
+            return {"success": True, "date": date, "appointments": appointments}
+        except (TimeoutException, RuntimeError, NoSuchElementException) as exc:
+            log.exception("OSCAR day sheet read failed")
+            return {"success": False, "error": f"OSCAR day sheet read stopped: {str(exc)[:300]}"}
+        finally:
+            self._cleanup()
+
+    def find_demographic_by_phn(self, phn: str, patient_name: str = "") -> dict:
+        """
+        Read-only lookup of the OSCAR demographic number for a PHN (the unique,
+        billing-sensitive identifier). Returns the number only when exactly one
+        chart matches and, if a name is given, its surname agrees.
+        """
+        digits = re.sub(r"\D", "", str(phn or ""))
+        if len(digits) != 10:
+            return {"success": False, "error": "A 10-digit PHN is required."}
+        if not OSCAR_URL or not OSCAR_USERNAME:
+            return {"success": False, "error": "OSCAR_URL / OSCAR_USERNAME not set in .env"}
+        try:
+            self._setup_driver(None)
+            driver = self._driver
+            wait = WebDriverWait(driver, 30)
+            self._login(wait)
+            driver.get(
+                f"{self._oscar_base()}/demographic/demographiccontrol.jsp?"
+                + urlencode({
+                    "search_mode": "search_hin", "keyword": digits,
+                    "orderby": "last_name, first_name", "dboperation": "search_titlename",
+                    "limit1": 0, "limit2": 10, "displaymode": "Search", "ptstatus": "active",
+                })
+            )
+            wait.until(lambda d: d.execute_script("return document.readyState") == "complete")
+            raw_results = driver.execute_script(
+                """return Array.from(document.querySelectorAll('a[href], [onclick], [data-demographic-no]'),
+                    el => [el.getAttribute('href') || '', el.getAttribute('onclick') || '',
+                           el.getAttribute('data-demographic-no') || '']);"""
+            )
+            ids = []
+            m = re.search(r"[?&]demographic_no=(\d+)", driver.current_url, re.I)
+            if m:
+                ids.append(m.group(1))
+            for href, onclick, data_id in raw_results:
+                for value in (href, onclick):
+                    match = re.search(r"(?:demographic_no|demographicNo)\s*[=:'\"]+\s*(\d+)", value, re.I)
+                    if match and match.group(1) not in ids:
+                        ids.append(match.group(1))
+                if re.fullmatch(r"\d+", data_id) and data_id not in ids:
+                    ids.append(data_id)
+            if not ids:
+                return {"success": False, "error": "No OSCAR chart has that PHN."}
+            if len(ids) > 1:
+                return {"success": False, "error": f"{len(ids)} charts match that PHN; enter the number manually."}
+            demo = ids[0]
+            driver.get(self._master_record_url(demo))
+            wait.until(lambda d: d.find_elements(By.NAME, "hin"))
+            vals = driver.execute_script(
+                "return {hin: (document.getElementsByName('hin')[0]||{}).value||'',"
+                " last: (document.getElementsByName('last_name')[0]||{}).value||'',"
+                " first: (document.getElementsByName('first_name')[0]||{}).value||''}"
+            )
+            if re.sub(r"\D", "", vals["hin"]) != digits:
+                return {"success": False, "error": "The chart's PHN does not match; not used."}
+            surname = (patient_name or "").replace(",", " ").lower().split()
+            if surname and vals["last"].strip().lower() not in surname:
+                return {"success": False, "error": "PHN found, but the chart surname differs from the entered name.",
+                        "chart_name": f"{vals['last']}, {vals['first']}"}
+            return {"success": True, "demographic_no": demo, "chart_name": f"{vals['last']}, {vals['first']}"}
+        except NoSuchWindowException:
+            log.exception("OSCAR PHN lookup window was closed")
+            return {"success": False, "error": "The OSCAR browser window closed during the PHN lookup. Reopen OSCAR and try again; no chart was changed."}
+        except (TimeoutException, RuntimeError, NoSuchElementException) as exc:
+            log.exception("OSCAR PHN lookup failed")
+            return {"success": False, "error": str(exc)}
+
+    def _read_chart_notes(self, demographic_no: str, limit: int = 6, max_chars: int = 9000) -> list[dict]:
+        """
+        Read a chart's notes through OSCAR's read-only "Show All Notes" page
+        (CaseManagementEntry.do?method=allNotes), the same page the Show All Notes
+        button opens. Returns the most recent notes as {"text": ...}; nothing is
+        opened for editing and nothing is saved.
+        """
+        driver = self._driver
+        main_handle = driver.current_window_handle
+        driver.switch_to.new_window("tab")
+        try:
+            driver.get(f"{self._oscar_base()}/CaseManagementEntry.do?method=allNotes&demoNo={demographic_no}")
+            WebDriverWait(driver, 20).until(lambda d: d.execute_script("return document.readyState") == "complete")
+            time.sleep(1)
+            texts = driver.execute_script(
+                "return [...document.querySelectorAll('body > div')].map(x => x.innerText || '')"
+            )
+        finally:
+            driver.close()
+            driver.switch_to.window(main_handle)
+        return [{"text": t[:max_chars]} for t in texts if t.strip()][-limit:]
+
+    def _oscar_base(self) -> str:
+        parsed = urlsplit(OSCAR_URL)
+        path = parsed.path.rstrip("/")
+        if path.lower().endswith((".do", ".jsp")):
+            path = path.rsplit("/", 1)[0]
+        return urlunsplit((parsed.scheme, parsed.netloc, path, "", ""))
+
     def _cleanup(self):
         if self._driver:
-            if self._reused_browser:
+            if self._reused_browser or KEEP_BROWSER:
                 try:
                     self._driver.service.stop()
                 except Exception:
@@ -1090,7 +1758,7 @@ class OscarEMR:
                     log.exception("Could not close the OSCAR browser cleanly")
             self._driver = None
 
-        if self._brave_process:
+        if self._brave_process and not KEEP_BROWSER:
             try:
                 self._brave_process.terminate()
                 self._brave_process.wait(timeout=5)

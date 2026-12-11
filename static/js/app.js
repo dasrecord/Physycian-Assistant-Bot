@@ -77,6 +77,7 @@ socket.on('note_ready', note => {
   renderNote(note);
   $('btn-copy').disabled    = false;
   $('btn-oscar').disabled   = false;
+  $('btn-rx').disabled      = false;
   $('btn-billing').disabled = false;
   $('btn-export-xlsx').disabled = document.body.classList.contains('meeting-mode');
   cancelAutoGenerate();
@@ -536,6 +537,7 @@ async function clearForNextPatient() {
   $('btn-generate').disabled = true;
   $('btn-copy').disabled     = true;
   $('btn-oscar').disabled    = true;
+  $('btn-rx').disabled       = true;
   if ($('btn-billing')) $('btn-billing').disabled = true;
   if ($('btn-export-xlsx')) $('btn-export-xlsx').disabled = true;
   // State
@@ -1746,6 +1748,7 @@ async function loadHistoryNote(filename) {
       renderNote(data.soap_note);
       $('btn-copy').disabled    = false;
       $('btn-oscar').disabled   = false;
+      $('btn-rx').disabled      = false;
       $('btn-billing').disabled = false;
       $('btn-export-xlsx').disabled = data.soap_note.note_format === 'freeform';
     }
@@ -1908,3 +1911,186 @@ document.addEventListener('keydown', e => {
   e.preventDefault();
   $('icd9-search-input').focus();
 });
+
+
+// ── Prescriptions (resolver -> OSCAR review modal) ───────────
+let rxState = { intents: [], context: '', pharmacyText: '' };
+let rxLookupSequence = 0;
+
+function rxClose() {
+  rxLookupSequence++;
+  $('rx-modal').classList.add('hidden');
+}
+$('rx-close').addEventListener('click', rxClose);
+$('rx-cancel').addEventListener('click', rxClose);
+
+$('btn-rx').addEventListener('click', async () => {
+  if (!currentNote) return;
+  const info = $('patient-submitted-info').value;
+  const res = await fetch('/api/rx/suggest', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ soap_note: currentNote, patient_submitted_info: info }),
+  });
+  const data = await res.json();
+  if (!res.ok) { setStatus(data.error || 'Could not read prescriptions', 'error'); return; }
+  rxState = {
+    intents: data.intents,
+    pharmacyText: info,
+    context: [currentNote.subjective, currentNote.assessment, currentNote.plan].join(' '),
+    phn: ($('health-card').value || '').replace(/\D/g, ''),
+    patientName: $('patient-name').value,
+  };
+  $('rx-demographic').value = '';
+  $('rx-pharmacy').textContent = data.pharmacy
+    ? `Pharmacy from patient info: ${data.pharmacy.name} — fax ${data.pharmacy.fax}`
+    : 'No pharmacy found in the patient info.';
+  $('rx-update-pharmacy').checked = !!data.pharmacy;
+  $('rx-update-pharmacy').disabled = !data.pharmacy;
+  $('rx-note').value = data.pharmacist_note_default || '';
+  const box = $('rx-intents');
+  box.replaceChildren();
+  if (!data.intents.length) {
+    const p = document.createElement('p');
+    p.textContent = 'No known drug named in the Plan. Nothing to prefill.';
+    box.appendChild(p);
+  }
+  data.intents.forEach((intent, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'oscar-review-entry';
+    const title = document.createElement('strong');
+    title.textContent = `${intent.plan_line} — ${intent.status}`;
+    wrap.appendChild(title);
+    const skip = document.createElement('label');
+    const skipBox = document.createElement('input');
+    skipBox.type = 'checkbox'; skipBox.checked = intent.status === 'resolved';
+    skipBox.dataset.intent = idx; skipBox.className = 'rx-use';
+    skip.append(skipBox, ' Include');
+    wrap.appendChild(skip);
+    intent.candidates.forEach((c, ci) => {
+      const row = document.createElement('div');
+      const radio = document.createElement('input');
+      radio.type = 'radio'; radio.name = `rx-pick-${idx}`; radio.value = ci; radio.checked = ci === 0;
+      const sig = document.createElement('input'); sig.type = 'text'; sig.value = c.item.instructions; sig.size = 34;
+      const qty = document.createElement('input'); qty.type = 'number'; qty.value = c.item.quantity; qty.style.width = '4.5em';
+      const rep = document.createElement('input'); rep.type = 'number'; rep.value = c.item.repeats; rep.style.width = '3.5em';
+      sig.className = 'rx-sig'; qty.className = 'rx-qty'; rep.className = 'rx-rep';
+      const label = document.createElement('span');
+      label.textContent = ` ${c.item.drug} · ${c.indications.join(', ')}${c.verified_in_oscar === false ? ' · NOT in OSCAR DB' : ''} `;
+      row.append(radio, label, sig, ' qty ', qty, ' rpt ', rep);
+      row.dataset.cand = ci;
+      c.item.warnings.forEach(w => {
+        const warn = document.createElement('div');
+        warn.textContent = '⚠ ' + w;
+        warn.style.fontSize = '0.85em';
+        row.appendChild(warn);
+      });
+      wrap.appendChild(row);
+    });
+    wrap.dataset.intent = idx;
+    box.appendChild(wrap);
+  });
+  $('rx-modal').classList.remove('hidden');
+  lookupRxDemographic();
+});
+
+$('rx-go').addEventListener('click', async () => {
+  if (($('health-card').value || '').replace(/\D/g, '') !== rxState.phn || $('patient-name').value !== rxState.patientName) {
+    setStatus('Patient details changed. Close and reopen Rx before drafting.', 'error');
+    return;
+  }
+  const demographic = $('rx-demographic').value.trim();
+  if (!/^\d{1,12}$/.test(demographic)) { setStatus('Enter the numeric OSCAR demographic number.', 'error'); return; }
+  const items = [], chosen = [];
+  document.querySelectorAll('#rx-intents .oscar-review-entry').forEach(wrap => {
+    if (!wrap.querySelector('.rx-use').checked) return;
+    const idx = +wrap.dataset.intent;
+    const pick = wrap.querySelector(`input[name="rx-pick-${idx}"]:checked`);
+    if (!pick) return;
+    const row = pick.closest('div[data-cand]');
+    const cand = rxState.intents[idx].candidates[+pick.value];
+    items.push({
+      drug: cand.item.drug,
+      instructions: row.querySelector('.rx-sig').value.trim(),
+      quantity: parseInt(row.querySelector('.rx-qty').value, 10),
+      repeats: parseInt(row.querySelector('.rx-rep').value, 10) || 0,
+    });
+    chosen.push(cand.key);
+  });
+  if (!items.length) { setStatus('Select at least one prescription.', 'error'); return; }
+  localStorage.setItem('rxDemographic', demographic);
+  $('rx-go').disabled = true;
+  const res = await fetch('/api/rx/prefill', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      demographic_no: demographic,
+      patient_name: $('patient-name').value,
+      items, chosen_keys: chosen, context_text: rxState.context,
+      pharmacist_note: $('rx-note').value,
+      pharmacy_text: $('rx-update-pharmacy').checked ? rxState.pharmacyText : '',
+      signature_favourite: '1',
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) { setStatus(data.error || 'Prescription request failed', 'error'); $('rx-go').disabled = false; return; }
+  rxClose();
+  setStatus('Drafting in OSCAR…', 'info');
+});
+
+socket.on('rx_result', r => {
+  $('rx-go').disabled = false;
+  const ph = r.pharmacy_update;
+  if (ph) setStatus(ph.success ? 'Pharmacy updated.' : `Pharmacy NOT updated: ${ph.error}`, ph.success ? 'info' : 'error');
+  const warn = r.success && r.review && !r.review.signature_applied ? ' Signature was not applied; choose it in the modal.' : '';
+  setStatus(
+    (ph && !ph.success ? `Pharmacy not updated (${ph.error}). ` : '') + (r.success ? `Ready in OSCAR for ${r.patient}: sign and send.${warn}` : `Prescription error: ${r.error}`),
+    r.success ? 'success' : 'error'
+  );
+});
+
+
+// The PHN identifies the patient; the OSCAR demographic number is looked up from it (read-only).
+async function lookupRxDemographic() {
+  const sequence = ++rxLookupSequence;
+  const status = $('rx-demographic-status');
+  const phn = ($('health-card').value || '').replace(/\D/g, '');
+  const patientName = $('patient-name').value;
+  let patientChanged = false;
+  $('rx-go').disabled = true;
+  if (phn.length !== 10) {
+    status.textContent = 'No 10-digit PHN on this note; enter the demographic number manually.';
+    $('rx-go').disabled = !rxState.intents.length;
+    return;
+  }
+  status.textContent = 'Looking up the chart by PHN…';
+  try {
+    const res = await fetch('/api/oscar/demographic-by-phn', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phn, patient_name: patientName }),
+    });
+    if (sequence !== rxLookupSequence) return;
+    const data = await res.json();
+    if (sequence !== rxLookupSequence) return;
+    if (($('health-card').value || '').replace(/\D/g, '') !== phn || $('patient-name').value !== patientName) {
+      patientChanged = true;
+      $('rx-demographic').value = '';
+      status.textContent = 'Patient details changed during lookup. Close and reopen Rx to look up the current patient.';
+      return;
+    }
+    if (data.success) {
+      if (!$('rx-demographic').value) {
+        $('rx-demographic').value = data.demographic_no;
+        status.textContent = `PHN matched chart: ${data.chart_name}`;
+      } else {
+        status.textContent = `PHN matched chart: ${data.chart_name}. Check the manually entered demographic number.`;
+      }
+    } else {
+      status.textContent = (data.error || 'Lookup failed') + (data.chart_name ? ` (${data.chart_name})` : '');
+    }
+  } catch (e) {
+    if (sequence === rxLookupSequence) {
+      status.textContent = 'PHN lookup failed or the server returned an unexpected response. Check OSCAR and try again.';
+    }
+  } finally {
+    if (sequence === rxLookupSequence) $('rx-go').disabled = patientChanged || !rxState.intents.length;
+  }
+}

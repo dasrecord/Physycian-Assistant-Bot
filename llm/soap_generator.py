@@ -28,6 +28,9 @@ _KEY_MAP = {
 }
 _EXTRA_HEADERS = {"MENTAL STATUS EXAM", "NEURO EXAM"}
 
+# Warmup must use the same num_ctx as generation, otherwise Ollama reloads the model.
+_OPTIONS = {"temperature": 0.2, "num_ctx": 8192, "num_predict": 2048}
+
 
 class SOAPGenerator:
     """Generates structured SOAP notes via Ollama (local LLM)."""
@@ -35,6 +38,7 @@ class SOAPGenerator:
     def __init__(self, model=OLLAMA_MODEL):
         self.model = model
         self.api_url = f"{OLLAMA_URL}/api/generate"
+        self._http = requests.Session()
 
     def generate(self, transcript, patient_name="", template_config=None, patient_submitted_info=None):
         """Blocking generation -- returns fully parsed note dict."""
@@ -50,24 +54,23 @@ class SOAPGenerator:
         yield from self._call_ollama_streaming(prompt, system)
 
     def warmup(self):
-        """Send a tiny prompt to pre-load the model into RAM."""
+        """Pre-load the model and prime the KV cache with the default system prompt."""
         try:
-            requests.post(self.api_url, json={
-                "model": self.model, "prompt": "Hi.",
+            self._http.post(self.api_url, json={
+                "model": self.model, "system": get_system_prompt(None), "prompt": "Hi.",
                 "stream": False, "keep_alive": -1,
-                "options": {"num_predict": 1},
-            }, timeout=120)
+                "options": {**_OPTIONS, "num_predict": 1},
+            }, timeout=300)
         except Exception:
             pass
 
     def _call_ollama(self, prompt, system):
         payload = {
             "model": self.model, "system": system, "prompt": prompt,
-            "stream": False, "keep_alive": -1,
-            "options": {"temperature": 0.2, "num_ctx": 8192, "num_predict": 2048},
+            "stream": False, "keep_alive": -1, "options": _OPTIONS,
         }
         try:
-            resp = requests.post(self.api_url, json=payload, timeout=300)
+            resp = self._http.post(self.api_url, json=payload, timeout=300)
             resp.raise_for_status()
         except requests.exceptions.ConnectionError:
             return self._template_fallback(prompt)
@@ -82,11 +85,10 @@ class SOAPGenerator:
     def _call_ollama_streaming(self, prompt, system):
         payload = {
             "model": self.model, "system": system, "prompt": prompt,
-            "stream": True, "keep_alive": -1,
-            "options": {"temperature": 0.2, "num_ctx": 8192, "num_predict": 2048},
+            "stream": True, "keep_alive": -1, "options": _OPTIONS,
         }
         try:
-            resp = requests.post(self.api_url, json=payload, timeout=300, stream=True)
+            resp = self._http.post(self.api_url, json=payload, timeout=300, stream=True)
             resp.raise_for_status()
         except requests.exceptions.ConnectionError:
             yield self._template_fallback(prompt)

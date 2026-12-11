@@ -65,17 +65,21 @@ def _ssl_context_from_env():
     return (cert_file, key_file)
 
 
+_stt_init_lock = threading.Lock()
+
+
 def get_stt():
     global _stt
-    if _stt is None:
-        socketio.emit("status", {"msg": "Loading Whisper model (first use)...", "level": "info"}, to="/", namespace="/")
-        _stt = WhisperTranscriber()
-        # Wire vocab-correction callback so the UI gets a badge per transcribe.
-        set_correction_callback(lambda changes: socketio.emit(
-            "transcript_corrections",
-            {"count": len(changes), "changes": changes[:50]},
-        ))
-        socketio.emit("status", {"msg": "Whisper model ready.", "level": "success"}, to="/", namespace="/")
+    with _stt_init_lock:
+        if _stt is None:
+            socketio.emit("status", {"msg": "Loading Whisper model (first use)...", "level": "info"}, to="/", namespace="/")
+            _stt = WhisperTranscriber()
+            # Wire vocab-correction callback so the UI gets a badge per transcribe.
+            set_correction_callback(lambda changes: socketio.emit(
+                "transcript_corrections",
+                {"count": len(changes), "changes": changes[:50]},
+            ))
+            socketio.emit("status", {"msg": "Whisper model ready.", "level": "success"}, to="/", namespace="/")
     return _stt
 
 
@@ -696,6 +700,8 @@ def transcribe_chunk():
     audio_data = request.get_data()
     if not audio_data:
         return jsonify({"error": "No audio data"}), 400
+    live_key = session.get("id")
+    visit_type = session.get("visit_type")
 
     def _live():
         # Use a temp file so live chunks don't create permanent duplicates
@@ -703,7 +709,9 @@ def transcribe_chunk():
         try:
             with os.fdopen(tmp_fd, "wb") as f:
                 f.write(audio_data)
-            transcript = get_stt().transcribe(tmp_path)
+            transcript = get_stt().transcribe_live(tmp_path, live_key=live_key, visit_type=visit_type)
+            if transcript is None:
+                return
             session["transcript"] = transcript
             socketio.emit("partial_transcript", {"transcript": transcript})
         except Exception as exc:
@@ -732,11 +740,12 @@ def stop_recording():
             f.write(body)
         session["audio_path"] = audio_path
         session["chunks"] = []
+        live_key = session.get("id")
 
         def _final():
             socketio.emit("status", {"msg": "Transcribing audio...", "level": "info"})
             try:
-                transcript = get_stt().transcribe(audio_path, diarize=not no_diarize, visit_type=session.get("visit_type"))
+                transcript = get_stt().transcribe(audio_path, diarize=not no_diarize, visit_type=session.get("visit_type"), live_key=live_key)
                 session["transcript"] = transcript
                 socketio.emit("transcript_ready", {"transcript": transcript})
                 socketio.emit("status", {"msg": "Transcription complete.", "level": "success"})
@@ -1339,11 +1348,15 @@ if __name__ == "__main__":
         print(f"  Phone  :  http://{local_ip}:{PORT}")
     print("=" * 60)
 
-    # Warmup Ollama in background so first generation is fast
+    # Warm up Ollama and Whisper in background so the first visit is fast
     def _warmup_delayed():
         import time
         time.sleep(2)  # brief pause so Flask finishes starting
-        get_soap().warmup()
+        threading.Thread(target=get_soap().warmup, daemon=True).start()
+        try:
+            get_stt().warmup()
+        except Exception as exc:
+            print(f"[Whisper] warmup skipped: {exc}")
     threading.Thread(target=_warmup_delayed, daemon=True).start()
 
     # Debug + reloader are opt-in via env var. The reloader spawns a child

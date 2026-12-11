@@ -8,11 +8,11 @@ so the LLM can accurately attribute speech to the correct SOAP sections.
 """
 
 import os
-import re
 import shutil
 import subprocess
 import platform
-import tempfile
+import threading
+import numpy as np
 from config import WHISPER_MODEL, ENABLE_TRANSCRIPT_CORRECTION
 from vocab.prompts import build_whisper_prompt
 from vocab.corrector import correct_transcript
@@ -34,10 +34,15 @@ _START_SPEAKER      = "Dr"  # doctor typically opens the consultation
 _MEDICAL_PROMPT = build_whisper_prompt(visit_type=None)
 
 
-def _is_mlx_audio_load_error(exc: Exception) -> bool:
-    """Detect mlx/openai-whisper decode failures that include ffmpeg stderr."""
-    msg = str(exc).lower()
-    return "failed to load audio" in msg or "ffmpeg" in msg
+_SR = 16000
+_LIVE_COMMIT_S = 30.0  # min uncommitted audio before live segments are committed
+_LIVE_TAIL_S   = 5.0   # never commit segments ending this close to the live edge
+
+# Repos that don't follow the "whisper-{size}-mlx" naming convention.
+_MLX_REPOS = {
+    "large-v3-turbo": "mlx-community/whisper-large-v3-turbo",
+    "turbo":          "mlx-community/whisper-large-v3-turbo",
+}
 
 
 def _summarize_ffmpeg_error(exc: Exception) -> str:
@@ -80,35 +85,28 @@ def _ffmpeg() -> str:
     return shutil.which("ffmpeg") or "ffmpeg"
 
 
-def _audio_channels(audio_path: str) -> int:
-    """Return number of audio channels in file using ffmpeg stderr output."""
-    try:
-        r = subprocess.run([_ffmpeg(), "-i", audio_path],
-                           capture_output=True, text=True,
-                           stdin=subprocess.DEVNULL)
-        for line in r.stderr.splitlines():
-            if "Audio:" in line:
-                if "stereo" in line:
-                    return 2
-                if "mono" in line:
-                    return 1
-                m = re.search(r"(\d+) channels?", line)
-                if m and int(m.group(1)) >= 2:
-                    return 2
-    except Exception:
-        pass
-    return 1
-
-
-def _extract_channel(audio_path: str, channel: str) -> str:
-    """Extract FL (left=Dr) or FR (right=Pt) as a temp mono WAV. Caller must delete."""
-    fd, tmp = tempfile.mkstemp(suffix=".wav")
-    os.close(fd)
-    subprocess.run(
-        [_ffmpeg(), "-y", "-i", audio_path, "-af", f"pan=mono|c0={channel}", tmp],
-        check=True, capture_output=True, stdin=subprocess.DEVNULL,
+def _load_audio(audio_path: str) -> np.ndarray:
+    """Decode once to 16 kHz float32, shape (2, n). Mono sources come back with identical channels."""
+    r = subprocess.run(
+        [_ffmpeg(), "-nostdin", "-threads", "0", "-i", audio_path,
+         "-f", "f32le", "-ac", "2", "-ar", str(_SR), "-"],
+        capture_output=True, stdin=subprocess.DEVNULL,
     )
-    return tmp
+    if r.returncode == 0 and r.stdout:
+        return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).T
+    ffmpeg_err = r.stderr.decode("utf-8", "replace")
+    # PyAV (bundled with faster-whisper) tolerates some truncated webm files ffmpeg rejects.
+    try:
+        from faster_whisper.audio import decode_audio
+        left, right = decode_audio(audio_path, sampling_rate=_SR, split_stereo=True)
+        return np.stack([left, right]).astype(np.float32, copy=False)
+    except Exception:
+        raise RuntimeError(f"Failed to decode audio: {_summarize_ffmpeg_error(Exception(ffmpeg_err))}")
+
+
+def _is_stereo(audio: np.ndarray) -> bool:
+    """True only when L/R genuinely differ (phone-call capture), not an upmixed mono source."""
+    return audio.shape[1] > 0 and not np.allclose(audio[0], audio[1], atol=1e-4)
 
 
 def _diarize(segments, get_start, get_end, get_text):
@@ -147,11 +145,14 @@ class WhisperTranscriber:
     def __init__(self, model_size: str = WHISPER_MODEL):
         self._model_size = model_size
         self._use_mlx = False
+        self._lock = threading.Lock()  # one decode at a time on the GPU/CPU
+        self._live = None              # incremental live-transcription state
+        self._finalized = set()        # live keys already finalized; ignore late live requests
         if platform.machine() == "arm64" and platform.system() == "Darwin":
             try:
                 import mlx_whisper  # noqa — test import only
                 self._use_mlx  = True
-                self._mlx_repo = f"mlx-community/whisper-{model_size}-mlx"
+                self._mlx_repo = _MLX_REPOS.get(model_size, f"mlx-community/whisper-{model_size}-mlx")
                 print(f"[Whisper] Apple Silicon — MLX model '{model_size}' (GPU).")
                 return
             except ImportError:
@@ -160,51 +161,85 @@ class WhisperTranscriber:
 
         from faster_whisper import WhisperModel
         print(f"[Whisper] Loading '{model_size}' on CPU (int8)…")
-        self._model = WhisperModel(model_size, device="cpu", compute_type="int8")
+        self._model = WhisperModel(model_size, device="cpu", compute_type="int8",
+                                   cpu_threads=os.cpu_count() or 4)
         print("[Whisper] Ready.")
 
-    def _ensure_faster_model(self):
-        """Lazy-load CPU fallback model when MLX decode path fails."""
-        if hasattr(self, "_model") and self._model is not None:
-            return
-        from faster_whisper import WhisperModel
-        print(f"[Whisper] Loading '{self._model_size}' on CPU fallback (int8)…")
-        self._model = WhisperModel(self._model_size, device="cpu", compute_type="int8")
+    def warmup(self):
+        """Load weights and compile kernels so the first real transcription isn't slow."""
+        with self._lock:
+            self._prompt = _MEDICAL_PROMPT
+            self._segments(np.zeros(_SR, np.float32))
 
-    def _transcribe_with_current_backend(self, audio_path: str, diarize: bool) -> str:
-        # Phone call mode: stereo = L channel is doctor's mic, R is patient's audio
-        if _audio_channels(audio_path) >= 2:
-            print("[Whisper] Stereo detected — phone call mode: channel-based diarization.")
-            return self._transcribe_stereo(audio_path)
-        if not diarize:
-            print("[Whisper] Diarization disabled — returning raw transcript.")
-            return self._transcribe_raw(audio_path)
-        return self._transcribe_mlx(audio_path) if self._use_mlx else self._transcribe_faster(audio_path)
-
-    def transcribe(self, audio_path: str, diarize: bool = True, visit_type: str = None) -> str:
+    def transcribe(self, audio_path: str, diarize: bool = True, visit_type: str = None,
+                   live_key: str = None) -> str:
+        """Full transcription. If live_key matches an in-progress live session, only the
+        audio after the last committed live segment is transcribed."""
         if not audio_path or not os.path.exists(audio_path):
             raise FileNotFoundError(f"Audio file not found: {audio_path}")
-        # Build specialty-aware Whisper prompt for this call.
-        self._prompt = build_whisper_prompt(visit_type=visit_type) or _MEDICAL_PROMPT
 
-        try:
-            text = self._transcribe_with_current_backend(audio_path, diarize)
-        except Exception as exc:
-            if self._use_mlx and _is_mlx_audio_load_error(exc):
-                print(f"[Whisper] MLX audio decode failed, retrying with faster-whisper: {_summarize_ffmpeg_error(exc)}")
-                self._use_mlx = False
-                self._ensure_faster_model()
-                try:
-                    text = self._transcribe_with_current_backend(audio_path, diarize)
-                except Exception as retry_exc:
-                    if _is_mlx_audio_load_error(retry_exc):
-                        raise RuntimeError(f"Failed to decode audio: {_summarize_ffmpeg_error(retry_exc)}") from retry_exc
-                    raise
+        with self._lock:
+            live = self._live if (live_key and self._live and self._live["key"] == live_key) else None
+            self._live = None
+            if live_key:
+                self._finalized.add(live_key)
+            self._prompt = build_whisper_prompt(visit_type=visit_type) or _MEDICAL_PROMPT
+            audio = _load_audio(audio_path)
+
+            # Phone call mode: L channel is doctor's mic, R is patient's audio
+            if _is_stereo(audio):
+                print("[Whisper] Stereo detected — phone call mode: channel-based diarization.")
+                text = self._transcribe_stereo(audio)
             else:
-                if _is_mlx_audio_load_error(exc):
-                    raise RuntimeError(f"Failed to decode audio: {_summarize_ffmpeg_error(exc)}") from exc
-                raise
+                mono = audio[0]
+                if live and live["offset"] <= len(mono):
+                    print(f"[Whisper] Reusing live transcript; decoding last {(len(mono) - live['offset']) / _SR:.1f}s.")
+                    segs = live["segs"] + self._segments(mono[live["offset"]:], live["offset"] / _SR)
+                else:
+                    segs = self._segments(mono)
+                if diarize:
+                    text = _diarize(segs, lambda s: s[0], lambda s: s[1], lambda s: s[2])
+                else:
+                    print("[Whisper] Diarization disabled — returning raw transcript.")
+                    text = " ".join(t for _, _, t in segs if t)
 
+        return self._correct(text)
+
+    def transcribe_live(self, audio_path: str, live_key: str, visit_type: str = None):
+        """Incremental preview of a growing recording. Returns None if skipped
+        (GPU busy, recording already finalized, or phone-call stereo)."""
+        if live_key in self._finalized or not self._lock.acquire(blocking=False):
+            return None
+        try:
+            audio = _load_audio(audio_path)
+            if _is_stereo(audio):
+                return None
+            mono = audio[0]
+            st = self._live if (self._live and self._live["key"] == live_key) else None
+            if st is None or st["offset"] > len(mono):
+                st = {"key": live_key, "offset": 0, "segs": []}
+            self._live = st
+            self._prompt = build_whisper_prompt(visit_type=visit_type) or _MEDICAL_PROMPT
+
+            t0 = st["offset"] / _SR
+            new = self._segments(mono[st["offset"]:], t0)
+            # Only commit once there's a full Whisper window of context, and never the
+            # trailing segments (may be cut mid-word). Next pass resumes in the pause gap.
+            end_s = len(mono) / _SR
+            keep = [s for s in new[:-1] if s[1] <= end_s - _LIVE_TAIL_S]
+            if end_s - t0 >= _LIVE_COMMIT_S and keep:
+                nxt = new[len(keep)]
+                st["segs"].extend(keep)
+                st["offset"] = int(max((keep[-1][1] + nxt[0]) / 2, keep[-1][0]) * _SR)
+                tentative = new[len(keep):]
+            else:
+                tentative = new
+            text = _diarize(st["segs"] + tentative, lambda s: s[0], lambda s: s[1], lambda s: s[2])
+        finally:
+            self._lock.release()
+        return self._correct(text)
+
+    def _correct(self, text: str) -> str:
         # Conservative post-transcription correction (medications + abbreviations).
         if ENABLE_TRANSCRIPT_CORRECTION:
             try:
@@ -222,114 +257,44 @@ class WhisperTranscriber:
                 print(f"[Whisper] correction skipped: {exc}")
         return text
 
-    def _get_segments(self, audio_path: str) -> list:
-        """Return [(start, end, text), …] for a mono audio file."""
+    def _segments(self, audio: np.ndarray, t0: float = 0.0) -> list:
+        """Return [(start, end, text), …] for 16 kHz mono audio, offset by t0 seconds."""
+        if len(audio) < _SR // 2:
+            return []
+        audio = np.ascontiguousarray(audio, dtype=np.float32)
+        prompt = getattr(self, "_prompt", None) or _MEDICAL_PROMPT
         if self._use_mlx:
             import mlx_whisper
             result = mlx_whisper.transcribe(
-                audio_path,
+                audio,
                 path_or_hf_repo=self._mlx_repo,
                 language="en",
-                initial_prompt=getattr(self,"_prompt",None) or _MEDICAL_PROMPT,
+                initial_prompt=prompt,
                 word_timestamps=False,
             )
-            return [
-                (s.get("start", 0), s.get("end", 0), s.get("text", "").strip())
-                for s in result.get("segments", [])
-            ]
+            segs = [(s.get("start", 0), s.get("end", 0), s.get("text", "").strip())
+                    for s in result.get("segments", [])]
         else:
-            segs, _ = self._model.transcribe(
-                audio_path,
-                beam_size=5,
+            it, _ = self._model.transcribe(
+                audio,
+                beam_size=1,
                 language="en",
                 vad_filter=True,
                 word_timestamps=False,
                 condition_on_previous_text=False,
                 vad_parameters={"min_silence_duration_ms": 500, "speech_pad_ms": 200},
-                initial_prompt=getattr(self,"_prompt",None) or _MEDICAL_PROMPT,
+                initial_prompt=prompt,
             )
-            return [(s.start, s.end, s.text.strip()) for s in segs]
+            segs = [(s.start, s.end, s.text.strip()) for s in it]
+        return [(s + t0, e + t0, t) for s, e, t in segs if t]
 
-    def _transcribe_stereo(self, audio_path: str) -> str:
-        """Split stereo into L (Dr mic) and R (patient audio), transcribe each,
-        then merge segments sorted by start time for a perfectly labelled transcript."""
-        dr_path = pt_path = None
-        try:
-            dr_path = _extract_channel(audio_path, "FL")   # left  = doctor
-            pt_path = _extract_channel(audio_path, "FR")   # right = patient
-            print("[Whisper] Transcribing doctor channel…")
-            dr_segs = self._get_segments(dr_path)
-            print("[Whisper] Transcribing patient channel…")
-            pt_segs = self._get_segments(pt_path)
-            all_segs = (
-                [(s, e, t, "Dr") for s, e, t in dr_segs if t] +
-                [(s, e, t, "Pt") for s, e, t in pt_segs if t]
-            )
-            all_segs.sort(key=lambda x: x[0])
-            return "\n".join(f"{spk}: {txt}" for _, _, txt, spk in all_segs)
-        finally:
-            for p in (dr_path, pt_path):
-                if p:
-                    try:
-                        os.unlink(p)
-                    except OSError:
-                        pass
+    def _transcribe_stereo(self, audio: np.ndarray) -> str:
+        """Transcribe L (Dr mic) and R (patient audio) separately, then merge by start time."""
+        print("[Whisper] Transcribing doctor channel…")
+        dr_segs = self._segments(audio[0])
+        print("[Whisper] Transcribing patient channel…")
+        pt_segs = self._segments(audio[1])
+        all_segs = [(s, t, "Dr") for s, _, t in dr_segs] + [(s, t, "Pt") for s, _, t in pt_segs]
+        all_segs.sort(key=lambda x: x[0])
+        return "\n".join(f"{spk}: {txt}" for _, txt, spk in all_segs)
 
-    def _transcribe_raw(self, audio_path: str) -> str:
-        """Transcribe without any speaker labels (used when phone call capture failed)."""
-        if self._use_mlx:
-            import mlx_whisper
-            result = mlx_whisper.transcribe(
-                audio_path,
-                path_or_hf_repo=self._mlx_repo,
-                language="en",
-                initial_prompt=getattr(self,"_prompt",None) or _MEDICAL_PROMPT,
-                word_timestamps=False,
-            )
-            segs = result.get("segments", [])
-            return " ".join(s.get("text", "").strip() for s in segs if s.get("text", "").strip())
-        else:
-            segs, _ = self._model.transcribe(
-                audio_path,
-                beam_size=5,
-                language="en",
-                vad_filter=True,
-                word_timestamps=False,
-                condition_on_previous_text=False,
-                vad_parameters={"min_silence_duration_ms": 500, "speech_pad_ms": 200},
-                initial_prompt=getattr(self,"_prompt",None) or _MEDICAL_PROMPT,
-            )
-            return " ".join(s.text.strip() for s in segs if s.text.strip())
-
-    def _transcribe_mlx(self, audio_path: str) -> str:
-        import mlx_whisper
-        result = mlx_whisper.transcribe(
-            audio_path,
-            path_or_hf_repo=self._mlx_repo,
-            language="en",
-            initial_prompt=getattr(self,"_prompt",None) or _MEDICAL_PROMPT,
-            word_timestamps=False,
-        )
-        segs = result.get("segments", [])
-        if not segs:
-            return result.get("text", "").strip()
-        return _diarize(segs,
-                        get_start=lambda s: s.get("start", 0),
-                        get_end  =lambda s: s.get("end",   0),
-                        get_text =lambda s: s.get("text",  ""))
-
-    def _transcribe_faster(self, audio_path: str) -> str:
-        segs, _ = self._model.transcribe(
-            audio_path,
-            beam_size=5,
-            language="en",
-            vad_filter=True,
-            word_timestamps=False,
-            condition_on_previous_text=False,
-            vad_parameters={"min_silence_duration_ms": 500, "speech_pad_ms": 200},
-            initial_prompt=getattr(self,"_prompt",None) or _MEDICAL_PROMPT,
-        )
-        return _diarize(list(segs),
-                        get_start=lambda s: s.start,
-                        get_end  =lambda s: s.end,
-                        get_text =lambda s: s.text)

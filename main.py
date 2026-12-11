@@ -4,6 +4,7 @@ Local Flask/SocketIO server.  Open http://localhost:5001 in any browser.
 """
 
 import os
+import subprocess
 import re
 import sys
 import json
@@ -659,9 +660,27 @@ def _save_templates(templates):
 
 # ── HTTP routes ───────────────────────────────────────────────────────────────
 
+def _build_label():
+    # Captured at process start, so it reflects the code actually loaded, not what's checked out now.
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=os.path.dirname(os.path.abspath(__file__)),
+                              capture_output=True, text=True, timeout=5).stdout.strip()
+    try:
+        branch = git("rev-parse", "--abbrev-ref", "HEAD")
+        sha = git("rev-parse", "--short", "HEAD")
+        dirty = "+local changes" if git("status", "--porcelain", "--untracked-files=no") else ""
+        label = f"{branch} @ {sha} {dirty}".strip()
+    except Exception:
+        label = "unknown build"
+    return f"{label} · started {datetime.now().strftime('%H:%M')}"
+
+
+_BUILD_LABEL = _build_label()
+
+
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", build_label=_BUILD_LABEL)
 
 
 @app.route("/api/start-session", methods=["POST"])

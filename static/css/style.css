@@ -55,6 +55,12 @@ html, body {
   color: var(--text);
   white-space: nowrap;
 }
+.topbar-build {
+  font-size: .7rem;
+  color: var(--text);
+  opacity: .55;
+  white-space: nowrap;
+}
 .status-msg {
   flex: 1;
   font-size: .82rem;

@@ -17,7 +17,7 @@ from zipfile import BadZipFile
 import tempfile
 from flask import Flask, render_template, request, jsonify, send_file
 from flask_socketio import SocketIO, emit
-from openpyxl import load_workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
 
 from config import (
@@ -58,6 +58,28 @@ def _current_billing_workbook():
         if p.is_file() and not p.is_symlink() and not p.name.startswith("~$")
     )
     return candidates[-1] if candidates else None
+
+
+def _create_billing_workbook():
+    """Start a new export workbook; uses a letter suffix if today's name is already archived."""
+    from billing import BILLING_EXPORT_HEADERS
+    stamp = datetime.now().strftime("%Y%m%d")
+    archived = {
+        p.name for d in BILLING_ARCHIVE_DIRS if d.is_dir() for p in d.glob("*.xlsx")
+    }
+    name = f"{stamp}_billing_export.xlsx"
+    suffix = ord("b")
+    # upload.py moves into archives by basename, so a reused name would overwrite the archived file.
+    while name in archived:
+        name = f"{stamp}{chr(suffix)}_billing_export.xlsx"
+        suffix += 1
+    path = BILLING_DIR / name
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "Billing Data"
+    sheet.append(list(BILLING_EXPORT_HEADERS))
+    workbook.save(path)
+    return path
 
 
 def _ssl_context_from_env():
@@ -1000,10 +1022,8 @@ def export_billing():
         )
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
-    workbook_path = _current_billing_workbook()
-    if workbook_path is None:
-        return jsonify({"error": f"No *_billing_export.xlsx workbook found in {BILLING_DIR}. Create one with the billing bot first."}), 409
     try:
+        workbook_path = _current_billing_workbook() or _create_billing_workbook()
         row_number = append_billing_export_row(row, str(workbook_path))
     except ValueError as exc:
         app.logger.warning("Billing workbook export blocked: %s", exc)

@@ -139,12 +139,12 @@ def _as_time(value) -> time:
     raise ValueError(f"Unrecognized billing time: {value!r}")
 
 
-def _interval_for_row(service_date, start_time, end_time):
+def _interval_for_row(service_date, start_time, end_time, allow_empty=False):
     start = datetime.combine(_as_date(service_date), _as_time(start_time))
     end = datetime.combine(_as_date(service_date), _as_time(end_time))
     if end < start:
         end += timedelta(days=1)
-    if end == start:
+    if end == start and not allow_empty:
         raise ValueError("Billing start and end times must define a positive-duration visit.")
     return start, end
 
@@ -190,7 +190,8 @@ def _move_row_to_next_open_interval(row: dict, sheet) -> None:
                 "correct it before exporting another row."
             )
         intervals.append(_interval_for_row(
-            values["date_of_service"], values["start_time"], values["end_time"]
+            values["date_of_service"], values["start_time"], values["end_time"],
+            allow_empty=True,
         ))
 
     while True:

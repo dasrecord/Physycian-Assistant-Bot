@@ -342,6 +342,9 @@ def _billing_service_times(data, now=None):
     else:
         end_time = str(data.get("service_end_time") or now.strftime("%H:%M")).strip()
         rounded_end = round_billing_time(end_time)
+    # Short visits can round start and end into the same slot; bill at least 5 minutes.
+    if rounded_end == rounded_start:
+        rounded_end = add_elapsed_time(rounded_start, 5 * 60)
     return service_date, rounded_start, rounded_end, elapsed_seconds
 
 

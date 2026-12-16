@@ -8,6 +8,10 @@ sessions/*.json
 sessions/*.webm
 sessions/*.wav
 sessions/*.mp3
+sessions/billing_examples/
+sessions/billing_audit/
+billing/audit.py
+billing/example_data.py
 
 # ── Python ───────────────────────────────────────────────────
 __pycache__/

@@ -43,6 +43,7 @@ from selenium.common.exceptions import (
 from webdriver_manager.chrome import ChromeDriverManager
 
 from config import OSCAR_URL, OSCAR_USERNAME, OSCAR_PASSWORD
+from emr.inbox import InboxMixin
 
 log = logging.getLogger(__name__)
 
@@ -86,6 +87,15 @@ BRAVE_VERSION = os.environ.get("BRAVE_VERSION", "").strip()
 KEEP_BROWSER = os.environ.get("OSCAR_KEEP_BROWSER", "1") != "0"
 
 
+def rx_names_patient(rx_text: str, patient_name: str) -> bool:
+    """Every surname token appears as a whole word in the prescription text ("Ng" must not match "Wong")."""
+    name = (patient_name or "").strip()
+    surname = name.split(",")[0] if "," in name else (name.split() or [""])[-1]
+    tokens = re.findall(r"[a-z0-9]+", surname.casefold())
+    text = (rx_text or "").casefold()
+    return bool(tokens) and all(re.search(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])", text) for t in tokens)
+
+
 def _fax_digits(value: str) -> str:
     digits = re.sub(r"\D", "", value or "")
     return digits[-10:] if len(digits) >= 10 else digits
@@ -113,7 +123,7 @@ def parse_pharmacy(text: str) -> dict[str, str] | None:
     return {"name": match.group("name").strip(" *"), "fax": _fax_digits(match.group("fax"))}
 
 
-class OscarEMR:
+class OscarEMR(InboxMixin):
     """Posts SOAP notes to OSCAR Pro using Brave browser automation."""
 
     def __init__(self):
@@ -1150,10 +1160,10 @@ class OscarEMR:
             self._login(wait)
 
             base = self._oscar_base()
-            match = re.search(r"providerNo=(\d+)|provider_no=(\d+)", driver.page_source)
-            if not match:
-                return {"success": False, "error": "Could not determine the OSCAR provider number."}
-            provider_no = next(g for g in match.groups() if g)
+            try:
+                provider_no = self._provider_no()
+            except RuntimeError as exc:
+                return {"success": False, "error": str(exc)}
 
             self._notify(progress_callback, "Opening the patient's prescription page…")
             driver.get(
@@ -1306,10 +1316,10 @@ class OscarEMR:
             self._login(wait)
 
             base = self._oscar_base()
-            match = re.search(r"providerNo=(\d+)|provider_no=(\d+)", driver.page_source)
-            if not match:
-                return {"success": False, "error": "Could not determine the OSCAR provider number."}
-            provider_no = next(g for g in match.groups() if g)
+            try:
+                provider_no = self._provider_no()
+            except RuntimeError as exc:
+                return {"success": False, "error": str(exc)}
 
             self._notify(progress_callback, "Opening the patient's prescription page…")
             driver.get(
@@ -1503,6 +1513,111 @@ class OscarEMR:
             return False
         finally:
             driver.switch_to.parent_frame()
+
+    def fax_open_prescription(
+        self,
+        expected_patient_name: str = "",
+        progress_callback: Callable[[str], None] | None = None,
+    ) -> dict:
+        """
+        Press Fax in the prescription review modal that prefill_prescription left
+        open. Only acts when exactly one enabled Fax control is present, the
+        modal is for the expected patient, and the signature box is not blank.
+        """
+        if not OSCAR_URL or not OSCAR_USERNAME:
+            return {"success": False, "error": "OSCAR_URL / OSCAR_USERNAME not set in .env"}
+        try:
+            self._notify(progress_callback, "Finding the open OSCAR prescription review…")
+            self._setup_driver(progress_callback)
+            driver = self._driver
+            if not expected_patient_name.strip():
+                return {"success": False, "error": "Patient name is required to confirm the prescription."}
+            open_reviews = []
+            for handle in driver.window_handles:
+                driver.switch_to.window(handle)
+                if any("ViewScript2" in (el.get_attribute("src") or "")
+                       for el in driver.find_elements(By.ID, "lightwindow_iframe")):
+                    open_reviews.append(handle)
+            if not open_reviews:
+                return {"success": False, "error": "No open OSCAR prescription review. Draft the prescription first."}
+            if len(open_reviews) > 1:
+                return {"success": False, "error": "More than one OSCAR prescription review is open; close the old ones, then fax."}
+            driver.switch_to.window(open_reviews[0])
+            frame = next(el for el in driver.find_elements(By.ID, "lightwindow_iframe")
+                         if "ViewScript2" in (el.get_attribute("src") or ""))
+            driver.switch_to.frame(frame)
+            try:
+                page = driver.execute_script("return document.body.innerText") or ""
+                rx_text = page
+                if driver.find_elements(By.ID, "preview"):  # the rendered prescription itself
+                    driver.switch_to.frame(driver.find_element(By.ID, "preview"))
+                    rx_text = (driver.execute_script("return document.body.innerText") or "") + "\n" + page
+                    driver.switch_to.parent_frame()
+                if not rx_names_patient(rx_text, expected_patient_name):
+                    return {"success": False, "error": "The open prescription is not for this patient; nothing was faxed."}
+                if not driver.find_elements(By.ID, "signatureFrame"):
+                    return {"success": False, "error": "Could not find the signature box; sign and fax in OSCAR."}
+                driver.switch_to.frame(driver.find_element(By.ID, "signatureFrame"))
+                signed = driver.execute_script(
+                    """const c = document.getElementById('canvas'); if (!c) return null;
+                    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+                    for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return true; return false;"""
+                )
+                driver.switch_to.parent_frame()
+                if signed is not True:
+                    return {"success": False, "error": "Could not confirm the prescription is signed; sign it in OSCAR, then fax."}
+                controls = driver.execute_script(
+                    """return [...document.querySelectorAll('input[type=button],input[type=submit],button')]
+                        .filter(b => b.offsetParent !== null)
+                        .map((b, i) => ({i, label: (b.value || b.innerText || '').trim(), id: b.id || '', disabled: b.disabled}))"""
+                )
+                fax = [c for c in controls if re.search(r"\bfax\b", c["label"], re.I) and not c["disabled"]]
+                if len(fax) != 1:
+                    return {
+                        "success": False,
+                        "error": "Could not find exactly one enabled Fax button in the OSCAR review; fax it there.",
+                        "controls": [c["label"] for c in controls if c["label"]][:20],
+                    }
+                fax_number = re.search(r"Fax[^0-9\n]{0,15}([0-9()\- .]{10,16})", page, re.I)
+                self._notify(progress_callback, f"Pressing OSCAR's '{fax[0]['label']}'…")
+                button = driver.execute_script(
+                    """return [...document.querySelectorAll('input[type=button],input[type=submit],button')]
+                        .filter(b => b.offsetParent !== null)[arguments[0]]""",
+                    fax[0]["i"],
+                )
+                button.click()
+                messages = []
+                for _ in range(3):
+                    try:
+                        alert = WebDriverWait(driver, 6).until(EC.alert_is_present())
+                    except TimeoutException:
+                        break
+                    text = alert.text or ""
+                    messages.append(text)
+                    if re.search(r"\b(error|fail(?:ed|ure)?|unable|could not|cannot|missing|invalid)\b", text, re.I):
+                        alert.accept()
+                        return {"success": False, "error": f"OSCAR reported: {text[:200]}"}
+                    alert.accept()
+                time.sleep(3)
+                return {
+                    "success": True,
+                    "button": fax[0]["label"],
+                    "fax_number": _fax_digits(fax_number.group(1)) if fax_number else "",
+                    "messages": messages,
+                    "next": "Fax sent to OSCAR's fax queue; confirm delivery in OSCAR's fax status.",
+                }
+            finally:
+                try:
+                    driver.switch_to.default_content()
+                except Exception:
+                    pass
+        except NoSuchWindowException:
+            return {"success": False, "error": "The OSCAR window closed before faxing; nothing was sent."}
+        except (TimeoutException, RuntimeError, NoSuchElementException) as exc:
+            log.exception("OSCAR prescription fax failed")
+            return {"success": False, "error": f"OSCAR fax stopped: {str(exc)[:300]}"}
+        finally:
+            self._cleanup()
 
     def _search_drugs(self, base: str, query: str, main_handle: str) -> list[list[str]]:
         driver = self._driver
@@ -1714,6 +1829,8 @@ class OscarEMR:
         except (TimeoutException, RuntimeError, NoSuchElementException) as exc:
             log.exception("OSCAR PHN lookup failed")
             return {"success": False, "error": str(exc)}
+        finally:
+            self._cleanup()
 
     def _read_chart_notes(self, demographic_no: str, limit: int = 6, max_chars: int = 9000) -> list[dict]:
         """

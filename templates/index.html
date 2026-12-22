@@ -12,6 +12,7 @@
 <header class="topbar">
   <span class="topbar-brand">&#9877; DAS DONE</span>
   <button class="btn btn-next-pt btn-next-pt-top" onclick="clearForNextPatient()" title="Clear all fields for the next patient encounter">&#43; Next Patient</button>
+  <button class="btn btn-ghost btn-sm" onclick="openLabs()" title="Results inbox: triage, acknowledge, call list">&#129514; Labs</button>
   <span id="status-message" class="status-msg">Ready.</span>
   <div class="topbar-right">
     <span id="pill-whisper" class="pill pill-off">&#127908; Whisper</span>
@@ -56,6 +57,13 @@ Health Card: 9743702042"></textarea>
   </select>
   <select id="template-select" title="Note template"></select>
   <button class="btn-link" onclick="openTemplateModal()">Templates</button>
+</div>
+
+<!-- Shown after a prescription is drafted in OSCAR -->
+<div id="rx-fax-bar" class="upgrade-bar hidden">
+  <span id="rx-fax-text"></span>
+  <button id="rx-fax-go" class="btn btn-oscar btn-sm">&#128224; Fax now</button>
+  <button id="rx-fax-dismiss" class="btn btn-ghost btn-sm">Dismiss</button>
 </div>
 
 <main class="workspace">
@@ -236,7 +244,7 @@ Health Card: 9743702042"></textarea>
       <h3 id="rx-title">Prescriptions from Plan</h3>
       <button id="rx-close" class="modal-close" aria-label="Close prescriptions">&times;</button>
     </div>
-    <p class="oscar-review-warning">This saves a draft in OSCAR and opens its review window with your note and signature 1. You press Fax yourself.</p>
+    <p class="oscar-review-warning">This saves a draft in OSCAR and opens its review window with your note and signature 1. Check it in OSCAR, then fax once: press Fax now here, or Fax in OSCAR (then dismiss the bar).</p>
     <label class="field-label" for="rx-demographic">OSCAR demographic no.</label>
     <input id="rx-demographic" type="text" inputmode="numeric" placeholder="Looked up from the PHN" />
     <small id="rx-demographic-status"></small>
@@ -248,6 +256,29 @@ Health Card: 9743702042"></textarea>
     <div class="oscar-review-actions">
       <button id="rx-cancel" class="btn btn-ghost btn-sm">Cancel</button>
       <button id="rx-go" class="btn btn-oscar btn-sm">Draft in OSCAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- Results inbox: the assistant proposes, you approve each acknowledgement -->
+<div id="labs-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="labs-title">
+  <div class="modal-box oscar-review-box labs-box">
+    <div class="modal-hdr">
+      <h3 id="labs-title">Results inbox</h3>
+      <button class="modal-close" onclick="closeLabs()" aria-label="Close results inbox">&times;</button>
+    </div>
+    <p class="oscar-review-warning">Reads new results under your name in OSCAR and sorts them with the local model. Nothing is acknowledged until you tick it and press Acknowledge. Critical, STAT, unreadable and unlinked results always stay in follow-up.</p>
+    <div class="labs-toolbar">
+      <button id="labs-scan" class="btn btn-oscar btn-sm" onclick="scanLabs()">Scan inbox</button>
+      <span id="labs-summary" class="oscar-review-identity"></span>
+    </div>
+    <h4 class="labs-h">Needs follow-up</h4>
+    <div id="labs-follow" class="labs-list"></div>
+    <h4 class="labs-h">No follow-up proposed</h4>
+    <div id="labs-clear" class="labs-list"></div>
+    <div class="oscar-review-actions labs-ack">
+      <input id="labs-comment" type="text" maxlength="250" value="" placeholder="Optional acknowledgement comment" />
+      <button id="labs-ack" class="btn btn-oscar btn-sm" onclick="acknowledgeLabs()" disabled>Acknowledge ticked</button>
     </div>
   </div>
 </div>

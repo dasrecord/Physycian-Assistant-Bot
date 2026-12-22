@@ -331,7 +331,44 @@ acknowledgement/filing. Preserve urgent/abnormal escalation and unknown
 priority reports for immediate manual review; automation must not silently
 mark results as reviewed or filed.
 
-## Crawl completion status
+### Results inbox automation (December 2026)
+
+A read-only structural probe (element ids, form actions and control labels;
+no result content recorded) established the routes that `emr/inbox.py` uses:
+
+- New results under the signed-in provider load from
+  `dms/inboxManage.do?method=prepareForContentPage&searchProviderNo={providerNo}&status=N&page={n}&pageSize={n}&isListView=true&eOrderCategory=L&view=all`.
+  Rows are `tr#labdoc_{segmentID}`; a hidden `labType*` input is `HL7` or
+  `DOC`, and a hidden `patientName` input carries the inbox name. The row
+  link opens `lab/CA/ALL/labDisplay.jsp?segmentID=...` (labs) or
+  `dms/showDocument.jsp?segmentID=...` (documents).
+- Lab viewer: result rows are `tr.NormalRes`; other `*Res` row classes are
+  flagged values. Red `<font>` text on this instance is header names, not
+  results. The chart number appears as `demographic_no=` in the Bill/E-Chart
+  handlers.
+- Document viewer: pages are PNG images from
+  `dms/ManageDocument.do?method=viewDocPage&doc_no={id}&curPage={n}`
+  (served with an HTML content type); the original file is
+  `ManageDocument.do?method=display&doc_no={id}`. Inbox documents observed
+  were scans with no PDF text layer, so the assistant OCRs the page images
+  on-device (Apple Vision). `demofind{id}` is `-1` when unlinked.
+- Acknowledge: each viewer has `form#acknowledgeForm_{id}` (segmentID,
+  multiID, providerNo, status, labType, comment, CSRF token). OSCAR's
+  Acknowledge button first checks `inboxManage.do?method=isLabLinkedToDemographic`,
+  sets `status=A`, and POSTs the serialised form to `oscarMDS/UpdateStatus.do`.
+  Documents are refused unless linked to a chart and saved. The assistant
+  sends the same form, only for results the clinician ticked from the latest
+  scan, then re-reads the New list to confirm each one left it.
+- Not used: File, Forward, Msg, Tickler, Unlink, Label, Bill.
+
+The prescription review modal (`oscarRx/ViewScript2.jsp` in
+`#lightwindow_iframe`) needs an Rx session, so its Fax control was not
+inspected without saving a prescription. `fax_open_prescription` acts only
+when exactly one visible, enabled control labelled Fax exists, the modal shows
+the expected surname, and the signature canvas is not blank; otherwise it
+reports the control labels it saw and does nothing.
+
+
 
 - Completed: day-sheet search field/typeahead discovery; Master Record route
   and visible clickable inventory; Appointment History, Waiting List, Current
@@ -339,6 +376,10 @@ mark results as reviewed or filed.
   route, form schema, visible labelled-control inventory, and control counts;
   prescription and preferred-pharmacy form structure; four encounter-history
   editor structure; inbox list columns, search criteria, and row actions.
+- Results inbox: listing, lab and document reading, and OCR verified live
+  (read-only). Acknowledgement and Rx fax are implemented but were not
+  exercised during development; verify the first use on a single result and
+  a single prescription.
 - Not yet behavior-verified: selecting/saving a preferred pharmacy; adding,
   editing, deleting, or deduplicating pharmacy database rows; medication
   selection and prescription submission; saving encounter history/reminder

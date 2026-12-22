@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Results-callback booking (Tia Health phone visits)
+#
+#  The Labs panel books a short Tia phone visit for each follow-up result.
+#  Tia texts/emails the patient the booking; the wording below tells them to
+#  cancel if they don't need the call (opt-out).
+#
+#  Edit and save. The app re-reads this file every time it books, so no
+#  restart is needed. Times are wall-clock times in `timezone`.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Time zone the windows below are written in.
+#   Vancouver clinic:     "America/Vancouver"
+#   Saskatchewan:         "America/Regina"
+timezone = "America/Vancouver"
+
+# Earliest booking day, counted in calendar days from when you book
+# (0 = today, 1 = tomorrow, 2 = the day after ...).
+days_ahead = 0
+
+# If no window has room on that day, keep looking this many more days.
+search_days = 3
+
+# Length of each callback slot, in minutes. Slots are placed back to back.
+slot_minutes = 5
+
+# Never book more than this many callbacks on one day (0 = no limit).
+max_per_day = 36
+
+# "review": you tick results and see the proposed times before anything is booked.
+# "auto":   every follow-up result from a scan is booked straight away.
+booking_mode = "review"
+
+# Appointment description
+appointment_text = "Follow-up phone call."
+
+# Dates never to book (holidays, vacation). Format "YYYY-MM-DD".
+skip_dates = [
+  # "2026-12-25",
+  # "2027-01-01",
+]
+
+# When callbacks may be booked. Add as many windows as you like.
+# days: any of Mon Tue Wed Thu Fri Sat Sun.   start/end: 24-hour "HH:MM".
+# A slot must finish by `end`.
+
+[[windows]]
+days  = ["Tue"]
+start = "19:00"
+end   = "21:00"
+
+# [[windows]]
+# days  = ["Fri"]
+# start = "16:00"
+# end   = "17:00"

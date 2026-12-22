@@ -2094,3 +2094,189 @@ async function lookupRxDemographic() {
     if (sequence === rxLookupSequence) $('rx-go').disabled = patientChanged || !rxState.intents.length;
   }
 }
+
+
+// ── Fax the drafted prescription ─────────────────────────────
+// rx_result (above) leaves OSCAR's review modal open; this presses its Fax button.
+let rxFaxPatient = '';
+socket.on('rx_result', r => {
+  if (!r.success) return;
+  rxFaxPatient = r.patient || rxState.patientName || '';
+  $('rx-fax-text').textContent =
+    `Prescription for ${rxFaxPatient} is open in OSCAR${r.pharmacy ? ` · pharmacy ${r.pharmacy}` : ''}. Check it there, then fax.`;
+  $('rx-fax-go').disabled = false;
+  $('rx-fax-bar').classList.remove('hidden');
+});
+$('rx-fax-dismiss').addEventListener('click', () => $('rx-fax-bar').classList.add('hidden'));
+$('rx-fax-go').addEventListener('click', async () => {
+  if (!confirm(`Fax the prescription for ${rxFaxPatient} now?\n\nOnly if you have NOT already faxed it from the OSCAR window.`)) return;
+  $('rx-fax-go').disabled = true;
+  const res = await fetch('/api/rx/fax', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ patient_name: rxFaxPatient }),
+  });
+  const data = await res.json();
+  if (!res.ok) { setStatus(data.error || 'Fax request failed', 'error'); $('rx-fax-go').disabled = false; }
+});
+socket.on('rx_fax_result', r => {
+  if (r.success) {
+    $('rx-fax-bar').classList.add('hidden');
+    setStatus(`Faxed via OSCAR${r.fax_number ? ` to ${r.fax_number}` : ''}. ${r.next || ''}`, 'success');
+  } else {
+    $('rx-fax-go').disabled = false;
+    setStatus(`Fax not sent: ${r.error}${r.controls ? ` (buttons seen: ${r.controls.join(', ')})` : ''}`, 'error');
+  }
+});
+
+
+// ── Results inbox ────────────────────────────────────────────
+let labsItems = [];
+let labsTruncated = 0;
+
+function openLabs()  { $('labs-modal').classList.remove('hidden'); if (!labsItems.length) scanLabs(); }
+function closeLabs() { $('labs-modal').classList.add('hidden'); }
+
+async function scanLabs() {
+  $('labs-scan').disabled = true;
+  $('labs-summary').textContent = 'Scanning… (progress in the status bar)';
+  const res = await fetch('/api/labs/scan', { method: 'POST' });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    $('labs-summary').textContent = data.error || 'Scan failed';
+    $('labs-scan').disabled = false;
+  }
+}
+
+socket.on('labs_result', r => {
+  $('labs-scan').disabled = false;
+  if (!r.success) { $('labs-summary').textContent = r.error || 'Scan failed'; return; }
+  labsItems = r.items;
+  labsTruncated = r.truncated ? r.limit : 0;
+  renderLabs();
+});
+
+function _el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function _labDisplayName(it) {
+  const chart = it.chart_name || it.patient_name || '';
+  const [last, first] = chart.split(',').map(s => (s || '').trim());
+  return first ? `${first} ${last}` : chart;
+}
+
+function renderLabs() {
+  const follow = $('labs-follow'), clear = $('labs-clear');
+  follow.replaceChildren(); clear.replaceChildren();
+  const order = { urgent: 0, soon: 1, routine: 2 };
+  const sorted = [...labsItems].sort((a, b) => (order[a.urgency] ?? 3) - (order[b.urgency] ?? 3));
+  for (const it of sorted) {
+    const box = _el('div', `labs-item ${it.needs_followup ? it.urgency : ''}`);
+    const head = _el('div', 'labs-row');
+    const tick = _el('input');
+    tick.type = 'checkbox'; tick.className = 'labs-tick'; tick.dataset.key = it.key;
+    tick.checked = !!it.ack_default; tick.disabled = !it.can_acknowledge;
+    tick.title = it.can_acknowledge ? 'Acknowledge in OSCAR' : 'Not linked to a chart: handle in OSCAR';
+    tick.addEventListener('change', updateLabsAckButton);
+    head.append(tick, _el('strong', '', _labDisplayName(it)));
+    head.append(_el('span', '', [it.discipline || it.doc_type, it.description, it.date].filter(Boolean).join(' · ')));
+    if (it.needs_followup) head.append(_el('span', `labs-tag ${it.urgency === 'routine' ? '' : 'bad'}`, it.urgency));
+    if (it.abnormal) head.append(_el('span', 'labs-tag bad', 'abnormal'));
+    (it.reasons || []).forEach(x => head.append(_el('span', 'labs-tag', x)));
+    box.append(head);
+    if (it.trigger) box.append(_el('div', 'labs-flags labs-trigger', '⚠ Urgent because: ' + it.trigger));
+    if (it.summary) box.append(_el('div', '', it.summary));
+    box.append(_el('div', 'labs-plan', '➜ ' + (it.plan || '')));
+    if (it.flagged && it.flagged.length) box.append(_el('div', 'labs-flags', it.flagged.slice(0, 6).join('\n')));
+    const actions = _el('div', 'labs-row');
+    (it.phones || []).forEach(([kind, num]) => {
+      const a = _el('a', '', `📞 ${kind} ${num}`); a.href = 'tel:' + num.replace(/[^\d+]/g, ''); actions.append(a);
+    });
+    const open = _el('button', 'btn btn-ghost btn-sm', 'Open in OSCAR');
+    open.title = 'Opens in the logged-in OSCAR (Brave) window';
+    open.addEventListener('click', () => openLabInOscar(it, open));
+    actions.append(open);
+    if (it.needs_followup && it.dob && it.phn) {
+      const b = _el('button', 'btn btn-ghost btn-sm', 'Start call note');
+      b.addEventListener('click', () => startLabCall(it));
+      actions.append(b);
+    }
+    box.append(actions);
+    (it.needs_followup ? follow : clear).append(box);
+  }
+  if (!follow.children.length) follow.append(_el('p', 'oscar-review-identity', 'None.'));
+  if (!clear.children.length) clear.append(_el('p', 'oscar-review-identity', 'None.'));
+  const nf = labsItems.filter(i => i.needs_followup).length;
+  $('labs-summary').textContent = `${labsItems.length} new results · ${nf} need follow-up · ${labsItems.length - nf} proposed for acknowledgement`
+    + (labsTruncated ? ` · ONLY THE FIRST ${labsTruncated} WERE READ: more are waiting in OSCAR` : '');
+  updateLabsAckButton();
+}
+
+async function openLabInOscar(it, btn) {
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/labs/open', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: it.key }),
+    });
+    const data = await res.json();
+    setStatus(res.ok ? `Opened in the OSCAR window: ${_labDisplayName(it)}.` : (data.error || 'Could not open'), res.ok ? 'success' : 'error');
+  } finally { btn.disabled = false; }
+}
+
+function updateLabsAckButton() {
+  const n = document.querySelectorAll('.labs-tick:checked').length;
+  $('labs-ack').disabled = !n;
+  $('labs-ack').textContent = n ? `Acknowledge ${n} ticked` : 'Acknowledge ticked';
+}
+
+async function acknowledgeLabs() {
+  const ids = [...document.querySelectorAll('.labs-tick:checked')].map(t => t.dataset.key);
+  if (!ids.length) return;
+  if (!confirm(`Acknowledge ${ids.length} result(s) in OSCAR under your name?`)) return;
+  $('labs-ack').disabled = true;
+  const res = await fetch('/api/labs/acknowledge', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ keys: ids, comment: $('labs-comment').value }),
+  });
+  const data = await res.json();
+  if (!res.ok) { setStatus(data.error || 'Acknowledge failed', 'error'); updateLabsAckButton(); }
+}
+
+socket.on('labs_ack_result', r => {
+  const done = new Set(r.acknowledged || []);
+  labsItems = labsItems.filter(i => !done.has(i.key));
+  renderLabs();
+  if (r.failed && r.failed.length) {
+    $('labs-summary').textContent += ` · ${r.failed.length} not acknowledged (still in the list)`;
+  }
+});
+
+// Fill the patient bar for a phone follow-up; you dial on your own phone, on speaker.
+async function startLabCall(it) {
+  if (isRecording) { setStatus('Finish the current recording first.', 'error'); return; }
+  await clearForNextPatient();
+  $('patient-name').value = _labDisplayName(it);
+  $('patient-dob').value = it.dob;
+  $('health-card').value = it.phn;
+  ensureServiceDateTime();
+  $('patient-submitted-info').value = [
+    `Result follow-up phone call: ${[it.discipline || it.doc_type, it.description].filter(Boolean).join(' – ')} (${it.date || 'date unknown'})`,
+    `Finding: ${it.summary || ''}`,
+    `Proposed plan: ${it.plan || ''}`,
+    it.flagged && it.flagged.length ? 'Flagged values:\n' + it.flagged.join('\n') : '',
+    it.excerpt ? 'Report excerpt:\n' + it.excerpt : '',
+  ].filter(Boolean).join('\n');
+  // A desk phone on speaker reaches the mic directly; there is no browser tab to capture.
+  if (isPhoneCall) toggleCallMode();
+  fetch('/api/update-session', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ patient_name: $('patient-name').value, patient_dob: it.dob, health_card: it.phn, visit_type: $('visit-type').value }),
+  }).catch(() => {});
+  closeLabs();
+  const phone = (it.phones || [])[0];
+  setStatus(`Call ${_labDisplayName(it)}${phone ? ` at ${phone[1]}` : ''}, then press Start to record.`, 'success');
+}

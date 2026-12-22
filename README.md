@@ -13,6 +13,8 @@ A local, private AI scribe for physicians. Records patient consultations, transc
 - 📱 **Mobile-friendly** — accessible from your phone on the same WiFi network
 - 🏥 **OSCAR Pro integration** — review and edit the encounter note plus supported Social History, Medical History, Ongoing Concerns, and Reminders drafts before explicitly saving selected entries (optional)
 - 💰 **Billing assist** — age-banded BC telehealth items; visits default to five minutes, with prolonged counselling billed for 20 minutes after 20 minutes elapsed or clinician confirmation; XLSX export moves overlapping rows to the next open slot
+- 🧪 **Results inbox** — reads every new lab and document under your name in OSCAR (scanned documents via on-device OCR), proposes which need follow-up with a one-line plan and the patient's phone numbers, and acknowledges only the results you tick. Critical/STAT, unreadable, unlinked and name-mismatched results always stay in follow-up. "Start call note" loads the patient and result into the scribe for a speakerphone call
+- 📠 **Prescription fax** — after the Rx is drafted and signed in OSCAR's review window, "Fax now" presses OSCAR's own Fax button
 - 📊 **Billing export** — append each encounter to the workbook for its service date, creating a dated workbook when needed
 - ✏️ **Workbook editor** — review and edit the current billing export and archived `.xlsx` workbooks in-app
 

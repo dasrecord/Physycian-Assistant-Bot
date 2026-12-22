@@ -1141,3 +1141,23 @@ kbd {
 .note-actions .btn.hidden { display: none !important; }
 body.meeting-mode .patient-bar-divider { display: none; }
 body.meeting-mode .btn-pt-import { opacity: 0.5; }
+
+/* ── Results inbox ─────────────────────────────────────── */
+.labs-box { width: min(920px, 96vw); }
+.labs-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.labs-toolbar .oscar-review-identity { margin: 0; }
+.labs-h { font-size: .85rem; margin: 12px 0 6px; color: var(--text); }
+.labs-list { display: flex; flex-direction: column; gap: 8px; }
+.labs-item { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; background: var(--surface2); font-size: .82rem; color: var(--text2); display: flex; flex-direction: column; gap: 4px; }
+.labs-item.urgent { border-color: var(--danger); }
+.labs-item.soon { border-color: var(--warn); }
+.labs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.labs-row strong { color: var(--text); }
+.labs-plan { color: var(--text); }
+.labs-tag { font-size: .72rem; padding: 1px 6px; border-radius: 9px; border: 1px solid var(--border2); }
+.labs-tag.bad { color: var(--danger); border-color: var(--danger); }
+.labs-flags { font-family: ui-monospace, Menlo, monospace; font-size: .74rem; white-space: pre-wrap; }
+.labs-item a { color: var(--accent); }
+.labs-ack { align-items: center; }
+.labs-ack input[type=text] { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+.labs-trigger { color: var(--danger); }

@@ -1033,6 +1033,8 @@ def rx_prefill():
     note = str(data.get("pharmacist_note") or "")[:600]
     sig_fav = str(data.get("signature_favourite") or "1")
     pt_name = str(data.get("patient_name") or "").strip()
+    if not pt_name:
+        return jsonify({"error": "Patient name is required so the chart can be checked before drafting"}), 400
     chosen = data.get("chosen_keys") if isinstance(data.get("chosen_keys"), list) else []
     context = str(data.get("context_text") or "")
     if not _oscar_post_lock.acquire(blocking=False):
@@ -1061,6 +1063,7 @@ def rx_prefill():
                 signature_favourite=sig_fav,
             )
             result["pharmacy_update"] = pharmacy_result
+            _rx_fax_armed["patient"] = result.get("patient", "") if result.get("success") and result.get("review") else ""
             if result.get("success") and chosen:
                 from emr import rx_resolver
                 by_key = {rx_resolver.entry_key(e): e for e in rx_resolver.load_map()}
@@ -1590,6 +1593,162 @@ def delete_template(template_id):
         return jsonify({"error": "Cannot delete a built-in template"}), 403
     _save_templates([t for t in templates if t["id"] != template_id])
     return jsonify({"status": "ok"})
+
+
+# ── Results inbox: scan + triage, clinician-approved acknowledgement ─────────
+# The last scan, by item key ("HL7-123" / "DOC-123"). Only results from it can be acknowledged.
+_lab_scan: dict[str, dict] = {}
+# Set when a prescription review is opened by /api/rx/prefill; cleared by the first fax attempt,
+# so one drafted prescription can't be faxed twice from here.
+_rx_fax_armed = {"patient": ""}
+
+
+def _lab_payload(item: dict) -> dict:
+    from emr.oscar import OSCAR_URL as _url
+    host = _url.split("/oscar", 1)[0] if _url else ""
+    keep = ("key", "segment_id", "kind", "patient_name", "chart_name", "dob", "phn", "phones", "sex", "date",
+            "priority", "discipline", "doc_type", "description", "flagged", "can_acknowledge", "read_error",
+            "text_source")
+    out = {k: item.get(k) for k in keep}
+    out["excerpt"] = (item.get("text") or "")[:2500]
+    out["oscar_url"] = host + item["view_path"] if host else ""
+    out.update(item.get("triage") or {})
+    return out
+
+
+def _emit_status(msg, level="info"):
+    socketio.emit("status", {"msg": msg, "level": level})
+
+
+@app.route("/api/labs/scan", methods=["POST"])
+def labs_scan():
+    """Read every new result under this provider and triage it. Read-only in OSCAR."""
+    if not _oscar_post_lock.acquire(blocking=False):
+        return jsonify({"error": "An OSCAR action is already in progress"}), 429
+
+    def _run():
+        from llm.lab_triage import apply_guardrails, triage
+        try:
+            result = get_oscar().scan_inbox(progress_callback=_emit_status)
+        except Exception as exc:
+            result = {"success": False, "error": str(exc)}
+        finally:
+            _oscar_post_lock.release()
+        if not result.get("success"):
+            socketio.emit("labs_result", result)
+            _emit_status(f"Inbox scan failed: {result.get('error')}", "error")
+            return
+        try:
+            items = result["items"]
+            model = get_soap().model
+            for i, item in enumerate(items, 1):
+                _emit_status(f"Triaging result {i}/{len(items)} with {model}…")
+                try:
+                    item["triage"] = triage(item, model)
+                except Exception:
+                    # The model failing must never hide a result: guardrails alone send it to follow-up.
+                    item["triage"] = apply_guardrails(item, None)
+            _lab_scan.clear()
+            _lab_scan.update({it["key"]: it for it in items})
+            payload = [_lab_payload(it) for it in items]
+            socketio.emit("labs_result", {"success": True, "items": payload,
+                                          "truncated": result.get("truncated", False), "limit": result.get("limit")})
+            n_follow = sum(1 for p in payload if p.get("needs_followup"))
+            more = f" Only the first {result.get('limit')} were read; scan again after clearing some." if result.get("truncated") else ""
+            _emit_status(f"Inbox: {len(payload)} new results, {n_follow} need follow-up.{more}",
+                         "error" if more else "success")
+        except Exception as exc:
+            socketio.emit("labs_result", {"success": False, "error": f"Triage failed: {str(exc)[:200]}"})
+            _emit_status(f"Inbox triage failed: {exc}", "error")
+
+    threading.Thread(target=_run, daemon=True).start()
+    return jsonify({"status": "scanning"})
+
+
+@app.route("/api/labs/open", methods=["POST"])
+def labs_open():
+    """Show a result from the latest scan in the logged-in OSCAR browser window."""
+    seg = str((request.get_json(silent=True) or {}).get("key") or "")
+    if seg not in _lab_scan:
+        return jsonify({"error": "Result not in the latest scan; scan again"}), 409
+    if not _oscar_post_lock.acquire(blocking=False):
+        return jsonify({"error": "OSCAR is busy with another task; try again in a moment"}), 429
+    try:
+        result = get_oscar().open_result(_lab_scan[seg]["view_path"])
+    finally:
+        _oscar_post_lock.release()
+    return jsonify(result), (200 if result.get("success") else 502)
+
+
+@app.route("/api/labs/acknowledge", methods=["POST"])
+def labs_acknowledge():
+    """Acknowledge results the clinician ticked. Only results from the last scan are accepted."""
+    data = request.get_json(silent=True) or {}
+    ids = data.get("keys")
+    if not isinstance(ids, list) or not ids or len(ids) > 200:
+        return jsonify({"error": "Select 1-200 results to acknowledge"}), 400
+    ids = [str(i) for i in ids]
+    unknown = [i for i in ids if i not in _lab_scan]
+    if unknown:
+        return jsonify({"error": "Some results are not from the latest scan; scan again first"}), 409
+    blocked = [i for i in ids if not _lab_scan[i].get("can_acknowledge")]
+    if blocked:
+        return jsonify({"error": "Some results are not linked to a chart and must be handled in OSCAR"}), 400
+    items = [{"key": i, "segment_id": _lab_scan[i]["segment_id"], "view_path": _lab_scan[i]["view_path"]} for i in ids]
+    comment = str(data.get("comment") or "")[:250]
+    if not _oscar_post_lock.acquire(blocking=False):
+        return jsonify({"error": "An OSCAR action is already in progress"}), 429
+
+    def _run():
+        try:
+            result = get_oscar().acknowledge_results(items, comment, progress_callback=_emit_status)
+        except Exception as exc:
+            result = {"success": False, "error": str(exc)}
+        finally:
+            _oscar_post_lock.release()
+        for seg in result.get("acknowledged", []):
+            _lab_scan.pop(seg, None)
+        socketio.emit("labs_ack_result", result)
+        n_ok = len(result.get("acknowledged", []))
+        if result.get("success"):
+            _emit_status(f"Acknowledged {n_ok} result(s) in OSCAR.", "success")
+        else:
+            _emit_status(
+                f"Acknowledged {n_ok}; {len(result.get('failed', []))} failed. "
+                + (result.get("error") or "See the Labs panel."),
+                "error",
+            )
+
+    threading.Thread(target=_run, daemon=True).start()
+    return jsonify({"status": "acknowledging"})
+
+
+@app.route("/api/rx/fax", methods=["POST"])
+def rx_fax():
+    """Press Fax in the OSCAR prescription review the clinician has just checked."""
+    data = request.get_json(silent=True) or {}
+    patient = str(data.get("patient_name") or "").strip()
+    if not patient:
+        return jsonify({"error": "Patient name is required to confirm the prescription"}), 400
+    if not _rx_fax_armed["patient"]:
+        return jsonify({"error": "This prescription was already faxed from here (or none is drafted). Check OSCAR before faxing again."}), 409
+    if not _oscar_post_lock.acquire(blocking=False):
+        return jsonify({"error": "An OSCAR action is already in progress"}), 429
+    _rx_fax_armed["patient"] = ""  # one attempt per drafted prescription, whatever the outcome
+
+    def _run():
+        try:
+            result = get_oscar().fax_open_prescription(patient, progress_callback=_emit_status)
+        except Exception as exc:
+            result = {"success": False, "error": str(exc)}
+        finally:
+            _oscar_post_lock.release()
+        socketio.emit("rx_fax_result", result)
+        _emit_status(result.get("next") if result.get("success") else f"Fax not sent: {result.get('error')}",
+                     "success" if result.get("success") else "error")
+
+    threading.Thread(target=_run, daemon=True).start()
+    return jsonify({"status": "faxing"})
 
 
 @socketio.on("connect")

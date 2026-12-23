@@ -1,5 +1,9 @@
-import unittest
+import os
 import tempfile
+
+# Never touch the real saved scan (sessions/lab_scan.json): point the app at a throwaway file first.
+os.environ["PAB_LAB_SCAN_FILE"] = os.path.join(tempfile.mkdtemp(), "lab_scan.json")
+import unittest
 from pathlib import Path
 from unittest.mock import patch
 

@@ -36,9 +36,9 @@
   <button class="btn-pt-import" onclick="importPatientFromClipboard()" title="Import patient info from clipboard">&#128203;</button>
   <div id="pt-paste-box" class="pt-paste-box hidden">
     <textarea id="pt-paste-area" rows="3" placeholder="Paste patient info here…
-Marlow Giesecke , 20 (1/11/2005), Male
+Test Patient , 40 (1/1/1985), Female
 * General Appointment
-Health Card: 9743702042"></textarea>
+Health Card: 0000000000"></textarea>
     <div class="pt-paste-actions">
       <button class="btn btn-primary btn-sm" onclick="applyPatientPaste()">Apply</button>
       <button class="btn btn-ghost btn-sm" onclick="$('pt-paste-box').classList.add('hidden')">Cancel</button>
@@ -75,6 +75,10 @@ Health Card: 9743702042"></textarea>
     <div class="card">
       <label class="field-label" for="patient-submitted-info">Patient-submitted info (optional)</label>
       <textarea id="patient-submitted-info" class="patient-info-area" rows="3" placeholder="Paste any info the patient submitted here (e.g., intake form, email, etc.)"></textarea>
+      <div id="call-context-wrap" class="hidden">
+        <label class="field-label" for="call-context">Call context (from Labs; editable. Used for the result values and the Plan, not copied into the note)</label>
+        <textarea id="call-context" class="patient-info-area" rows="4"></textarea>
+      </div>
     </div>
 
     <!-- Restore last recording button -->
@@ -121,7 +125,7 @@ Health Card: 9743702042"></textarea>
         <button class="btn-link" onclick="cancelAutoGenerate()">Cancel</button>
         <div class="countdown-track"><div id="countdown-progress" class="countdown-fill"></div></div>
       </div>
-      <button id="btn-generate" class="btn btn-primary" disabled>&#128196; Generate SOAP Note</button>
+      <button id="btn-generate" class="btn btn-primary">&#128196; Generate SOAP Note</button>
     </div>
 
     <!-- Keyboard shortcuts hint -->

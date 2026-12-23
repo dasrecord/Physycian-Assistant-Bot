@@ -10,29 +10,38 @@ import json
 import logging
 import re
 
+from datetime import date
+
 import requests
 
 from config import OLLAMA_MODEL, OLLAMA_URL
+from llm.lab_rules import LEVELS, age_on, deterministic_summary, evaluate, load_rules, parse_rows
 
 log = logging.getLogger(__name__)
 
-SYSTEM = """You help a family physician in British Columbia, Canada clear their results inbox.
-For ONE result decide whether the physician must act (call the patient, repeat or order a test,
-change treatment, refer) or can simply acknowledge it.
+SYSTEM = """You are an experienced family physician in British Columbia, Canada, clearing your results inbox.
+For ONE result decide whether you must act (call the patient, repeat or order a test, change treatment,
+refer) or can simply acknowledge it, and write the concrete next step.
 
-Rules:
-- Use only what the report says. Never invent values, history or diagnoses.
-- Mild, clinically insignificant deviations (e.g. slightly out-of-range values commonly seen in
-  healthy people) do not need follow-up. Normal results do not need follow-up.
-- New significant abnormalities, worsening trends, results the report itself recommends acting on,
-  imaging findings needing further work-up, and anything critical DO need follow-up.
-- If you cannot tell, say follow-up is needed.
+How to think:
+- Values, ranges and LOW/HIGH labels in the table were read by software from the lab report: trust them.
+  Use only what is given. Never invent values, history, medications or diagnoses.
+- Weigh age and sex. Mild deviations common in healthy people (e.g. slightly high MCHC, slightly low
+  lymphocytes, borderline bilirubin) usually need no action on their own.
+- Look for patterns across values (e.g. low Hb + low MCV + low ferritin = iron deficiency anemia;
+  high ALT + high ALP; low Na + low osmolality) and name the likely explanation when clear.
+- "Physician rules" are the physician's own thresholds that this result triggered. Your plan MUST cover
+  them; you may add to them, never contradict or downgrade them.
+- Imaging/pathology reports: act on any recommendation the reporting doctor makes.
+- If unsure, choose follow_up.
 
 Reply with JSON only, keys in this order:
-{"summary": "<= 25 words: the key finding(s) with values",
- "plan": "one line: the specific action, e.g. 'Call: start iron, repeat CBC and ferritin in 3 months', or 'Acknowledge, no action'",
- "action": "acknowledge" or "follow_up"  (must agree with the plan),
- "urgency": "routine" | "soon" | "urgent"}"""
+{"summary": "<= 25 words: the key abnormal finding(s) with their values exactly as given, or 'All normal'",
+ "reasoning": "<= 30 words: why this does or does not need action",
+ "action": "acknowledge" or "follow_up",
+ "urgency": "routine" | "soon" | "urgent",
+ "call_patient": true or false,
+ "next_steps": "one line, specific: tests with timing, treatment change, referral, e.g. 'Start ferrous fumarate 300 mg daily; repeat CBC and ferritin in 3 months; celiac serology' (or 'None' if acknowledge)"}"""
 
 # Critical/panic wording anywhere in the report text.
 CRITICAL_RE = re.compile(
@@ -61,18 +70,50 @@ _ACK_PLAN_RE = re.compile(r"\backnowledge\b|\bno (further )?(action|follow)", re
 _EMPTY = {"needs_followup": True, "urgency": "routine", "summary": "", "plan": ""}
 
 
+def _test_date(item: dict) -> date | None:
+    """The collection/report date if it starts with YYYY-MM-DD (OSCAR's format), else None (age uses today)."""
+    m = re.match(r"\s*(\d{4})-(\d{1,2})-(\d{1,2})", item.get("date") or "")
+    try:
+        return date(*map(int, m.groups())) if m else None
+    except ValueError:
+        return None
+
+
+def analyze(item: dict) -> dict:
+    """Software reading of the result: parsed values, age, and the physician's rule hits. Cached on the item."""
+    if "_analysis" in item:
+        return item["_analysis"]
+    results, comments = parse_rows(item.get("rows") or [])
+    age = age_on(item.get("dob") or "", _test_date(item))
+    try:
+        rules, text_rules = load_rules()
+    except Exception as exc:                      # a broken rules file must not stop triage
+        log.warning("lab_rules.toml could not be read: %s", exc)
+        rules, text_rules = [], []
+    rule_text = item.get("text") or ""
+    hits = evaluate(results, rule_text, item.get("sex") or "", age, rules, text_rules)
+    item["_analysis"] = {"results": results, "comments": comments, "age": age, "hits": hits}
+    return item["_analysis"]
+
+
 def _prompt(item: dict) -> str:
+    a = analyze(item)
+    sex = {"M": "male", "F": "female"}.get((item.get("sex") or "").upper()[:1], "sex unknown")
     lines = [
-        f"Result type: {'lab report' if item.get('kind') == 'lab' else 'document'}",
-        f"Discipline / document type: {item.get('discipline') or item.get('doc_type') or 'unknown'}",
-        f"Description: {item.get('description') or ''}",
-        f"Date of test: {item.get('date') or 'unknown'}",
-        f"Order priority: {item.get('priority') or 'routine'}",
-        f"Patient sex: {item.get('sex') or 'unknown'}, date of birth: {item.get('dob') or 'unknown'}",
+        f"Patient: {a['age']}-year-old {sex}" if a["age"] is not None else f"Patient: age unknown, {sex}",
+        f"Result type: {'lab report' if item.get('kind') == 'lab' else 'document'}; "
+        f"{item.get('discipline') or item.get('doc_type') or ''} {item.get('description') or ''}".strip(),
+        f"Date of test: {item.get('date') or 'unknown'}; order priority: {item.get('priority') or 'routine'}",
     ]
-    if item.get("flagged"):
-        lines.append("Lines OSCAR flags as abnormal:\n" + "\n".join(f"- {f}" for f in item["flagged"][:25]))
-    lines.append("Report text:\n" + (item.get("text") or "")[:7000])
+    if a["results"]:
+        lines.append("Results (read by software):\n" + "\n".join(f"- {r.line()}" for r in a["results"][:80]))
+        if a["comments"]:
+            lines.append("Lab comments:\n" + "\n".join(f"- {c}" for c in a["comments"][:15])[:2500])
+    else:
+        lines.append("Report text:\n" + (item.get("text") or "")[:6000])
+    if a["hits"]:
+        lines.append("Physician rules triggered (your plan must cover these):\n" +
+                     "\n".join(f"- {h.level.upper()}: {h.evidence} -> {h.plan}" for h in a["hits"][:8]))
     return "\n".join(lines)
 
 
@@ -83,7 +124,8 @@ def ask_model(item: dict, model: str = OLLAMA_MODEL, timeout: int = 180) -> dict
             f"{OLLAMA_URL}/api/generate",
             json={
                 "model": model, "system": SYSTEM, "prompt": _prompt(item), "stream": False,
-                "format": "json", "options": {"temperature": 0, "num_ctx": 8192},
+                # Bounded context and output keep each result to a few seconds on the shared local model.
+                "format": "json", "options": {"temperature": 0, "num_ctx": 6144, "num_predict": 320},
             },
             timeout=timeout,
         )
@@ -95,12 +137,37 @@ def ask_model(item: dict, model: str = OLLAMA_MODEL, timeout: int = 180) -> dict
     action = str(data.get("action") or "").strip().lower().replace("-", "_").replace(" ", "_") if isinstance(data, dict) else ""
     if action not in {"acknowledge", "follow_up"}:
         return None
+    steps = " ".join(str(data.get("next_steps") or data.get("plan") or "").split())[:220]
+    if steps.lower().rstrip(".") in ("none", "n/a", "no action", ""):
+        steps = ""
+    call = data.get("call_patient") is True
+    if action == "follow_up":
+        plan = (f"Call: {steps}" if call and steps and not steps.lower().startswith("call") else steps)
+    else:
+        plan = "Acknowledge, no action"
     return {
         "needs_followup": action == "follow_up",
         "urgency": data.get("urgency") if data.get("urgency") in {"routine", "soon", "urgent"} else "routine",
         "summary": " ".join(str(data.get("summary") or "").split())[:240],
-        "plan": " ".join(str(data.get("plan") or "").split())[:200],
+        "reasoning": " ".join(str(data.get("reasoning") or "").split())[:240],
+        "plan": plan[:240],
     }
+
+
+_NUM_RE = re.compile(r"(?<![\w.])\d+(?:\.\d+)?")
+
+
+def unsupported_numbers(summary: str, item: dict) -> list[str]:
+    """Numbers the model quoted that appear nowhere in the report (likely invented)."""
+    a = analyze(item)
+    source = " ".join([item.get("text") or "", " ".join(" ".join(r) for r in (item.get("rows") or [])),
+                       str(a["age"] or "")])
+    have = {float(x) for x in _NUM_RE.findall(source)}
+    bad = []
+    for x in _NUM_RE.findall(summary or ""):
+        if float(x) not in have:
+            bad.append(x)
+    return bad
 
 
 def apply_guardrails(item: dict, opinion: dict | None) -> dict:
@@ -112,7 +179,17 @@ def apply_guardrails(item: dict, opinion: dict | None) -> dict:
     reasons = []
     text = item.get("text") or ""
     flagged = item.get("flagged") or []
-    abnormal = bool(item.get("abnormal") or flagged)
+    a = analyze(item)
+    hits = a["hits"]
+    abnormal = bool(item.get("abnormal") or flagged or any(r.status in ("low", "high") for r in a["results"]))
+    if opinion is not None:
+        bad = unsupported_numbers(out.get("summary", ""), item)
+        if bad:
+            reasons.append(f"assistant quoted value(s) not in the report ({', '.join(bad[:3])})")
+            out["needs_followup"] = True
+            out["summary"] = deterministic_summary(a["results"]) or "Check the report: the assistant's summary was unreliable"
+    if not out.get("summary") and a["results"]:
+        out["summary"] = deterministic_summary(a["results"])
 
     if opinion is None:
         reasons.append("assistant could not triage")
@@ -122,6 +199,18 @@ def apply_guardrails(item: dict, opinion: dict | None) -> dict:
         out.update(needs_followup=True, summary=out["summary"] or "Result text not readable by the assistant",
                    plan="Open in OSCAR and review manually")
     model_cleared = opinion is not None and not opinion["needs_followup"]
+    model_urgency = out.get("urgency") or "routine"
+    if hits:
+        top = hits[0]
+        reasons.append("matches your lab rules")
+        out["needs_followup"] = True
+        if LEVELS.index(top.level) > LEVELS.index(model_urgency):
+            out["urgency"] = top.level
+        # Your rule's plan leads whenever the assistant cleared it, was vaguer, or rated it less urgent.
+        if model_cleared or not out["plan"] or _ACK_PLAN_RE.search(out["plan"]) or LEVELS.index(top.level) > LEVELS.index(model_urgency):
+            extra = [h.plan for h in hits[1:3] if h.level == top.level and h.plan != top.plan]
+            out["plan"] = "; ".join([top.plan] + extra)
+    out["rule_hits"] = [{"level": h.level, "evidence": h.evidence, "plan": h.plan} for h in hits[:6]]
     if opinion is not None and opinion["needs_followup"] and _ACK_PLAN_RE.search(out["plan"]):
         reasons.append("assistant was unsure")
         out["plan"] = "Review in OSCAR and decide on follow-up"
@@ -135,11 +224,14 @@ def apply_guardrails(item: dict, opinion: dict | None) -> dict:
         out["needs_followup"] = True
         forced_plan = "Confirm the result belongs to this chart before acting"
     trigger = critical_trigger(item)
+    if not trigger and hits and hits[0].level == "urgent":
+        trigger = hits[0].evidence
     out["trigger"] = trigger
     if trigger:
-        reasons.append("STAT priority" if trigger.startswith("Order priority:") else "critical wording or flag")
+        reasons.append("STAT priority" if trigger.startswith("Order priority:") else "critical wording, flag or urgent rule")
         out.update(needs_followup=True, urgency="urgent")
-        forced_plan = "Urgent: review now and contact the patient today"
+        if not (hits and hits[0].level == "urgent"):
+            forced_plan = "Urgent: review now and contact the patient today"
     if forced_plan and (model_cleared or not out["plan"] or _ACK_PLAN_RE.search(out["plan"])):
         out["plan"] = forced_plan
 
@@ -153,5 +245,8 @@ def apply_guardrails(item: dict, opinion: dict | None) -> dict:
 
 
 def triage(item: dict, model: str = OLLAMA_MODEL) -> dict:
-    opinion = ask_model(item, model) if (item.get("text") or "").strip() else None
-    return apply_guardrails(item, opinion)
+    try:
+        opinion = ask_model(item, model) if (item.get("text") or "").strip() else None
+        return apply_guardrails(item, opinion)
+    finally:
+        item.pop("_analysis", None)     # parsed objects stay out of the saved scan

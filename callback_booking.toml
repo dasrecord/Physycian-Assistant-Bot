@@ -6,13 +6,17 @@
 #  cancel if they don't need the call (opt-out).
 #
 #  Edit and save. The app re-reads this file every time it books, so no
-#  restart is needed. Times are wall-clock times in `timezone`.
+#  restart is needed. Window times are YOUR wall-clock times in `timezone`.
 # ─────────────────────────────────────────────────────────────────────────────
 
-# Time zone the windows below are written in.
-#   Vancouver clinic:     "America/Vancouver"
-#   Saskatchewan:         "America/Regina"
-timezone = "America/Vancouver"
+# YOUR time zone: the [[windows]] below are your working hours in this zone.
+#   Saskatchewan:  "America/Regina"
+#   Vancouver:     "America/Vancouver"
+timezone = "America/Regina"
+
+# The time zone patients see in Tia's text/email (same moment, their clock).
+# e.g. your 7:00 PM Saskatchewan = 6:00 PM Vancouver in the patient's message.
+patient_timezone = "America/Vancouver"
 
 # Earliest booking day, counted in calendar days from when you book
 # (0 = today, 1 = tomorrow, 2 = the day after ...).

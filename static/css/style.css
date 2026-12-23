@@ -1161,3 +1161,6 @@ body.meeting-mode .btn-pt-import { opacity: 0.5; }
 .labs-ack { align-items: center; }
 .labs-ack input[type=text] { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
 .labs-trigger { color: var(--danger); }
+
+.labs-why { font-size: 0.85em; opacity: 0.8; margin-top: 2px; }
+.labs-rules { border-left: 3px solid #c77; padding-left: 6px; }

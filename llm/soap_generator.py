@@ -36,16 +36,18 @@ class SOAPGenerator:
         self.model = model
         self.api_url = f"{OLLAMA_URL}/api/generate"
 
-    def generate(self, transcript, patient_name="", template_config=None, patient_submitted_info=None):
+    def generate(self, transcript, patient_name="", template_config=None, patient_submitted_info=None, call_context=None):
         """Blocking generation -- returns fully parsed note dict."""
-        prompt = build_soap_prompt(transcript, patient_name, template_config, patient_submitted_info=patient_submitted_info)
+        prompt = build_soap_prompt(transcript, patient_name, template_config, patient_submitted_info=patient_submitted_info,
+                                   call_context=call_context)
         system = get_system_prompt(template_config)
         raw = self._call_ollama(prompt, system)
         return self._parse(raw, template_config=template_config)
 
-    def generate_streaming(self, transcript, patient_name="", template_config=None, patient_submitted_info=None):
+    def generate_streaming(self, transcript, patient_name="", template_config=None, patient_submitted_info=None, call_context=None):
         """Streaming generation -- yields token strings as they arrive."""
-        prompt = build_soap_prompt(transcript, patient_name, template_config, patient_submitted_info=patient_submitted_info)
+        prompt = build_soap_prompt(transcript, patient_name, template_config, patient_submitted_info=patient_submitted_info,
+                                   call_context=call_context)
         system = get_system_prompt(template_config)
         yield from self._call_ollama_streaming(prompt, system)
 
@@ -151,6 +153,9 @@ class SOAPGenerator:
                 "note_format": "freeform",
                 "full_text": raw.strip(),
             }
+        # The model sometimes answers in markdown ("**S:**", "## Plan"): strip it so headings are found.
+        raw = re.sub(r"\*\*|__", "", raw)
+        raw = re.sub(r"(?m)^\s{0,3}#{1,6}\s*", "", raw)
         note = {
             "subjective": "", "objective": "", "assessment": "",
             "plan": "", "icd9_codes": [], "extra_sections": {}, "raw": raw,
@@ -172,4 +177,8 @@ class SOAPGenerator:
             elif header in _EXTRA_HEADERS:
                 note["extra_sections"][header.lower().replace(" ", "_")] = content
             i += 2
+        if not any(note[k] for k in ("subjective", "objective", "assessment", "plan")) and raw.strip():
+            # Never lose a generated note: if no sections were recognised, keep the whole text.
+            note["subjective"] = _ICD9_LIST_RE.sub("", raw).strip()
+            note["parse_warning"] = "Sections not recognised; showing the note as written."
         return note

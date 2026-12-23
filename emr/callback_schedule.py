@@ -25,7 +25,8 @@ class Window:
 
 @dataclass(frozen=True)
 class CallbackConfig:
-    timezone: ZoneInfo
+    timezone: ZoneInfo          # the clinician's working-hours zone (windows are written in it)
+    patient_timezone: ZoneInfo  # the zone Tia shows patients; bookings are typed in this zone
     days_ahead: int
     search_days: int
     slot_minutes: int
@@ -56,11 +57,17 @@ def _int(raw: dict, key: str, low: int, high: int) -> int:
     return value
 
 
-def parse_config(raw: dict) -> CallbackConfig:
+def _zone(raw: dict, key: str, default: str | None = None) -> ZoneInfo:
+    name = raw.get(key, default)
     try:
-        tz = ZoneInfo(str(raw.get("timezone", "")))
+        return ZoneInfo(str(name or ""))
     except (ZoneInfoNotFoundError, ValueError):
-        raise ConfigError(f'timezone {raw.get("timezone")!r} is not recognised; use e.g. "America/Vancouver"')
+        raise ConfigError(f'{key} {name!r} is not recognised; use e.g. "America/Regina" or "America/Vancouver"')
+
+
+def parse_config(raw: dict) -> CallbackConfig:
+    tz = _zone(raw, "timezone")
+    patient_tz = _zone(raw, "patient_timezone", raw.get("timezone"))
     mode = raw.get("booking_mode", "review")
     if mode not in ("review", "auto"):
         raise ConfigError('booking_mode must be "review" or "auto"')
@@ -88,6 +95,7 @@ def parse_config(raw: dict) -> CallbackConfig:
         raise ConfigError("add at least one [[windows]] block")
     return CallbackConfig(
         timezone=tz,
+        patient_timezone=patient_tz,
         days_ahead=_int(raw, "days_ahead", 0, 60),
         search_days=_int(raw, "search_days", 0, 90),
         slot_minutes=_int(raw, "slot_minutes", 5, 60),
@@ -162,4 +170,10 @@ def describe(cfg: CallbackConfig) -> str:
     for w in cfg.windows:
         days = ", ".join(WEEKDAYS[i] for i in sorted(w.days))
         parts.append(f"{days} {w.start:%H:%M}–{w.end:%H:%M}")
-    return f"{'; '.join(parts)} ({cfg.timezone.key}), {cfg.days_ahead}+ days ahead, {cfg.slot_minutes}-min slots"
+    shown = "" if cfg.patient_timezone.key == cfg.timezone.key else f"; patients see {cfg.patient_timezone.key}"
+    return f"{'; '.join(parts)} ({cfg.timezone.key}{shown}), {cfg.days_ahead}+ days ahead, {cfg.slot_minutes}-min slots"
+
+
+def patient_wall_clock(slot: datetime, cfg: CallbackConfig) -> datetime:
+    """The same moment on the patient's clock: what gets typed into Tia while its tab runs in patient_timezone."""
+    return slot.astimezone(cfg.patient_timezone)

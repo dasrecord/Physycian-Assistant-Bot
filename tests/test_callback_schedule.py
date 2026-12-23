@@ -2,7 +2,7 @@ import unittest
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from emr.callback_schedule import CONFIG_PATH, ConfigError, load_config, parse_config, propose_slots
+from emr.callback_schedule import CONFIG_PATH, ConfigError, load_config, parse_config, patient_wall_clock, propose_slots
 
 VAN = ZoneInfo("America/Vancouver")
 REGINA = ZoneInfo("America/Regina")
@@ -57,6 +57,23 @@ class ProposeSlotsTests(unittest.TestCase):
 
     def test_runs_out_quietly(self):
         self.assertEqual(len(propose_slots(50, cfg(search_days=0), MON)), 0)  # +2 = Wed, no window
+
+
+class PatientTimezoneTests(unittest.TestCase):
+    def test_your_hours_in_regina_patients_see_vancouver(self):
+        c = cfg(timezone="America/Regina", patient_timezone="America/Vancouver",
+                windows=[{"days": ["Tue"], "start": "19:00", "end": "21:00"}], days_ahead=0)
+        slot = propose_slots(1, c, datetime(2026, 12, 22, 9, 0, tzinfo=REGINA))[0]
+        self.assertEqual((slot.hour, slot.tzinfo), (19, REGINA))
+        shown = patient_wall_clock(slot, c)
+        self.assertEqual(shown, slot)  # same moment
+        gap = (slot.utcoffset() - shown.utcoffset()).total_seconds() / 3600
+        self.assertEqual(shown.hour, 19 - int(gap))
+
+    def test_patient_timezone_defaults_to_timezone(self):
+        self.assertEqual(cfg().patient_timezone, VAN)
+        with self.assertRaises(ConfigError):
+            cfg(patient_timezone="Pacific")
 
 
 class ConfigValidationTests(unittest.TestCase):

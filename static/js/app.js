@@ -315,6 +315,7 @@ async function stopRecording() {
   if (mergeCtx) { mergeCtx.close(); mergeCtx = null; }
   patientStream = null;
   $('btn-record').disabled = false;
+  $('btn-generate').disabled = false;   // usable even if transcription fails
 
   const blob = new Blob(audioChunks, { type: 'audio/webm' });
   lastAudioBlob = blob;
@@ -523,6 +524,7 @@ async function clearForNextPatient() {
   $('service-time').value  = '';
   // Patient-submitted info
   if ($('patient-submitted-info')) $('patient-submitted-info').value = '';
+  $('call-context').value = ''; $('call-context-wrap').classList.add('hidden');
   // Transcript + note
   $('transcript').value = '';
   $('note-full').value  = '';
@@ -533,8 +535,8 @@ async function clearForNextPatient() {
   $('audio-player').src = '';
   $('audio-player').classList.add('hidden');
   $('post-record-actions').classList.add('hidden');
-  // Buttons
-  $('btn-generate').disabled = true;
+  // Buttons (Generate stays usable: a note can be written without a transcript)
+  $('btn-generate').disabled = false;
   $('btn-copy').disabled     = true;
   $('btn-oscar').disabled    = true;
   $('btn-rx').disabled       = true;
@@ -560,7 +562,12 @@ async function generateNote() {
   if (isGenerating) return;
   const transcript = $('transcript').value.trim();
   const patientSubmittedInfo = $('patient-submitted-info').value.trim();
-  if (!transcript) { setStatus('No transcript to generate from.', 'warn'); return; }
+  // No transcript is fine (transcription can fail): the note is written from the patient info box.
+  const callContext = $('call-context').value.trim();
+  if (!transcript && !patientSubmittedInfo && !callContext) {
+    setStatus('Nothing to write from: add a transcript, or type what happened in the patient info box.', 'warn');
+    return;
+  }
   ensureServiceDateTime();
   isGenerating = true;
   $('btn-generate').disabled = true;
@@ -574,6 +581,7 @@ async function generateNote() {
     body: JSON.stringify({
       transcript,
       patient_submitted_info: patientSubmittedInfo,
+      call_context: callContext,
       template_id:  $('template-select').value,
       socket_id:    socket.id,
       patient_name: $('patient-name').value.trim(),
@@ -1433,7 +1441,7 @@ async function deleteTemplate(id) {
 
 // ── Enable Generate from paste/type ──────────────────────────
 $('transcript').addEventListener('input', () => {
-  $('btn-generate').disabled = !$('transcript').value.trim();
+  if (!isRecording && !isGenerating) $('btn-generate').disabled = false;
 });
 
 // ── Keyboard shortcuts ────────────────────────────────────────
@@ -2133,7 +2141,14 @@ socket.on('rx_fax_result', r => {
 let labsItems = [];
 let labsTruncated = 0;
 
-function openLabs()  { $('labs-modal').classList.remove('hidden'); if (!labsItems.length) scanLabs(); }
+async function openLabs() {
+  $('labs-modal').classList.remove('hidden');
+  if (labsItems.length) return;
+  // After a page refresh, show the last scan the app still holds instead of rescanning.
+  const last = await fetch('/api/labs/last').then(r => r.json()).catch(() => ({}));
+  if (last.success) { showLabs(last); setStatus(`Showing the scan from ${last.scanned_at}. Press Scan inbox to refresh.`); }
+  else $('labs-summary').textContent = 'No scan yet. Press Scan inbox to read it.';
+}
 function closeLabs() { $('labs-modal').classList.add('hidden'); }
 
 async function scanLabs() {
@@ -2150,10 +2165,14 @@ async function scanLabs() {
 socket.on('labs_result', r => {
   $('labs-scan').disabled = false;
   if (!r.success) { $('labs-summary').textContent = r.error || 'Scan failed'; return; }
+  showLabs(r);
+});
+
+function showLabs(r) {
   labsItems = r.items;
   labsTruncated = r.truncated ? r.limit : 0;
   renderLabs();
-});
+}
 
 function _el(tag, cls, text) {
   const e = document.createElement(tag);
@@ -2190,6 +2209,11 @@ function renderLabs() {
     if (it.trigger) box.append(_el('div', 'labs-flags labs-trigger', '⚠ Urgent because: ' + it.trigger));
     if (it.summary) box.append(_el('div', '', it.summary));
     box.append(_el('div', 'labs-plan', '➜ ' + (it.plan || '')));
+    if (it.reasoning) box.append(_el('div', 'labs-why', 'Why: ' + it.reasoning));
+    if (it.rule_hits && it.rule_hits.length) {
+      box.append(_el('div', 'labs-flags labs-rules',
+        'Your rules: ' + it.rule_hits.map(h => `${h.level.toUpperCase()} ${h.evidence}`).join('\n')));
+    }
     if (it.flagged && it.flagged.length) box.append(_el('div', 'labs-flags', it.flagged.slice(0, 6).join('\n')));
     const actions = _el('div', 'labs-row');
     (it.phones || []).forEach(([kind, num]) => {
@@ -2262,13 +2286,17 @@ async function startLabCall(it) {
   $('patient-name').value = _labDisplayName(it);
   $('patient-dob').value = it.dob;
   $('health-card').value = it.phn;
+  $('patient-email').value = it.email || '';
   ensureServiceDateTime();
-  $('patient-submitted-info').value = [
-    `Result follow-up phone call: ${[it.discipline || it.doc_type, it.description].filter(Boolean).join(' – ')} (${it.date || 'date unknown'})`,
-    `Finding: ${it.summary || ''}`,
-    `Proposed plan: ${it.plan || ''}`,
-    it.flagged && it.flagged.length ? 'Flagged values:\n' + it.flagged.join('\n') : '',
-    it.excerpt ? 'Report excerpt:\n' + it.excerpt : '',
+  // The result details go to the note generator as background only, so the note reads like any other visit.
+  // The patient info box stays for things the patient actually sent.
+  $('patient-submitted-info').value = '';
+  $('call-context-wrap').classList.remove('hidden');
+  $('call-context').value = [
+    `Follow-up call about: ${[it.discipline || it.doc_type, it.description].filter(Boolean).join(' – ')} (${it.date || 'date unknown'})`,
+    it.summary ? `Key finding: ${it.summary}` : '',
+    it.flagged && it.flagged.length ? 'Flagged values:\n' + it.flagged.slice(0, 12).join('\n') : '',
+    it.plan ? `Plan to document: ${it.plan}` : '',
   ].filter(Boolean).join('\n');
   // A desk phone on speaker reaches the mic directly; there is no browser tab to capture.
   if (isPhoneCall) toggleCallMode();

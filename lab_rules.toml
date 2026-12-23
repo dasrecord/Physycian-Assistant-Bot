@@ -1,0 +1,404 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Lab follow-up rules: YOUR thresholds. The assistant can never go below them.
+#
+#  How it works: for every result, the app reads each value and the lab's own
+#  reference range itself. If a rule below matches, the result is marked for
+#  follow-up at least at that level, and the rule's plan is part of the
+#  recommendation. Normal/mild results are left to the AI (with these rules
+#  as context), and you still approve everything.
+#
+#  level:  "urgent" (today) > "soon" (this week) > "routine" (needs follow-up, not time-critical)
+#  names:  the test name as the lab writes it, case-insensitive, without " info"
+#  units:  must match the lab's units exactly (so a threshold is never applied
+#          to the wrong unit); leave out to accept any units.
+#  when:   "< 3.0", "<= 2.9", "> 10", ">= 6.0", or ">= 3 x ULN" / "< 0.5 x LLN"
+#          (multiples of the lab's upper/lower reference limit).
+#  sex / min_age / max_age: optional filters.
+#  The most severe matching rule per test wins; ties go to the one listed first.
+#
+#  DEFAULTS ARE GENERAL ADULT THRESHOLDS FOR A STARTING POINT. Review and edit
+#  to your own practice. Saved changes apply to the next scan (no restart).
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Electrolytes ─────────────────────────────────────────────────────────────
+[[rule]]
+names = ["Potassium"]
+units = "mmol/L"
+when  = ">= 6.0"
+level = "urgent"
+plan  = "Same day: repeat K+ (rule out hemolysis), ECG if confirmed; review ACEi/ARB, MRA, NSAIDs, trimethoprim"
+
+[[rule]]
+names = ["Potassium"]
+units = "mmol/L"
+when  = "<= 2.9"
+level = "urgent"
+plan  = "Same day: repeat K+, replace potassium, check Mg; review diuretics"
+
+[[rule]]
+names = ["Potassium"]
+units = "mmol/L"
+when  = ">= 5.5"
+level = "soon"
+plan  = "Repeat K+ and creatinine within 1 week (unhemolysed); review K-raising meds"
+
+[[rule]]
+names = ["Potassium"]
+units = "mmol/L"
+when  = "<= 3.4"
+level = "soon"
+plan  = "Repeat K+ and Mg within 1 week; review diuretics; consider oral KCl"
+
+[[rule]]
+names = ["Sodium"]
+units = "mmol/L"
+when  = "<= 125"
+level = "urgent"
+plan  = "Same day: assess symptoms; repeat Na; urgent assessment if symptomatic or new"
+
+[[rule]]
+names = ["Sodium"]
+units = "mmol/L"
+when  = ">= 155"
+level = "urgent"
+plan  = "Same day: assess hydration/mental status; repeat Na"
+
+[[rule]]
+names = ["Sodium"]
+units = "mmol/L"
+when  = "<= 129"
+level = "soon"
+plan  = "Repeat Na with serum osmolality, TSH, cortisol; review thiazides/SSRIs"
+
+[[rule]]
+names = ["Calcium", "Calcium Total"]
+units = "mmol/L"
+when  = ">= 3.0"
+level = "urgent"
+plan  = "Same day: repeat Ca with albumin and PTH; assess symptoms and hydration"
+
+[[rule]]
+names = ["Calcium", "Calcium Total"]
+units = "mmol/L"
+when  = "<= 1.9"
+level = "urgent"
+plan  = "Same day: repeat Ca with albumin, Mg, PTH; assess symptoms"
+
+[[rule]]
+names = ["Glucose", "Glucose Random", "Glucose Fasting", "Random Glucose", "Fasting Glucose"]
+units = "mmol/L"
+when  = ">= 25"
+level = "urgent"
+plan  = "Same day: contact patient re symptoms of DKA/HHS; urgent assessment"
+
+[[rule]]
+names = ["Glucose", "Glucose Random", "Glucose Fasting", "Random Glucose", "Fasting Glucose"]
+units = "mmol/L"
+when  = "<= 2.8"
+level = "urgent"
+plan  = "Same day: contact patient; review insulin/sulfonylurea"
+
+# ── Hematology ───────────────────────────────────────────────────────────────
+[[rule]]
+names = ["Hemoglobin", "Haemoglobin", "Hgb"]
+units = "g/L"
+when  = "< 70"
+level = "urgent"
+plan  = "Same day: assess for bleeding/symptoms; consider ED for transfusion"
+
+[[rule]]
+names = ["Hemoglobin", "Haemoglobin", "Hgb"]
+units = "g/L"
+when  = "< 100"
+level = "soon"
+plan  = "Call: assess symptoms/bleeding; ferritin, B12, reticulocytes if not done; repeat CBC"
+
+[[rule]]
+names = ["Platelet Count", "Platelets"]
+units = "10*9/L"
+when  = "< 30"
+level = "urgent"
+plan  = "Same day: repeat CBC with smear; bleeding precautions; discuss with hematology"
+
+[[rule]]
+names = ["Platelet Count", "Platelets"]
+units = "10*9/L"
+when  = "> 1000"
+level = "urgent"
+plan  = "Same day: repeat CBC with smear; discuss with hematology"
+
+[[rule]]
+names = ["Platelet Count", "Platelets"]
+units = "10*9/L"
+when  = "< 100"
+level = "soon"
+plan  = "Repeat CBC with smear within 1-2 weeks; review meds and alcohol; liver tests"
+
+[[rule]]
+names = ["Neutrophils", "Neutrophils Absolute", "Absolute Neutrophils"]
+units = "10*9/L"
+when  = "< 0.5"
+level = "urgent"
+plan  = "Same day: check for fever/infection (febrile neutropenia = ED); repeat CBC"
+
+[[rule]]
+names = ["Neutrophils", "Neutrophils Absolute", "Absolute Neutrophils"]
+units = "10*9/L"
+when  = "< 1.0"
+level = "soon"
+plan  = "Repeat CBC with differential within 1 week; review meds"
+
+[[rule]]
+names = ["WBC", "White Blood Cells"]
+units = "10*9/L"
+when  = ">= 50"
+level = "urgent"
+plan  = "Same day: repeat CBC with smear; discuss with hematology"
+
+[[rule]]
+names = ["WBC", "White Blood Cells"]
+units = "10*9/L"
+when  = ">= 20"
+level = "soon"
+plan  = "Repeat CBC with differential and smear; assess for infection"
+
+[[rule]]
+names = ["INR"]
+when  = ">= 5.0"
+level = "urgent"
+plan  = "Same day: hold warfarin, check for bleeding; vitamin K per protocol; repeat INR"
+
+# ── Kidney ───────────────────────────────────────────────────────────────────
+[[rule]]
+names = ["Estimated GFR", "eGFR"]
+when  = "< 15"
+level = "urgent"
+plan  = "Same day: compare with previous; if new or falling, urgent assessment/nephrology"
+
+[[rule]]
+names = ["Estimated GFR", "eGFR"]
+when  = "< 30"
+level = "soon"
+plan  = "Compare with previous; repeat creatinine/eGFR, urine ACR; review/adjust renally cleared meds; nephrology if new"
+
+[[rule]]
+names = ["Estimated GFR", "eGFR"]
+when  = "< 60"
+level = "routine"
+plan  = "Repeat creatinine/eGFR and urine ACR in 3 months to confirm CKD; review meds/NSAIDs"
+
+# ── Diabetes ─────────────────────────────────────────────────────────────────
+[[rule]]
+names = ["Hemoglobin A1c", "HbA1c", "A1c"]
+units = "%"
+when  = ">= 10.0"
+level = "soon"
+plan  = "Call: check symptoms of hyperglycemia; start/intensify treatment; repeat A1c in 3 months"
+
+[[rule]]
+names = ["Hemoglobin A1c", "HbA1c", "A1c"]
+units = "%"
+when  = ">= 6.5"
+level = "routine"
+plan  = "Diabetes range: confirm with repeat A1c or fasting glucose unless already diagnosed; start/adjust management"
+
+[[rule]]
+names = ["Hemoglobin A1c", "HbA1c", "A1c"]
+units = "%"
+when  = ">= 6.0"
+level = "routine"
+plan  = "Prediabetes range: lifestyle advice; repeat A1c in 12 months"
+
+# ── Thyroid ──────────────────────────────────────────────────────────────────
+[[rule]]
+names = ["TSH"]
+units = "mU/L"
+when  = "< 0.1"
+level = "soon"
+plan  = "Free T4/T3; review levothyroxine dose; consider hyperthyroidism work-up"
+
+[[rule]]
+names = ["TSH"]
+units = "mU/L"
+when  = "> 10"
+level = "routine"
+plan  = "Repeat TSH with free T4 (and TPO Ab) in 4-8 weeks; treat if confirmed, or adjust levothyroxine"
+
+[[rule]]
+names = ["TSH"]
+units = "mU/L"
+when  = "< 0.4"
+level = "routine"
+plan  = "Repeat TSH with free T4/T3 in 6-8 weeks; review levothyroxine dose"
+
+# ── Iron / B12 ───────────────────────────────────────────────────────────────
+[[rule]]
+names = ["Ferritin"]
+units = "ug/L"
+when  = "< 30"
+sex   = "M"
+level = "routine"
+plan  = "Iron deficiency: start oral iron; investigate GI blood loss (colonoscopy/gastroscopy referral, celiac serology)"
+
+[[rule]]
+names = ["Ferritin"]
+units = "ug/L"
+when  = "< 30"
+sex   = "F"
+min_age = 50
+level = "routine"
+plan  = "Iron deficiency: start oral iron; investigate GI blood loss (colonoscopy/gastroscopy referral, celiac serology)"
+
+[[rule]]
+names = ["Ferritin"]
+units = "ug/L"
+when  = "< 30"
+level = "routine"
+plan  = "Iron deficiency: start oral iron; look for cause (menstrual/GI loss, diet, celiac); repeat CBC and ferritin in 3 months"
+
+[[rule]]
+names = ["Ferritin"]
+units = "ug/L"
+when  = "> 1000"
+level = "soon"
+plan  = "Repeat with transferrin saturation, liver tests, CRP; consider hemochromatosis/liver disease/inflammation"
+
+[[rule]]
+names = ["Vitamin B12", "B12"]
+units = "pmol/L"
+when  = "< 150"
+level = "routine"
+plan  = "B12 deficiency: start B12 replacement; review metformin/PPI, diet, pernicious anemia"
+
+# ── Liver ────────────────────────────────────────────────────────────────────
+[[rule]]
+names = ["Alanine Aminotransferase", "ALT"]
+when  = ">= 10 x ULN"
+level = "urgent"
+plan  = "Same day: assess for acute hepatitis/drug injury; INR, bilirubin; stop hepatotoxic drugs"
+
+[[rule]]
+names = ["Alanine Aminotransferase", "ALT"]
+when  = ">= 5 x ULN"
+level = "soon"
+plan  = "Repeat liver tests with INR; hepatitis A/B/C serology; review meds/alcohol"
+
+[[rule]]
+names = ["Alanine Aminotransferase", "ALT"]
+when  = ">= 2 x ULN"
+level = "routine"
+plan  = "Repeat liver tests in 4-6 weeks; hepatitis B/C serology; review alcohol, meds, fatty liver risk"
+
+[[rule]]
+names = ["Alkaline Phosphatase", "ALP"]
+when  = ">= 3 x ULN"
+level = "soon"
+plan  = "GGT to localize; liver ultrasound if hepatic; calcium/vitamin D if bony"
+
+[[rule]]
+names = ["Total Bilirubin", "Bilirubin Total", "Bilirubin"]
+units = "umol/L"
+when  = ">= 50"
+level = "soon"
+plan  = "Fractionate bilirubin; liver tests, CBC/hemolysis screen; ultrasound if conjugated"
+
+[[rule]]
+names = ["Albumin"]
+units = "g/L"
+when  = "< 25"
+level = "soon"
+plan  = "Assess nutrition, liver and kidney (urine ACR); review recent illness"
+
+# ── Inflammation ─────────────────────────────────────────────────────────────
+[[rule]]
+names = ["C Reactive Protein", "CRP"]
+units = "mg/L"
+when  = ">= 100"
+level = "soon"
+plan  = "Call: assess for infection/inflammatory illness; examine; repeat with CBC"
+
+[[rule]]
+names = ["ESR", "Erythrocyte Sedimentation Rate"]
+units = "mm/hr"
+when  = ">= 100"
+level = "soon"
+plan  = "Call: assess for GCA/PMR symptoms, infection, myeloma (SPEP)"
+
+# ── Other ────────────────────────────────────────────────────────────────────
+[[rule]]
+names = ["Troponin", "Troponin I", "Troponin T", "hs Troponin", "High Sensitivity Troponin"]
+when  = "> 1 x ULN"
+level = "urgent"
+plan  = "Same day: contact patient re chest pain/symptoms; send to ED if any concern"
+
+[[rule]]
+names = ["Lipase"]
+when  = ">= 3 x ULN"
+level = "urgent"
+plan  = "Same day: assess abdominal pain; ED if pancreatitis suspected"
+
+[[rule]]
+names = ["PSA", "Prostate Specific Antigen"]
+when  = ">= 10"
+level = "soon"
+plan  = "Refer to urology; repeat PSA not required before referral"
+
+[[rule]]
+names = ["PSA", "Prostate Specific Antigen"]
+when  = "> 1 x ULN"
+level = "routine"
+plan  = "Repeat PSA in 6-8 weeks (no ejaculation/UTI); refer to urology if persistent or rising"
+
+[[rule]]
+names = ["Hep B Surface antibody", "HBsAb", "Anti-HBs"]
+units = "IU/L"
+when  = "< 10"
+level = "routine"
+plan  = "Not immune to hepatitis B: offer booster/vaccine series per BC immunization guidance; recheck anti-HBs after"
+
+[[rule]]
+names = ["LDL Cholesterol", "LDL", "LDL-C", "Cholesterol LDL"]
+units = "mmol/L"
+when  = ">= 5.0"
+level = "routine"
+plan  = "LDL >= 5: consider familial hypercholesterolemia; statin; repeat lipids with ApoB"
+
+# ── Report wording (documents, imaging, pathology) ───────────────────────────
+# pattern: a regular expression searched in the report text (case-insensitive).
+# A match is ignored when its sentence negates it just before ("No pneumothorax",
+# "negative for malignancy"); add  negation = false  to a rule to turn that off.
+
+[[text_rule]]
+pattern = '\b(pulmonary embol\w*|pneumothorax|aortic dissection|free (intraperitoneal )?air|acute (intracranial )?(h(a)?emorrhage|infarct\w*))\b'
+level   = "urgent"
+plan    = "Same day: contact patient and arrange urgent assessment/ED"
+
+[[text_rule]]
+pattern = 'BI-?RADS[\s:-]*(category\s*)?(0|4[abc]?|5)\b'
+level   = "soon"
+plan    = "Ensure diagnostic imaging/biopsy is booked (BI-RADS 0/4/5)"
+
+[[text_rule]]
+pattern = 'Lung-?RADS[\s:-]*(category\s*)?(3|4[abx]?)\b'
+level   = "soon"
+plan    = "Follow Lung-RADS recommendation (short-interval CT or work-up)"
+
+[[text_rule]]
+pattern = '(?<!no evidence of )(?<!negative for )(?<!no )(?<!without )\b(suspicious for|concerning for|consistent with) (malignan\w*|neoplas\w*|carcinoma|lymphoma|metasta\w*)'
+level   = "soon"
+plan    = "Possible malignancy: call patient; arrange recommended work-up/referral"
+
+[[text_rule]]
+pattern = '\b(HSIL|high[- ]grade squamous|ASC-H|atypical glandular|AGC)\b'
+level   = "soon"
+plan    = "Refer for colposcopy"
+
+[[text_rule]]
+pattern = '\b(FIT|fecal immunochemical test)\b.{0,40}\b(positive|abnormal)\b|\b(positive|abnormal)\b.{0,20}\b(FIT|fecal immunochemical)\b'
+level   = "soon"
+plan    = "Positive FIT: confirm colonoscopy referral is in place"
+
+[[text_rule]]
+pattern = '\brecommend(ed|s)?\b.{0,60}\b(follow[- ]?up|further evaluation|correlation|repeat|biopsy|CT|MRI|ultrasound|referral|short[- ]interval)\b'
+level   = "routine"
+plan    = "Act on the report's recommendation"

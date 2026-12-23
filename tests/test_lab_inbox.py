@@ -1,3 +1,8 @@
+import os
+import tempfile
+
+# Never touch the real saved scan (sessions/lab_scan.json): point the app at a throwaway file first.
+os.environ["PAB_LAB_SCAN_FILE"] = os.path.join(tempfile.mkdtemp(), "lab_scan.json")
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -209,3 +214,8 @@ class LabRouteTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SavedScanIsolationTests(unittest.TestCase):
+    def test_tests_never_use_the_real_scan_file(self):
+        self.assertNotIn(os.path.join("sessions", "lab_scan.json"), main.LAB_SCAN_FILE)

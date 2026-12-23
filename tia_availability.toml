@@ -1,0 +1,48 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Tia public availability: the hours patients can book themselves
+#
+#  The app keeps a ROLLING window open: only the next `weeks_open` weeks are
+#  bookable. Tia's weekly default schedule is kept empty, so nothing further
+#  out is ever bookable; the app writes your hours as date-specific
+#  exceptions and tops them up every day.
+#
+#  Edit and save; the next top-up uses it. Times are wall-clock in `timezone`.
+#  Tia only offers 15-minute steps for start/end (e.g. 19:00, 19:15, 19:30).
+#  Already-booked appointments are never touched.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Time zone the hours below are written in (yours).
+timezone = "America/Regina"
+
+# How far ahead patients can book, in weeks (1-4; Tia's editor stops at ~1 month).
+weeks_open = 1
+
+# Slot spacing Tia offers patients, in minutes: 4-10, 15, 20, 30, 45 or 60.
+increment_minutes = 5
+
+# Keep Tia's weekly default schedule empty (recommended: otherwise patients can
+# book the weekly hours ~12 weeks ahead, which is what this file avoids).
+clear_weekly_default = true
+
+# Top the window up automatically every day at `daily_at` (your time) while the
+# app is running. Off until the first manual run has been checked.
+auto_daily = false
+daily_at = "05:00"
+
+# Dates to keep closed (holidays, days off). Format "YYYY-MM-DD".
+closed_dates = [
+  # "2026-12-31",
+]
+
+# Open hours. Add as many blocks as you like.
+# days: any of Mon Tue Wed Thu Fri Sat Sun.   start/end: 24-hour "HH:MM".
+
+[[open]]
+days  = ["Thu"]
+start = "19:00"
+end   = "21:00"
+
+[[open]]
+days  = ["Sun"]
+start = "19:00"
+end   = "21:00"

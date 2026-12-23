@@ -62,6 +62,8 @@ const ids = [...document.querySelectorAll('[onclick]')].map(e => e.getAttribute(
 return {
   text: document.body.innerText || '',
   flagged: [...rows].slice(0, 40),
+  rows: [...document.querySelectorAll('tr[class*="Res"]')].slice(0, 400)
+          .map(tr => [...tr.cells].map(c => c.innerText.replace(/\s+/g, ' ').trim().slice(0, 300))),
   demographic_no: ids.length ? ids[0] : '',
   has_ack_form: !!document.getElementById('acknowledgeForm_' + arguments[0]),
 };"""
@@ -119,6 +121,7 @@ return {
   phn: v('hin').replace(/\D/g, ''),
   dob: [v('year_of_birth'), v('month_of_birth'), v('date_of_birth')].join('-'),
   last: v('last_name'), first: v('first_name'),
+  email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) ? v('email') : '',
   phones: [['home', v('phone')], ['work', v('phone2')], ['cell', v('demo_cell') || v('cell')]]
             .filter(p => p[1].replace(/\D/g, '').length >= 7),
 };"""
@@ -270,6 +273,7 @@ class InboxMixin:
             data = driver.execute_script(_LAB_JS, seg)
             item["text"] = data["text"][:RESULT_TEXT_LIMIT]
             item["flagged"] = data["flagged"]
+            item["rows"] = data.get("rows") or []
             demo = data["demographic_no"]
             item["demographic_no"] = demo if re.fullmatch(r"\d+", demo or "") and demo not in ("0", "-1") else ""
         elif item["kind"] == "doc":
@@ -314,7 +318,7 @@ class InboxMixin:
                 item["can_acknowledge"] = False
                 item["read_error"] = f"Linked chart could not be read: {str(exc)[:150]}"
                 return
-            item.update({"chart_name": p["chart_name"], "dob": p["dob"], "phn": p["phn"], "phones": p["phones"]})
+            item.update({"chart_name": p["chart_name"], "dob": p["dob"], "phn": p["phn"], "phones": p["phones"], "email": p.get("email", "")})
             item["name_mismatch"] = bool(item["patient_name"]) and not surname_matches(item["patient_name"], p["last"])
 
     def scan_inbox(self, progress_callback: Callable[[str], None] | None = None) -> dict:
@@ -364,6 +368,9 @@ class InboxMixin:
             self._login(WebDriverWait(self._driver, 30))
             self._driver.switch_to.new_window("tab")
             self._driver.get(self._host() + view_path)
+            from emr.browser_home import mark_viewer
+            mark_viewer(self._driver.current_window_handle)    # tidy keeps the newest one, in front
+            self._front_handle = self._driver.current_window_handle
             # Minimise/restore raises the window above other apps on macOS.
             rect = self._driver.get_window_rect()
             self._driver.minimize_window()

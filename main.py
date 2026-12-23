@@ -795,8 +795,14 @@ def generate_note():
     template_id = data.get("template_id", "standard")
     target_sid = data.get("socket_id") or None  # emit only to requesting client
     patient_supplied_info = data.get("patient_submitted_info", "")
+    call_context = str(data.get("call_context") or "")[:3000]
+    if not transcript.strip() and not patient_supplied_info.strip() and not call_context.strip():
+        return jsonify({"error": "Nothing to write from: add a transcript or the patient info"}), 400
     if not transcript.strip():
-        return jsonify({"error": "No transcript available"}), 400
+        # Transcription failed or was skipped: say so plainly, so the model writes only from the info given.
+        transcript = ("[No transcript: the recording was not transcribed. Write the note only from the "
+                      "information provided (patient-submitted info, call background); do not invent history, "
+                      "exam findings or discussion. Mark anything not provided as not documented.]")
 
     # Prefer patient fields sent by the client (always current DOM values)
     for field in ("patient_name", "patient_dob", "health_card", "visit_type", "service_date", "service_time"):
@@ -851,6 +857,7 @@ def generate_note():
                 patient_name=session.get("patient_name", ""),
                 template_config=template_config,
                 patient_submitted_info=patient_supplied_info,
+                call_context=call_context,
             ):
                 raw_tokens.append(token)
                 buf.append(token)
@@ -1598,6 +1605,58 @@ def delete_template(template_id):
 # ── Results inbox: scan + triage, clinician-approved acknowledgement ─────────
 # The last scan, by item key ("HL7-123" / "DOC-123"). Only results from it can be acknowledged.
 _lab_scan: dict[str, dict] = {}
+# When/what the last scan covered, so a page refresh can show it again without rescanning.
+_lab_scan_meta: dict = {}
+# The last scan is also kept on disk (owner-only, git-ignored) so it survives app restarts,
+# and is deleted once it is older than LAB_SCAN_MAX_AGE_HOURS.
+LAB_SCAN_FILE = os.environ.get("PAB_LAB_SCAN_FILE") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "sessions", "lab_scan.json")
+LAB_SCAN_MAX_AGE_HOURS = float(os.environ.get("LAB_SCAN_MAX_AGE_HOURS", "24"))
+
+
+def _scan_label(ts: float) -> str:
+    when = datetime.fromtimestamp(ts)
+    return when.strftime("%-I:%M %p") if when.date() == datetime.now().date() else when.strftime("%a %b %-d, %-I:%M %p")
+
+
+def _save_lab_scan():
+    """Write the current scan atomically, readable only by this Mac user."""
+    import json as _json
+    os.makedirs(os.path.dirname(LAB_SCAN_FILE), exist_ok=True)
+    tmp = LAB_SCAN_FILE + ".tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as fh:
+        _json.dump({"meta": _lab_scan_meta, "items": list(_lab_scan.values())}, fh)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, LAB_SCAN_FILE)
+
+
+def _load_lab_scan():
+    """At startup: restore the last scan if it is recent enough; otherwise delete the file."""
+    import json as _json
+    import time as _t
+    try:
+        with open(LAB_SCAN_FILE) as fh:
+            data = _json.load(fh)
+        ts = float(data["meta"]["scanned_ts"])
+        if _t.time() - ts > LAB_SCAN_MAX_AGE_HOURS * 3600:
+            os.remove(LAB_SCAN_FILE)
+            return
+        # Only complete, triaged results from a real scan; anything else (e.g. a partial file) is ignored.
+        good = [it for it in data.get("items", [])
+                if isinstance(it, dict) and it.get("key") and it.get("view_path") and isinstance(it.get("triage"), dict)]
+        if not good:
+            os.remove(LAB_SCAN_FILE)
+            return
+        _lab_scan.update({it["key"]: it for it in good})
+        _lab_scan_meta.update(data["meta"])
+    except FileNotFoundError:
+        pass
+    except Exception as exc:
+        print(f"Could not restore the last lab scan ({exc}); it will be replaced by the next scan.")
+
+
+_load_lab_scan()
 # Set when a prescription review is opened by /api/rx/prefill; cleared by the first fax attempt,
 # so one drafted prescription can't be faxed twice from here.
 _rx_fax_armed = {"patient": ""}
@@ -1606,7 +1665,7 @@ _rx_fax_armed = {"patient": ""}
 def _lab_payload(item: dict) -> dict:
     from emr.oscar import OSCAR_URL as _url
     host = _url.split("/oscar", 1)[0] if _url else ""
-    keep = ("key", "segment_id", "kind", "patient_name", "chart_name", "dob", "phn", "phones", "sex", "date",
+    keep = ("key", "segment_id", "kind", "patient_name", "chart_name", "dob", "phn", "phones", "email", "sex", "date",
             "priority", "discipline", "doc_type", "description", "flagged", "can_acknowledge", "read_error",
             "text_source")
     out = {k: item.get(k) for k in keep}
@@ -1648,11 +1707,19 @@ def labs_scan():
                 except Exception:
                     # The model failing must never hide a result: guardrails alone send it to follow-up.
                     item["triage"] = apply_guardrails(item, None)
+                    item.pop("_analysis", None)
             _lab_scan.clear()
             _lab_scan.update({it["key"]: it for it in items})
+            _lab_scan_meta.clear()
+            _lab_scan_meta.update(truncated=result.get("truncated", False), limit=result.get("limit"),
+                                  scanned_ts=datetime.now().timestamp())
+            try:
+                _save_lab_scan()
+            except Exception as exc:
+                _emit_status(f"Scan done, but it could not be saved to disk: {exc}", "error")
             payload = [_lab_payload(it) for it in items]
-            socketio.emit("labs_result", {"success": True, "items": payload,
-                                          "truncated": result.get("truncated", False), "limit": result.get("limit")})
+            socketio.emit("labs_result", {"success": True, "items": payload, **_lab_scan_meta,
+                                          "scanned_at": _scan_label(_lab_scan_meta["scanned_ts"])})
             n_follow = sum(1 for p in payload if p.get("needs_followup"))
             more = f" Only the first {result.get('limit')} were read; scan again after clearing some." if result.get("truncated") else ""
             _emit_status(f"Inbox: {len(payload)} new results, {n_follow} need follow-up.{more}",
@@ -1663,6 +1730,92 @@ def labs_scan():
 
     threading.Thread(target=_run, daemon=True).start()
     return jsonify({"status": "scanning"})
+
+
+@app.route("/api/labs/last", methods=["GET"])
+def labs_last():
+    """The last scan's results still waiting (acknowledged ones are gone), for after a page refresh."""
+    import time as _t
+    if not _lab_scan_meta:
+        return jsonify({"success": False})
+    if _t.time() - _lab_scan_meta.get("scanned_ts", 0) > LAB_SCAN_MAX_AGE_HOURS * 3600:
+        _lab_scan.clear()
+        _lab_scan_meta.clear()
+        try:
+            os.remove(LAB_SCAN_FILE)
+        except FileNotFoundError:
+            pass
+        return jsonify({"success": False, "expired": True})
+    return jsonify({"success": True, "items": [_lab_payload(it) for it in _lab_scan.values()], **_lab_scan_meta,
+                    "scanned_at": _scan_label(_lab_scan_meta["scanned_ts"])})
+
+
+# ── Tia self-booking availability: rolling window from tia_availability.toml ──
+_tia_avail_last: dict = {}
+
+
+def _run_tia_availability(apply: bool) -> dict:
+    from emr.tia_availability import sync
+    if not _oscar_post_lock.acquire(timeout=600):
+        return {"success": False, "error": "the browser stayed busy with another OSCAR/Tia action"}
+    try:
+        res = sync(apply=apply, log=_emit_status)
+    finally:
+        _oscar_post_lock.release()
+    res["ran_at"] = datetime.now().strftime("%a %-I:%M %p")
+    _tia_avail_last.clear()
+    _tia_avail_last.update(res)
+    return res
+
+
+@app.route("/api/tia/availability", methods=["GET", "POST"])
+def tia_availability():
+    """GET: the last run's result. POST {apply: bool}: check (default) or bring Tia in line now."""
+    if request.method == "GET":
+        return jsonify(_tia_avail_last or {"success": False, "error": "not run yet"})
+    apply = bool((request.get_json(silent=True) or {}).get("apply"))
+    return jsonify(_run_tia_availability(apply))
+
+
+def _tia_availability_daily():
+    """Top up the rolling window once a day (only when tia_availability.toml says auto_daily = true)."""
+    import time as _t
+    from datetime import timedelta
+    from emr.tia_availability import load_public_hours
+    while True:
+        try:
+            cfg = load_public_hours()
+            now = datetime.now(cfg.timezone)
+            at = now.replace(hour=cfg.daily_at.hour, minute=cfg.daily_at.minute, second=0, microsecond=0)
+            if at <= now:
+                at += timedelta(days=1)
+            _t.sleep((at - now).total_seconds())
+            if load_public_hours().auto_daily:
+                res = _run_tia_availability(apply=True)
+                ok = res.get("success") and not res.get("problems")
+                _emit_status("Tia availability topped up" + (f": {len(res.get('changes', []))} change(s)" if ok else
+                             f" with problems: {res.get('error') or '; '.join(res.get('problems', []))[:200]}"),
+                             "success" if ok else "error")
+        except Exception as exc:
+            print(f"Tia availability top-up failed: {exc}")
+            _t.sleep(3600)
+
+
+def _browser_keepalive():
+    """Every 10 min while idle: day sheet in front and fresh (OSCAR session kept alive), leftover tabs closed."""
+    import time as _t
+    _t.sleep(60)
+    while True:
+        if _oscar_post_lock.acquire(blocking=False):      # never interrupt a running task
+            try:
+                res = OscarEMR().keepalive()
+                if not res.get("success"):
+                    print(f"Browser keep-alive: {res.get('error')}")
+            except Exception as exc:
+                print(f"Browser keep-alive failed: {exc}")
+            finally:
+                _oscar_post_lock.release()
+        _t.sleep(600)
 
 
 @app.route("/api/labs/open", methods=["POST"])
@@ -1708,6 +1861,11 @@ def labs_acknowledge():
             _oscar_post_lock.release()
         for seg in result.get("acknowledged", []):
             _lab_scan.pop(seg, None)
+        if result.get("acknowledged") and _lab_scan_meta:
+            try:
+                _save_lab_scan()
+            except Exception:
+                pass
         socketio.emit("labs_ack_result", result)
         n_ok = len(result.get("acknowledged", []))
         if result.get("success"):
@@ -1777,6 +1935,8 @@ if __name__ == "__main__":
         time.sleep(2)  # brief pause so Flask finishes starting
         get_soap().warmup()
     threading.Thread(target=_warmup_delayed, daemon=True).start()
+    threading.Thread(target=_tia_availability_daily, daemon=True).start()
+    threading.Thread(target=_browser_keepalive, daemon=True).start()
 
     # Debug + reloader are opt-in via env var. The reloader spawns a child
     # process and can lose the venv (causing the wrong Python to be used),

@@ -528,6 +528,14 @@ class OscarEMR(InboxMixin):
     # ── OSCAR workflow steps ──────────────────────────────────────────────────
 
     def _login(self, wait: WebDriverWait):
+        # Always work from the day sheet tab: never navigate whatever tab happens to be in front
+        # (that used to turn the Tia tab, or a result you were reading, into an OSCAR page).
+        try:
+            from emr.browser_home import switch_home
+            if not switch_home(self._driver):
+                self._driver.switch_to.new_window("tab")
+        except Exception:
+            log.debug("could not switch to the day sheet tab", exc_info=True)
         self._driver.get(OSCAR_URL)
         login_state = wait.until(
             lambda driver: (
@@ -1861,7 +1869,35 @@ class OscarEMR(InboxMixin):
             path = path.rsplit("/", 1)[0]
         return urlunsplit((parsed.scheme, parsed.netloc, path, "", ""))
 
+    def keepalive(self) -> dict:
+        """Refresh the day sheet (keeps the OSCAR session alive, rolls the date) unless someone is using it,
+        then tidy the tabs. Cheap: one page load at most."""
+        from emr.browser_home import switch_home, tidy
+        try:
+            self._setup_driver(None)
+            d = self._driver
+            if switch_home(d) and "providercontrol" in (d.current_url or ""):
+                idle = d.execute_script("return Date.now() - (window.__pabLastInput || 0) > 300000")
+                if not idle:
+                    return {"success": True, "skipped": "day sheet in use"}
+            self._login(WebDriverWait(d, 30))
+            d.execute_script("""window.__pabLastInput = 0;
+              ['keydown','mousedown','touchstart'].forEach(e => addEventListener(e, () => window.__pabLastInput = Date.now(), true));""")
+            return {"success": True, **tidy(d)}
+        except Exception as exc:
+            return {"success": False, "error": str(exc)[:200]}
+        finally:
+            self._cleanup()
+
     def _cleanup(self):
+        if self._driver and (self._reused_browser or KEEP_BROWSER):
+            # Leave only the day sheet (in front), one Tia tab and the latest result you opened.
+            try:
+                from emr.browser_home import tidy
+                tidy(self._driver, getattr(self, "_front_handle", None))
+            except Exception:
+                log.debug("tab tidy failed", exc_info=True)
+        self._front_handle = None
         if self._driver:
             if self._reused_browser or KEEP_BROWSER:
                 try:

@@ -160,7 +160,7 @@ def _normalise_checklist(text: str) -> str:
     return "\n".join(out)
 
 
-def build_soap_prompt(transcript, patient_name="", template_config=None, patient_submitted_info=None):
+def build_soap_prompt(transcript, patient_name="", template_config=None, patient_submitted_info=None, call_context=None):
     is_meeting = bool(template_config and template_config.get("category") == "meeting")
 
     if is_meeting:
@@ -220,6 +220,16 @@ def build_soap_prompt(transcript, patient_name="", template_config=None, patient
                 "==============================\n"
                 " IMPORTANT: You MUST extract and merge all clinically relevant details from BOTH the transcript and the patient-supplied info. For each SOAP section (especially Allergies, Medications, PMHx, SHx), always check both sources. If the patient-supplied info contains allergy or medication details, ensure they are reflected in the note, unless contradicted by the transcript. If both sources mention the same field, prefer the transcript."
             )
+    if call_context and not is_meeting:
+        prompt += (
+            "\n==============================\n"
+            "BACKGROUND FOR THE CLINICIAN ONLY (why this follow-up call was made; NOT said by the patient):\n"
+            f"{call_context.strip()}\n"
+            "==============================\n"
+            " Use this background only to name the result and quote its values correctly, and include the steps of "
+            "the 'Plan to document' in the Plan (the call wins where it differs). Do not restate the patient's name, "
+            "age or sex, and do not mention this background. Follow the required format below exactly.\n"
+        )
     prompt += (
         f"Generate the note now. Exact format required, no extra commentary:\n\n"
         f"{output_format}\n"

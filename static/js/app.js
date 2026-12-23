@@ -109,6 +109,7 @@ function setStatus(msg, level) {
 
 // ── Timer ─────────────────────────────────────────────────────
 function startTimer() {
+  clearInterval(timerInterval);
   timerSeconds = 0;
   $('prolonged-counselling').checked = false;
   updateProlongedCounsellingControl();
@@ -225,7 +226,34 @@ async function cancelRecording() {
   setStatus('Recording cancelled.', 'info');
 }
 
+// True from the first click on Start until recording is running (or has failed).
+// The mic and tab pickers are async, so without this a double-click starts two recorders.
+let startingRecording = false;
+
 async function startRecording() {
+  if (startingRecording || isRecording) return;
+  startingRecording = true;
+  $('btn-record').disabled = true;
+  try {
+    await beginRecording();
+  } catch (e) {
+    if (!isRecording) releaseStartedAudio();
+    // Failed after the UI switched to recording but before the recorder ran: reset cleanly.
+    else if (!mediaRecorder || mediaRecorder.state === 'inactive') await cancelRecording();
+    setStatus('Could not start recording: ' + (e && e.message || e), 'error');
+  } finally {
+    startingRecording = false;
+    if (!isRecording) $('btn-record').disabled = false;
+  }
+}
+
+function releaseStartedAudio() {
+  if (audioStream) audioStream.getTracks().forEach(t => t.stop());
+  if (mergeCtx) { mergeCtx.close(); mergeCtx = null; }
+  patientStream = null;
+}
+
+async function beginRecording() {
   try { audioStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
   catch (e) { setStatus('Microphone access denied.', 'error'); return; }
 
@@ -286,6 +314,7 @@ async function startRecording() {
 
   startTimer();
   startWaveform(audioStream, patientStream);   // Dr = webcam mic, Pt = tab audio
+  clearInterval(liveInterval);
   liveInterval = setInterval(sendLiveChunk, 15000);
 
   mediaRecorder = new MediaRecorder(recordingStream, { mimeType: 'audio/webm' });

@@ -28,6 +28,11 @@ _KEY_MAP = {
 }
 _EXTRA_HEADERS = {"MENTAL STATUS EXAM", "NEURO EXAM"}
 
+# Every call to the model (warm-up, notes, lab triage) uses the same num_ctx;
+# a different value makes Ollama reload the whole model.
+NUM_CTX = 8192
+_OPTIONS = {"temperature": 0.2, "num_ctx": NUM_CTX, "num_predict": 2048}
+
 
 class SOAPGenerator:
     """Generates structured SOAP notes via Ollama (local LLM)."""
@@ -52,13 +57,13 @@ class SOAPGenerator:
         yield from self._call_ollama_streaming(prompt, system)
 
     def warmup(self):
-        """Send a tiny prompt to pre-load the model into RAM."""
+        """Pre-load the model with the same context size as real notes, so the first note needs no reload."""
         try:
             requests.post(self.api_url, json={
-                "model": self.model, "prompt": "Hi.",
+                "model": self.model, "system": get_system_prompt(None), "prompt": "Hi.",
                 "stream": False, "keep_alive": -1,
-                "options": {"num_predict": 1},
-            }, timeout=120)
+                "options": {**_OPTIONS, "num_predict": 1},
+            }, timeout=300)
         except Exception:
             pass
 
@@ -66,7 +71,7 @@ class SOAPGenerator:
         payload = {
             "model": self.model, "system": system, "prompt": prompt,
             "stream": False, "keep_alive": -1,
-            "options": {"temperature": 0.2, "num_ctx": 8192, "num_predict": 2048},
+            "options": _OPTIONS,
         }
         try:
             resp = requests.post(self.api_url, json=payload, timeout=300)
@@ -85,7 +90,7 @@ class SOAPGenerator:
         payload = {
             "model": self.model, "system": system, "prompt": prompt,
             "stream": True, "keep_alive": -1,
-            "options": {"temperature": 0.2, "num_ctx": 8192, "num_predict": 2048},
+            "options": _OPTIONS,
         }
         try:
             resp = requests.post(self.api_url, json=payload, timeout=300, stream=True)

@@ -15,6 +15,7 @@ from datetime import date
 import requests
 
 from config import OLLAMA_MODEL, OLLAMA_URL
+from llm.soap_generator import NUM_CTX
 from llm.lab_rules import LEVELS, age_on, deterministic_summary, evaluate, load_rules, parse_rows
 
 log = logging.getLogger(__name__)
@@ -123,9 +124,9 @@ def ask_model(item: dict, model: str = OLLAMA_MODEL, timeout: int = 180) -> dict
         resp = requests.post(
             f"{OLLAMA_URL}/api/generate",
             json={
-                "model": model, "system": SYSTEM, "prompt": _prompt(item), "stream": False,
+                "model": model, "system": SYSTEM, "prompt": _prompt(item), "stream": False, "keep_alive": -1,
                 # Bounded context and output keep each result to a few seconds on the shared local model.
-                "format": "json", "options": {"temperature": 0, "num_ctx": 6144, "num_predict": 320},
+                "format": "json", "options": {"temperature": 0, "num_ctx": NUM_CTX, "num_predict": 320},
             },
             timeout=timeout,
         )

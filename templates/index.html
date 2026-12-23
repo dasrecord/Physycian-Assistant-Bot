@@ -272,18 +272,20 @@ Health Card: 0000000000"></textarea>
       <button class="modal-close" onclick="closeLabs()" aria-label="Close results inbox">&times;</button>
     </div>
     <p class="oscar-review-warning">Reads new results under your name in OSCAR and sorts them with the local model. Nothing is acknowledged until you tick it and press Acknowledge. Critical, STAT, unreadable and unlinked results always stay in follow-up.</p>
-    <div class="labs-toolbar">
-      <button id="labs-scan" class="btn btn-oscar btn-sm" onclick="scanLabs()">Scan inbox</button>
-      <span id="labs-summary" class="oscar-review-identity"></span>
+    <div class="labs-top">
+      <div class="labs-toolbar">
+        <button id="labs-scan" class="btn btn-oscar btn-sm" onclick="scanLabs()">Scan inbox</button>
+        <span id="labs-summary" class="oscar-review-identity"></span>
+      </div>
+      <div class="oscar-review-actions labs-ack">
+        <input id="labs-comment" type="text" maxlength="250" value="" placeholder="Optional acknowledgement comment" />
+        <button id="labs-ack" class="btn btn-oscar btn-sm" onclick="acknowledgeLabs()" disabled>Acknowledge ticked</button>
+      </div>
     </div>
     <h4 class="labs-h">Needs follow-up</h4>
     <div id="labs-follow" class="labs-list"></div>
     <h4 class="labs-h">No follow-up proposed</h4>
     <div id="labs-clear" class="labs-list"></div>
-    <div class="oscar-review-actions labs-ack">
-      <input id="labs-comment" type="text" maxlength="250" value="" placeholder="Optional acknowledgement comment" />
-      <button id="labs-ack" class="btn btn-oscar btn-sm" onclick="acknowledgeLabs()" disabled>Acknowledge ticked</button>
-    </div>
   </div>
 </div>
 

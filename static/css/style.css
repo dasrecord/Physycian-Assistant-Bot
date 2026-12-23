@@ -1158,7 +1158,8 @@ body.meeting-mode .btn-pt-import { opacity: 0.5; }
 .labs-tag.bad { color: var(--danger); border-color: var(--danger); }
 .labs-flags { font-family: ui-monospace, Menlo, monospace; font-size: .74rem; white-space: pre-wrap; }
 .labs-item a { color: var(--accent); }
-.labs-ack { align-items: center; }
+.labs-top { position: sticky; top: 0; z-index: 2; background: var(--surface); margin: 0 -20px; padding: 8px 20px 10px; border-bottom: 1px solid var(--border); }
+.labs-ack { align-items: center; margin-top: 0; }
 .labs-ack input[type=text] { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
 .labs-trigger { color: var(--danger); }
 

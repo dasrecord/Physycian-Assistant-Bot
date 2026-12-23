@@ -1802,8 +1802,10 @@ def _tia_availability_daily():
 
 
 def _browser_keepalive():
-    """Every 10 min while idle: day sheet in front and fresh (OSCAR session kept alive), leftover tabs closed."""
+    """Every 10 min while idle: refresh an already-open day sheet and close leftover tabs. Never opens OSCAR."""
     import time as _t
+    if os.environ.get("PAB_KEEPALIVE", "1") == "0":
+        return                                             # turned off in .env
     _t.sleep(60)
     while True:
         if _oscar_post_lock.acquire(blocking=False):      # never interrupt a running task

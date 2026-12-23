@@ -149,6 +149,16 @@ class ProviderAndRxIdentityTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 signed_in_provider(bad)
 
+    def test_signed_in_provider_from_preferences_link(self):
+        page = ("<a href=\"../provider/providerpreference.jsp?provider_no=198&amp;x=1\">Pref</a>"
+                "<a href='addappointment.jsp?provider_no=777'>slot</a>")
+        self.assertEqual(signed_in_provider(page), "198")
+        two = "providerpreference.jsp?provider_no=1 providerpreference.jsp?provider_no=2"
+        clash = "var curProvider_no = '1'; providerpreference.jsp?provider_no=2"
+        for bad in (two, clash, "addappointment.jsp?provider_no=777"):
+            with self.assertRaises(RuntimeError):
+                signed_in_provider(bad)
+
     def test_rx_patient_match_is_whole_word(self):
         self.assertTrue(rx_names_patient("Patient: NG, ANNA  DOB ...", "Anna Ng"))
         self.assertFalse(rx_names_patient("Patient: WONG, ANNA ... dispensing", "Anna Ng"))

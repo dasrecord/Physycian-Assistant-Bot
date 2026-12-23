@@ -203,11 +203,20 @@ def surname_matches(inbox_name: str, chart_last: str) -> bool:
 
 def signed_in_provider(page_source: str) -> str:
     """
-    The day sheet's curProvider_no. Group schedules carry other clinicians'
-    providerNo links, so the first providerNo= in the page is not safe.
+    The signed-in provider's number, from the day sheet.
+
+    Group schedules carry other clinicians' provider_no links, so a bare
+    provider_no= is never trusted. Two sources are: the curProvider_no
+    variable (older day sheets), or the toolbar's own Preferences link
+    (providerpreference.jsp?provider_no=), which always opens the signed-in
+    user's preferences. Each must give exactly one value, and if both are
+    present they must agree.
     """
-    found = set(re.findall(r"curProvider_?[Nn]o\s*[=:]\s*['\"]?(\d+)", page_source or ""))
-    if len(found) != 1:
+    page = page_source or ""
+    cur = set(re.findall(r"curProvider_?[Nn]o\s*[=:]\s*['\"]?(\d+)", page))
+    pref = set(re.findall(r"providerpreference\.jsp\?[^'\"<>\s]*?\bprovider_no=(\d+)", page))
+    found = cur or pref
+    if len(found) != 1 or (cur and pref and cur != pref):
         raise RuntimeError(
             "Could not identify the signed-in OSCAR provider on the day sheet; nothing was read or changed."
         )
@@ -218,7 +227,7 @@ class InboxMixin:
     """Results-inbox methods for OscarEMR (uses its driver, login and cleanup)."""
 
     def _provider_no(self) -> str:
-        """The signed-in provider (the day sheet's curProvider_no), never another clinician's link."""
+        """The signed-in provider (see signed_in_provider), never another clinician's link."""
         return signed_in_provider(self._driver.page_source)
 
     def _host(self) -> str:

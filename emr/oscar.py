@@ -1870,17 +1870,27 @@ class OscarEMR(InboxMixin):
         return urlunsplit((parsed.scheme, parsed.netloc, path, "", ""))
 
     def keepalive(self) -> dict:
-        """Refresh the day sheet (keeps the OSCAR session alive, rolls the date) unless someone is using it,
-        then tidy the tabs. Cheap: one page load at most."""
-        from emr.browser_home import switch_home, tidy
+        """
+        Passive: refresh the day sheet only if the bot's browser is running AND a day sheet tab is open
+        (keeps the OSCAR session alive, rolls the date), unless someone used it in the last 5 minutes.
+        Never launches the browser, never opens a tab, never logs in from scratch.
+        """
+        from emr.browser_home import _tabs, classify, tidy
+        if not self._is_debug_port_open():
+            return {"success": True, "skipped": "browser not running"}
         try:
             self._setup_driver(None)
             d = self._driver
-            if switch_home(d) and "providercontrol" in (d.current_url or ""):
-                idle = d.execute_script("return Date.now() - (window.__pabLastInput || 0) > 300000")
-                if not idle:
-                    return {"success": True, "skipped": "day sheet in use"}
-            self._login(WebDriverWait(d, 30))
+            home = next((h for h, u in _tabs(d) if classify(u, h) == "home"), None)
+            if not home:
+                return {"success": True, "skipped": "no day sheet open"}
+            d.switch_to.window(home)
+            if not d.execute_script("return Date.now() - (window.__pabLastInput || 0) > 300000"):
+                return {"success": True, "skipped": "day sheet in use"}
+            d.refresh()
+            WebDriverWait(d, 30).until(lambda x: x.execute_script("return document.readyState") == "complete")
+            if "providercontrol" not in d.current_url and "appointmentprovideradminday" not in d.current_url:
+                return {"success": True, "skipped": "OSCAR session ended; it will log in on the next task"}
             d.execute_script("""window.__pabLastInput = 0;
               ['keydown','mousedown','touchstart'].forEach(e => addEventListener(e, () => window.__pabLastInput = Date.now(), true));""")
             return {"success": True, **tidy(d)}
